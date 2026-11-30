@@ -5,9 +5,10 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Dialog } from '@base-ui/react/dialog';
 import { Popover } from '@base-ui/react/popover';
-import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, ImageMinus, FileText, QrCode, Code2, Database, Globe, Presentation, Languages, ListFilter } from 'lucide-react';
+import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, ImageMinus, FileText, QrCode, Code2, Database, Globe, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
 import { Button } from './components/button';
 import content from './content.json';
+import newsData from './news.json';
 import publicationsData from '../publications.json';
 import projectsData from '../projects.json';
 import './site.css';
@@ -43,7 +44,7 @@ const chineseAuthorNames = {
   "Jiqian Yang": "杨纪千"
 };
 const tools = [
-  ['Nanobanana Peel', 'AI image background removal', 'AI 图像去背景', 'nanobanana-peel/', ImageMinus],
+  ['Nanobanana Peel', 'AI image background removal', 'AI 图像增加背景透明', 'nanobanana-peel/', ImageMinus],
   ['TexPurify', 'A cleaner canvas for LaTeX', '清除 LaTeX 文本格式', 'texpurify/', FileText],
   ['QRStamp', 'Make a QR code your own', '定制你的专属二维码', 'qrstamp/', QrCode],
 ];
@@ -51,10 +52,13 @@ const sections = [
   ['about', 'Research', '研究', Compass],
   ['publications', 'Publications', '论文', BookOpen],
   ['projects', 'Projects', '项目', Layers],
-  ['experiences', 'Journey', '经历', BriefcaseBusiness],
+  ['awards', 'Journey', '经历', BriefcaseBusiness],
 ];
 const linkLabels = { pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'], project: ['Website', '项目主页'], website: ['Website', '网站'], poster: ['Poster', '海报'], slides: ['Slides', '幻灯片'] };
 const linkIcons = { pdf: FileText, code: Code2, data: Database, project: Globe, website: Globe, poster: Presentation, slides: Presentation };
+const news = [...newsData].sort((a, b) => b.month.localeCompare(a.month));
+const recentNewsCount = 6;
+const shortMonths = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
 function Panel({ className = '', children }) { return <div className={`academic-panel ${className}`}>{children}</div>; }
 function Surface({ className = '', children, ...props }) {
   return <LiquiGlass elevated radius={28} bezel={20} refraction={48} blur={0.35} className={`surface ${className}`} {...props}>{children}</LiquiGlass>;
@@ -77,6 +81,48 @@ function WorkFilter({ t, value, onChange }) {
 }
 function Legacy({ name }) {
   return <div className="legacy-content" dangerouslySetInnerHTML={{ __html: content[name] }} />;
+}
+function News({ t }) {
+  const [expanded, setExpanded] = useState(false);
+  const visibleNews = expanded ? news : news.slice(0, recentNewsCount);
+  const ToggleIcon = expanded ? ChevronsUp : ChevronsDown;
+
+  return <section className="news-section" aria-labelledby="news-heading">
+    <div className="section-heading">
+      <h2 id="news-heading">{t('News', '动态')}</h2>
+      {news.length > recentNewsCount && <button
+        type="button"
+        className="icon-button labeled-icon-button news-toggle"
+        aria-expanded={expanded}
+        aria-controls="news-list"
+        onClick={() => setExpanded(!expanded)}
+      >
+        <ToggleIcon size={18} aria-hidden="true" />
+        <span>{expanded ? t('Show less', '收起') : t('Show all', '展开全部')}</span>
+      </button>}
+    </div>
+    <ul id="news-list" className="news-list">
+      {visibleNews.map(({ month, en, zh, highlight, highlightZh, url }) => {
+        const [year, monthCode] = month.split('-');
+        const monthNumber = Number(monthCode);
+        const date = t(`${shortMonths[monthNumber - 1]} ${year}`, `${year} 年 ${monthNumber} 月`);
+        const keyword = t(highlight, highlightZh ?? highlight);
+        const [before, after] = t(en, zh).split(keyword);
+        return <li key={en} className="news-item">
+          <time dateTime={month}>[{date}]</time>{' '}
+          {before}
+          <strong>
+            {url ? (
+              <a href={url} target="_blank" rel="noreferrer">
+                {keyword}<ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            ) : keyword}
+          </strong>
+          {after}
+        </li>;
+      })}
+    </ul>
+  </section>;
 }
 function SectionHeading({ t, number, title, zh, subtitle, subtitleZh, filter, onFilter }) {
   return <div className="section-heading">
@@ -125,7 +171,7 @@ function App() {
         return;
       }
 
-      const boundary = Math.max(100, window.innerHeight * 0.18);
+      const boundary = Math.max(110, window.innerHeight * 0.18);
       let current = 'about';
       if (scrollTop > 0) {
         sections.forEach(([id]) => {
@@ -185,6 +231,7 @@ function App() {
       <div className="intro-grid">
         <Panel className="section-surface intro-section"><div id="about" className="section-anchor" /><SectionHeading t={t} number="01" title="About Me" zh="关于我" subtitle="THE PERSON" subtitleZh="研究者" /><Legacy name="about" /></Panel>
         <Panel className="section-surface interest-section"><div id="research-interest" className="section-anchor" /><SectionHeading t={t} number="02" title="Research Interests" zh="研究兴趣" subtitle="THE QUESTIONS" subtitleZh="探索方向" /><Legacy name="research-interest" /></Panel>
+        <News t={t} />
       </div>
       <section id="publications" className="work-section">
         <SectionHeading t={t} number="03" title="Publications" zh="论文与研究" subtitle="PUBLICATIONS" subtitleZh="学术论文" filter={pubFilter} onFilter={setPubFilter} />
@@ -192,7 +239,7 @@ function App() {
 
       </section>
       <section id="projects" className="work-section">
-        <SectionHeading t={t} number="04" title="Projects & Competitions" zh="项目与竞赛" subtitle="PROJECTS & COMPETITIONS" subtitleZh="开源与实践" filter={projectFilter} onFilter={setProjectFilter} />
+        <SectionHeading t={t} number="04" title="Projects and Competitions" zh="项目与竞赛" subtitle="PROJECTS AND COMPETITIONS" subtitleZh="开源与实践" filter={projectFilter} onFilter={setProjectFilter} />
         <div className="project-grid">{projectsData.projects.filter(p => projectFilter === 'all' || p.selected === 1).map((p, i) => <Panel key={p.title} className="project-surface"><WorkCard t={t} onPreview={setPreview} item={p} type="project" index={i} /></Panel>)}</div>
       </section>
       <div className="journey-grid">
@@ -205,7 +252,21 @@ function App() {
     </main>
     <Popover.Root>
       <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48}><Popover.Trigger className="tools-trigger"><FlaskConical size={20} /><span>{t('More works', '更多工具')}</span><span className="tools-plus">+</span></Popover.Trigger></Surface>
-      <Popover.Portal><Popover.Positioner side="top" align="end" sideOffset={14} collisionPadding={18} className="tools-positioner"><Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} />}><Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title><p className="tools-subtitle">{t('A few things I have built.', '我构建的一些小作品。')}</p>{tools.map(([title, en, zh, href, Icon]) => <a key={title} href={href} className="tool-link" target="_blank" rel="noreferrer"><span className="tool-icon"><Icon size={22} aria-hidden="true" /></span><div><strong>{title}</strong><span>{t(en, zh)}</span></div><ArrowUpRight size={17} /></a>)}</Popover.Popup></Popover.Positioner></Popover.Portal>
+      <Popover.Portal>
+        <Popover.Positioner positionMethod="fixed" side="top" align="end" sideOffset={14} collisionPadding={18} className="tools-positioner">
+          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} />}>
+            <Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title>
+            <p className="tools-subtitle">{t('A few things I have built.', '我做的一些小作品。')}</p>
+            {tools.map(([title, en, zh, href, Icon]) => (
+              <a key={title} href={href} className="tool-link" target="_blank" rel="noreferrer">
+                <span className="tool-icon"><Icon size={22} aria-hidden="true" /></span>
+                <div><strong>{title}</strong><span>{t(en, zh)}</span></div>
+                <ArrowUpRight size={17} />
+              </a>
+            ))}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
     </Popover.Root>
     <Dialog.Root open={!!preview} onOpenChange={open => { if (!open) setPreview(null); }}>
       <Dialog.Portal><Dialog.Backdrop className="dialog-backdrop" /><Dialog.Popup aria-describedby={undefined} render={<Surface className="image-dialog" radius={18} bezel={12} refraction={45} frost={0.16} />}><div className="dialog-header"><Dialog.Title className="preview-title">{preview?.title}</Dialog.Title><Dialog.Close nativeButton={false} render={<Button size="sm" glass={{ radius: 100, bezel: 8 }} className="dialog-close-button" />} aria-label={t('Close image', '关闭图片')}><X size={21} /></Dialog.Close></div>{preview && <img className="preview-image" src={preview.thumbnail} alt={preview.title} />}</Dialog.Popup></Dialog.Portal>

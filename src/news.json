@@ -1,0 +1,139 @@
+[
+  {
+    "month": "2026-11",
+    "en": "PaperArena was accepted to WSDM 2027 for an oral presentation.",
+    "zh": "PaperArena 被 WSDM 2027 录用并入选口头报告。",
+    "highlight": "PaperArena",
+    "url": "https://arxiv.org/abs/2510.10909"
+  },
+  {
+    "month": "2026-11",
+    "en": "I served as a reviewer for The Web Conference 2027 (WWW).",
+    "zh": "我担任了 The Web Conference 2027（WWW）审稿人。",
+    "highlight": "The Web Conference 2027"
+  },
+  {
+    "month": "2026-09",
+    "en": "I received the National Scholarship.",
+    "zh": "我获得国家奖学金。",
+    "highlight": "National Scholarship",
+    "highlightZh": "国家奖学金",
+    "url": "https://cs.ustc.edu.cn/2026/0928/c22510a754697/page.htm"
+  },
+  {
+    "month": "2026-09",
+    "en": "I received the First-Class Graduate Academic Scholarship at USTC.",
+    "zh": "我获得中国科学技术大学研究生学业奖学金一等奖。",
+    "highlight": "First-Class Graduate Academic Scholarship at USTC",
+    "highlightZh": "中国科学技术大学研究生学业奖学金一等奖",
+    "url": "https://cs.ustc.edu.cn/2026/0910/c22510a752880/page.htm"
+  },
+  {
+    "month": "2026-09",
+    "en": "Claw-R1 was accepted to the ICDM 2026 Demo Track.",
+    "zh": "Claw-R1 被 ICDM 2026 Demo Track 录用。",
+    "highlight": "Claw-R1",
+    "url": "https://arxiv.org/abs/2606.09138"
+  },
+  {
+    "month": "2026-08",
+    "en": "Mind2Report was accepted to CIKM 2026 for an oral presentation.",
+    "zh": "Mind2Report 被 CIKM 2026 录用并入选口头报告。",
+    "highlight": "Mind2Report",
+    "url": "https://arxiv.org/abs/2601.04879"
+  },
+  {
+    "month": "2026-08",
+    "en": "Agent-R1 and TabClaw were accepted to the CIKM 2026 Demo Track.",
+    "zh": "Agent-R1 和 TabClaw 被 CIKM 2026 Demo Track 录用。",
+    "highlight": "Agent-R1 and TabClaw",
+    "highlightZh": "Agent-R1 和 TabClaw"
+  },
+  {
+    "month": "2026-06",
+    "en": "I served as a reviewer for NeurIPS 2026.",
+    "zh": "我担任了 NeurIPS 2026 审稿人。",
+    "highlight": "NeurIPS 2026"
+  },
+  {
+    "month": "2026-06",
+    "en": "I served as a reviewer for CIKM 2026.",
+    "zh": "我担任了 CIKM 2026 审稿人。",
+    "highlight": "CIKM 2026"
+  },
+  {
+    "month": "2026-06",
+    "en": "I served as a reviewer for the May 2026 cycle of ACL Rolling Review.",
+    "zh": "我担任了 ACL Rolling Review 2026 年 5 月轮次的审稿人。",
+    "highlight": "ACL Rolling Review"
+  },
+  {
+    "month": "2026-06",
+    "en": "I served as a reviewer for the journal Pattern Recognition.",
+    "zh": "我担任了 Pattern Recognition 期刊审稿人。",
+    "highlight": "Pattern Recognition"
+  },
+  {
+    "month": "2026-04",
+    "en": "CoGenCast was accepted to ICML 2026.",
+    "zh": "CoGenCast 被 ICML 2026 录用。",
+    "highlight": "CoGenCast",
+    "url": "https://arxiv.org/pdf/2602.03564"
+  },
+  {
+    "month": "2026-04",
+    "en": "TokenCast was accepted to IJCAI-ECAI 2026.",
+    "zh": "TokenCast 被 IJCAI-ECAI 2026 录用。",
+    "highlight": "TokenCast",
+    "url": "https://ijcai.org/proceedings/2026/338"
+  },
+  {
+    "month": "2026-03",
+    "en": "I served as a reviewer for ICML 2026.",
+    "zh": "我担任了 ICML 2026 审稿人。",
+    "highlight": "ICML 2026"
+  },
+  {
+    "month": "2026-01",
+    "en": "MemWeaver was accepted to The Web Conference 2026 (WWW).",
+    "zh": "MemWeaver 被 The Web Conference 2026（WWW）录用。",
+    "highlight": "MemWeaver",
+    "url": "https://arxiv.org/abs/2510.07713"
+  },
+  {
+    "month": "2025-11",
+    "en": "HBLR was accepted to AAAI 2026.",
+    "zh": "HBLR 被 AAAI 2026 录用。",
+    "highlight": "HBLR",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40434"
+  },
+  {
+    "month": "2025-10",
+    "en": "TimeReasoner was accepted to WSDM 2026.",
+    "zh": "TimeReasoner 被 WSDM 2026 录用。",
+    "highlight": "TimeReasoner",
+    "url": "https://arxiv.org/abs/2505.24511v3"
+  },
+  {
+    "month": "2025-08",
+    "en": "PruningRAG was accepted to CIKM 2025.",
+    "zh": "PruningRAG 被 CIKM 2025 录用。",
+    "highlight": "PruningRAG",
+    "url": "https://arxiv.org/abs/2409.13694"
+  },
+  {
+    "month": "2025-05",
+    "en": "TimeDART was accepted to ICML 2025.",
+    "zh": "TimeDART 被 ICML 2025 录用。",
+    "highlight": "TimeDART",
+    "url": "https://icml.cc/virtual/2025/poster/43701"
+  },
+  {
+    "month": "2024-07",
+    "en": "Our team won silver in Tasks 2 and 3 of the Meta KDD Cup 2024 CRAG Challenge.",
+    "zh": "我所在的团队获得 Meta KDD Cup 2024 CRAG 挑战赛 Task 2 和 Task 3 银牌。",
+    "highlight": "silver",
+    "highlightZh": "银牌",
+    "url": "https://discourse.aicrowd.com/t/meta-crag-challenge-2024-winners-announcement/10786"
+  }
+]

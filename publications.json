@@ -12,7 +12,7 @@
         "Qi Liu"
       ],
       "venue": "ACM International Conference on Web Search and Data Mining",
-      "thumbnail": "images/publications/3.png",
+      "thumbnail": "images/publications/paperarena.png",
       "selected": 1,
       "award": "WSDM 2027 (Oral)",
       "links": {
@@ -58,7 +58,7 @@
         "Enhong Chen"
       ],
       "venue": "ACM International Conference on Information and Knowledge Management",
-      "thumbnail": "images/publications/mind2report-motivation.png",
+      "thumbnail": "images/publications/mind2report.png",
       "selected": 1,
       "award": "CIKM 2026 (Oral)",
       "links": {
@@ -126,7 +126,7 @@
         "Shijin Wang"
       ],
       "venue": "International Joint Conference on Artificial Intelligence",
-      "thumbnail": "images/publications/tokencast.svg",
+      "thumbnail": "images/publications/tokencast.png",
       "selected": 0,
       "award": "IJCAI 2026",
       "links": {
@@ -165,7 +165,7 @@
         "Xiaoyu Tao"
       ],
       "venue": "ACM The Web Conference",
-      "thumbnail": "images/publications/4.png",
+      "thumbnail": "images/publications/memweaver.png",
       "selected": 0,
       "award": "WWW 2026",
       "links": {
@@ -212,7 +212,7 @@
       ],
       "venue": "Preprint (2026)",
       "venueZh": "预印本（2026）",
-      "thumbnail": "images/publications/agent-survey-motivation.png",
+      "thumbnail": "images/publications/agent-survey.png",
       "selected": 1,
       "award": "",
       "links": {
@@ -230,7 +230,7 @@
         "Tongxuan Liu"
       ],
       "venue": "AAAI Conference on Artificial Intelligence",
-      "thumbnail": "images/publications/hblr-motivation.png",
+      "thumbnail": "images/publications/hblr.png",
       "selected": 0,
       "award": "AAAI 2026",
       "links": {
@@ -249,7 +249,7 @@
         "Enhong Chen"
       ],
       "venue": "ACM International Conference on Web Search and Data Mining",
-      "thumbnail": "images/publications/timereasoner-motivation.svg",
+      "thumbnail": "images/publications/timereasoner.png",
       "selected": 0,
       "award": "WSDM 2026",
       "links": {
@@ -271,7 +271,7 @@
         "Enhong Chen"
       ],
       "venue": "ACM International Conference on Information and Knowledge Management",
-      "thumbnail": "images/publications/pruningrag-motivation.png",
+      "thumbnail": "images/publications/pruningrag.png",
       "selected": 0,
       "award": "CIKM 2025",
       "links": {
@@ -290,7 +290,7 @@
         "Qi Liu"
       ],
       "venue": "International Conference on Machine Learning",
-      "thumbnail": "images/publications/1.png",
+      "thumbnail": "images/publications/timedart.png",
       "selected": 1,
       "award": "ICML 2025",
       "links": {
