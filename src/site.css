@@ -119,9 +119,42 @@ h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
 .preview-image { width: 100%; max-height: 68dvh; object-fit: contain; border-radius: 8px; background: white; }
 .skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; padding: 12px 18px; background: white; color: #22366a; border-radius: 10px; }
 .skip-link:focus { top: 15px; }
-[data-theme='dark'] { color-scheme: dark; --ink: #e0e5ee; --muted: #a1aaba; --accent: #e0a18a; --accent-hover: #f1bda7; --lq-accent: #e0a18a; --line: #2b3341; --lq-text: #e0e5ee; --lq-text-dim: #a1aaba; background: #171d28; }
-[data-theme='dark'] { --nav-active-bg: rgba(180,200,235,.08); }
+[data-theme='dark'] {
+  color-scheme: dark;
+  color: var(--ink);
+  background: #232323;
+  --ink: #dedede;
+  --muted: #adadad;
+  --line: #3b3b3b;
+  --accent: #e8ab92;
+  --accent-hover: #f0c8b5;
+  --nav-active-bg: #ffffff13;
+  --lq-accent: var(--accent);
+  --lq-text: var(--ink);
+  --lq-text-dim: var(--muted);
+  --lq-tint: #333333ed;
+  --lq-tint-deep: #232323e0;
+  --lq-rim-hi: rgba(255,255,255,.14);
+  --lq-rim-lo: rgba(255,255,255,.04);
+}
+[data-theme='dark'] :is(.page h1, .page h2, .page h3, .wordmark) { color: #f4f4f4; }
+[data-theme='dark'] .topbar {
+  --lq-tint: #303030b8;
+  --lq-tint-deep: #2323238c;
+  --lq-rim-hi: rgba(255,255,255,.12);
+  --lq-shadow: 0 5px 18px rgba(0,0,0,.22);
+  outline: 1px solid rgba(255,255,255,.11);
+  outline-offset: -1px;
+}
+[data-theme='dark'] .topbar .liqui-glass__specular { opacity: .35; }
+[data-theme='dark'] :is(.tools-trigger-surface, .tools-panel) {
+  --lq-tint: rgba(51,51,51,.89);
+  --lq-tint-deep: rgba(41,41,41,.84);
+  --lq-rim-hi: rgba(255,255,255,.12);
+}
 [data-theme='dark'] .icon-button:hover { background: var(--nav-active-bg); }
+[data-theme='dark'] .tool-icon { background: rgba(255,255,255,.08); }
+[data-theme='dark'] .dialog-backdrop { background: rgba(0,0,0,.48); }
 .work-filter[data-active='false']:hover { background: transparent; color: var(--ink); }
 .icon-button.work-filter[data-active='true'] { background: var(--nav-active-bg); color: var(--accent-hover); }
 .icon-button.news-toggle { color: var(--accent-hover); }
@@ -154,7 +187,7 @@ h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
 }
 @media (max-width: 370px) { .page { padding: 0 20px; } .hero { gap: 12px; grid-template-columns: 1fr 76px; } .academic-portrait { width: 76px; height: 105px; } h1 { font-size: 28px; } .email-link { font-size: 11px; } h2 { font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media (prefers-reduced-transparency: reduce) { .surface { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface { --lq-tint: #273143; --lq-tint-deep: #273143; } .liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__specular { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .surface { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface { --lq-tint: #2c2c2c; --lq-tint-deep: #2c2c2c; } .liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__specular { display: none; } }
 
 .wordmark { display: inline-flex; align-items: center; gap: 9px; }
 .wordmark img { width: 26px; height: 26px; object-fit: contain; }
@@ -180,7 +213,7 @@ a:hover { color: var(--accent-hover); }
 .dialog-close-button { background: rgba(255,255,255,.9); border-radius: 50%; width: 36px; height: 36px; min-width: 36px; padding: 0; }
 .dialog-close-button > .liqui-glass__content { width: 100%; height: 100%; padding: 0; display: grid; place-items: center; }
 .preview-image { display: block; width: auto; height: auto; max-width: min(1100px, calc(100vw - 50px)); max-height: calc(100dvh - 140px); border-radius: 10px; object-fit: contain; }
-[data-theme='dark'] .dialog-close-button { background: rgba(35,43,57,.9); }
+[data-theme='dark'] .dialog-close-button { background: rgba(44,44,44,.9); }
 @media (max-width: 1000px) and (min-width: 761px) { .page { padding-left: 32px; padding-right: 32px; grid-template-columns: 215px minmax(0,1fr); column-gap: 36px; } .publication, .project { grid-template-columns: 120px 1fr; gap: 18px; } }
 @media (max-width: 760px) {
   .page { display: block; padding: 108px 24px 0; }

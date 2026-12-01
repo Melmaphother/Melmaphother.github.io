@@ -219,7 +219,15 @@ function App() {
   return <LiquiThemeProvider theme={{ glass: getGlassTheme(dark) }}>
     <a href="#about" className="skip-link">{t('Skip to content', '跳至正文')}</a>
     <div className="topbar-wrap">
-      <Surface className="topbar" radius={100} bezel={17} refraction={75} dispersion={0.025}>
+      <Surface
+        className="topbar"
+        radius={100}
+        bezel={17}
+        refraction={75}
+        dispersion={dark ? 0 : 0.025}
+        specular={dark ? 0.19 : undefined}
+        blur={dark ? 10 : 0.35}
+      >
         <a className="wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
         <nav className="desktop-nav" aria-label={t('Main navigation', '主导航')}>{sections.map(([id, en, zh, Icon]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}><Icon size={14} aria-hidden="true" />{t(en, zh)}</a>)}</nav>
         <div className="nav-controls">
@@ -271,10 +279,12 @@ function App() {
       </div>
     </main>
     <Popover.Root>
-      <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48}><Popover.Trigger className="tools-trigger"><FlaskConical size={20} /><span>{t('More works', '更多工具')}</span><span className="tools-plus">+</span></Popover.Trigger></Surface>
+      <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48} material={dark ? 'frost' : undefined}>
+        <Popover.Trigger className="tools-trigger"><FlaskConical size={20} /><span>{t('More works', '更多工具')}</span><span className="tools-plus">+</span></Popover.Trigger>
+      </Surface>
       <Popover.Portal>
         <Popover.Positioner positionMethod="fixed" side="top" align="end" sideOffset={14} collisionPadding={18} className="tools-positioner">
-          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} />}>
+          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} material={dark ? 'frost' : undefined} />}>
             <Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title>
             <p className="tools-subtitle">{t('A few things I have built.', '我做的一些小作品。')}</p>
             {tools.map(([title, en, zh, href, Icon]) => (
