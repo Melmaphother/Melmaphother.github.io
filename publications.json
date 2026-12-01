@@ -145,7 +145,7 @@
       "selected": 0,
       "award": "IJCAI 2026",
       "links": {
-        "pdf": "https://ijcai.org/proceedings/2026/338",
+        "pdf": "https://arxiv.org/abs/2508.09191",
         "code": "https://github.com/ustc-time-series/TokenCast",
         "data": "https://drive.google.com/file/d/1HOCE20FQgLl0xCv_dOmLcTbN1RCZWwqd/view?usp=drive_link"
       }
@@ -258,7 +258,7 @@
       "selected": 0,
       "award": "AAAI 2026",
       "links": {
-        "pdf": "https://ojs.aaai.org/index.php/AAAI/article/view/40434",
+        "pdf": "https://arxiv.org/abs/2512.03360",
         "code": "https://github.com/qingchuanli/HBLR"
       }
     },
