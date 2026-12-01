@@ -56,6 +56,10 @@ const sections = [
 ];
 const linkLabels = { pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'], project: ['Website', '项目主页'], website: ['Website', '网站'], poster: ['Poster', '海报'], slides: ['Slides', '幻灯片'] };
 const linkIcons = { pdf: FileText, code: Code2, data: Database, project: Globe, website: Globe, poster: Presentation, slides: Presentation };
+const allPublications = [...publicationsData.publications]
+  .sort((a, b) => (b.sortDate ?? '').localeCompare(a.sortDate ?? ''));
+const selectedPublications = allPublications.filter(paper => paper.selected === 1)
+  .sort((a, b) => (a.selectedOrder ?? Infinity) - (b.selectedOrder ?? Infinity));
 const news = [...newsData].sort((a, b) => b.month.localeCompare(a.month));
 const recentNewsCount = 6;
 const shortMonths = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
@@ -131,6 +135,7 @@ function SectionHeading({ t, number, title, zh, subtitle, subtitleZh, filter, on
   </div>;
 }
 function WorkCard({ item, type, index, t, onPreview }) {
+  const correspondingAuthorLabel = t('Corresponding Author', '通讯作者');
   return <article className={`work-card ${type}`}>
     <button className="work-image" onClick={() => onPreview(item)} aria-label={t(`Enlarge figure: ${item.title}`, `查看大图：${item.title}`)}>
       <img src={item.thumbnail} alt={item.title} loading="lazy" />
@@ -139,7 +144,21 @@ function WorkCard({ item, type, index, t, onPreview }) {
     <div className="work-content">
       <div className="work-meta"><span className="work-index">{String(index + 1).padStart(2, '0')}</span><span className="venue-badge">{(item.award && t(item.award, item.awardZh || item.award)) || (type === 'publication' ? t('Preprint', '预印本') : t('Open source', '开源项目'))}</span></div>
       <h3>{item.title}</h3>
-      <p className="authors">{item.authors.map((englishName, i) => { const author = t(englishName, chineseAuthorNames[englishName] || englishName); return <React.Fragment key={`${englishName}-${i}`}>{i > 0 && t(', ', '、')}{englishName.includes('Daoyu Wang') ? <strong>{author}</strong> : author}</React.Fragment>; })}</p>
+      <p className="authors">
+        {item.authors.map((englishName, i) => {
+          const author = t(englishName, chineseAuthorNames[englishName] || englishName);
+          const isStudentFirstAuthor = type === 'publication' && i === 1
+            && item.authors[0] === 'Mingyue Cheng' && englishName === 'Daoyu Wang';
+          return <React.Fragment key={`${englishName}-${i}`}>
+            {i > 0 && t(', ', '、')}
+            {englishName.includes('Daoyu Wang') ? <strong>{author}</strong> : author}
+            {isStudentFirstAuthor && t(' (First Student Author)', '（学生一作）')}
+            {englishName === item.correspondingAuthor && (
+              <sup title={correspondingAuthorLabel} aria-label={correspondingAuthorLabel}>*</sup>
+            )}
+          </React.Fragment>;
+        })}
+      </p>
       <p className="venue">{t(item.venue, item.venueZh || item.venue)}</p>
       <div className="work-links">{Object.entries(item.links || {}).map(([key, href]) => { const Icon = linkIcons[key] || Globe; return <a key={key} href={href} target="_blank" rel="noreferrer"><Icon size={14} aria-hidden="true" />{t(...(linkLabels[key] || [key, key]))}</a>; })}</div>
     </div>
@@ -149,6 +168,7 @@ function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('homepage-language') || 'en');
   const dark = useDarkTheme();
   const [pubFilter, setPubFilter] = useState('selected');
+  const visiblePublications = pubFilter === 'all' ? allPublications : selectedPublications;
   const [projectFilter, setProjectFilter] = useState('selected');
   const [active, setActive] = useState('about');
   const [preview, setPreview] = useState(null);
@@ -235,7 +255,7 @@ function App() {
       </div>
       <section id="publications" className="work-section">
         <SectionHeading t={t} number="03" title="Publications" zh="论文与研究" subtitle="PUBLICATIONS" subtitleZh="学术论文" filter={pubFilter} onFilter={setPubFilter} />
-        <Panel className="work-surface"><div className="work-list">{publicationsData.publications.filter(p => pubFilter === 'all' || p.selected === 1).map((p, i) => <WorkCard t={t} onPreview={setPreview} key={p.title} item={p} type="publication" index={i} />)}</div></Panel>
+        <Panel className="work-surface"><div className="work-list">{visiblePublications.map((p, i) => <WorkCard t={t} onPreview={setPreview} key={p.title} item={p} type="publication" index={i} />)}</div></Panel>
 
       </section>
       <section id="projects" className="work-section">

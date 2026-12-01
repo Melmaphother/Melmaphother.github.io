@@ -11,9 +11,12 @@
         "Xin Li",
         "Qi Liu"
       ],
-      "venue": "ACM International Conference on Web Search and Data Mining",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "20th ACM International Conference on Web Search and Data Mining",
+      "sortDate": "2027-02-15",
       "thumbnail": "images/publications/paperarena.png",
       "selected": 1,
+      "selectedOrder": 2,
       "award": "WSDM 2027 (Oral)",
       "links": {
         "pdf": "https://arxiv.org/abs/2510.10909",
@@ -32,9 +35,12 @@
         "Jie Ouyang",
         "Qi Liu"
       ],
-      "venue": "IEEE International Conference on Data Mining (Demo Track)",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "26th IEEE International Conference on Data Mining (Demo Track)",
+      "sortDate": "2026-11-12",
       "thumbnail": "images/publications/claw-r1.png",
       "selected": 1,
+      "selectedOrder": 3,
       "award": "ICDM 2026 Demo",
       "links": {
         "pdf": "https://arxiv.org/abs/2606.09138",
@@ -57,9 +63,12 @@
         "Mingkang Long",
         "Enhong Chen"
       ],
-      "venue": "ACM International Conference on Information and Knowledge Management",
+      "correspondingAuthor": "Qi Liu",
+      "venue": "35th ACM International Conference on Information and Knowledge Management",
+      "sortDate": "2026-11-07",
       "thumbnail": "images/publications/mind2report.png",
       "selected": 1,
+      "selectedOrder": 4,
       "award": "CIKM 2026 (Oral)",
       "links": {
         "pdf": "https://arxiv.org/abs/2601.04879",
@@ -80,7 +89,9 @@
         "Qi Liu",
         "Enhong Chen"
       ],
-      "venue": "ACM International Conference on Information and Knowledge Management (Demo Track)",
+      "correspondingAuthor": "Qi Liu",
+      "venue": "35th ACM International Conference on Information and Knowledge Management (Demo Track)",
+      "sortDate": "2026-11-07",
       "thumbnail": "images/publications/agent-r1.png",
       "selected": 0,
       "award": "CIKM 2026 Demo",
@@ -103,7 +114,9 @@
         "Yitong Zhou",
         "Qi Liu"
       ],
-      "venue": "ACM International Conference on Information and Knowledge Management (Demo Track)",
+      "correspondingAuthor": "Qi Liu",
+      "venue": "35th ACM International Conference on Information and Knowledge Management (Demo Track)",
+      "sortDate": "2026-11-07",
       "thumbnail": "images/publications/tabclaw.png",
       "selected": 0,
       "award": "CIKM 2026 Demo",
@@ -125,7 +138,9 @@
         "Changqing Zhang",
         "Shijin Wang"
       ],
-      "venue": "International Joint Conference on Artificial Intelligence",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "35th International Joint Conference on Artificial Intelligence and 29th European Conference on Artificial Intelligence",
+      "sortDate": "2026-08-15",
       "thumbnail": "images/publications/tokencast.png",
       "selected": 0,
       "award": "IJCAI 2026",
@@ -144,7 +159,9 @@
         "Xiaoyu Tao",
         "Qi Liu"
       ],
-      "venue": "International Conference on Machine Learning",
+      "correspondingAuthor": "Qi Liu",
+      "venue": "43rd International Conference on Machine Learning",
+      "sortDate": "2026-07-06",
       "thumbnail": "images/publications/cogencast.png",
       "selected": 0,
       "award": "ICML 2026",
@@ -164,7 +181,9 @@
         "Ze Guo",
         "Xiaoyu Tao"
       ],
-      "venue": "ACM The Web Conference",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "35th ACM Web Conference",
+      "sortDate": "2026-06-29",
       "thumbnail": "images/publications/memweaver.png",
       "selected": 0,
       "award": "WWW 2026",
@@ -182,15 +201,15 @@
         "Jie Ouyang",
         "Shuo Yu",
         "Chunli Liu",
-        "Shijin Wang",
-        "Qi Liu",
-        "Enhong Chen"
+        "Shijin Wang"
       ],
-      "venue": "Preprint (2026)",
-      "venueZh": "预印本（2026）",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "41st Annual AAAI Conference on Artificial Intelligence",
+      "sortDate": "2027-02-16",
       "thumbnail": "images/publications/capo.png",
       "selected": 1,
-      "award": "",
+      "selectedOrder": 1,
+      "award": "AAAI 2027",
       "links": {
         "pdf": "https://arxiv.org/abs/2604.18401",
         "code": "https://github.com/AgentR1/CAPO",
@@ -210,10 +229,13 @@
         "Qi Liu",
         "Enhong Chen"
       ],
+      "correspondingAuthor": "Qi Liu",
       "venue": "Preprint (2026)",
       "venueZh": "预印本（2026）",
+      "sortDate": "2026-04-14",
       "thumbnail": "images/publications/agent-survey.png",
       "selected": 1,
+      "selectedOrder": 6,
       "award": "",
       "links": {
         "pdf": "https://www.preprints.org/manuscript/202604.0935"
@@ -229,7 +251,9 @@
         "Yuting Zeng",
         "Tongxuan Liu"
       ],
-      "venue": "AAAI Conference on Artificial Intelligence",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "40th Annual AAAI Conference on Artificial Intelligence",
+      "sortDate": "2026-01-20",
       "thumbnail": "images/publications/hblr.png",
       "selected": 0,
       "award": "AAAI 2026",
@@ -248,7 +272,9 @@
         "Qi Liu",
         "Enhong Chen"
       ],
-      "venue": "ACM International Conference on Web Search and Data Mining",
+      "correspondingAuthor": "Qi Liu",
+      "venue": "19th ACM International Conference on Web Search and Data Mining",
+      "sortDate": "2026-02-22",
       "thumbnail": "images/publications/timereasoner.png",
       "selected": 0,
       "award": "WSDM 2026",
@@ -270,7 +296,9 @@
         "Chenyi Lei",
         "Enhong Chen"
       ],
-      "venue": "ACM International Conference on Information and Knowledge Management",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "34th ACM International Conference on Information and Knowledge Management",
+      "sortDate": "2025-11-10",
       "thumbnail": "images/publications/pruningrag.png",
       "selected": 0,
       "award": "CIKM 2025",
@@ -289,9 +317,12 @@
         "Zhiding Liu",
         "Qi Liu"
       ],
-      "venue": "International Conference on Machine Learning",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "42nd International Conference on Machine Learning",
+      "sortDate": "2025-07-13",
       "thumbnail": "images/publications/timedart.png",
       "selected": 1,
+      "selectedOrder": 5,
       "award": "ICML 2025",
       "links": {
         "pdf": "https://arxiv.org/abs/2410.05711",
@@ -311,7 +342,9 @@
         "Qi Liu",
         "Enhong Chen"
       ],
-      "venue": "KDD Cup Workshop",
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "2024 KDD Cup CRAG Workshop",
+      "sortDate": "2024-08-27",
       "thumbnail": "images/publications/crag.png",
       "selected": 0,
       "award": "KDD Cup 2024",
