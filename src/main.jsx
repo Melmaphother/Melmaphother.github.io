@@ -175,6 +175,7 @@ function WorkCard({ item, type, index, t, onPreview }) {
 function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('homepage-language') || 'en');
   const dark = useDarkTheme();
+  const toolsGlass = dark ? { material: 'frost', saturation: 0 } : {};
   const [pubFilter, setPubFilter] = useState('selected');
   const visiblePublications = pubFilter === 'all' ? allPublications : selectedPublications;
   const [projectFilter, setProjectFilter] = useState('selected');
@@ -287,12 +288,12 @@ function App() {
       </div>
     </main>
     <Popover.Root>
-      <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48} material={dark ? 'frost' : undefined}>
+      <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48} {...toolsGlass}>
         <Popover.Trigger className="tools-trigger"><FlaskConical size={20} /><span>{t('More works', '更多工具')}</span><span className="tools-plus">+</span></Popover.Trigger>
       </Surface>
       <Popover.Portal>
         <Popover.Positioner positionMethod="fixed" side="top" align="end" sideOffset={14} collisionPadding={18} className="tools-positioner">
-          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} material={dark ? 'frost' : undefined} />}>
+          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} {...toolsGlass} />}>
             <Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title>
             <p className="tools-subtitle">{t('A few things I have built.', '我做的一些小作品。')}</p>
             {tools.map(([title, en, zh, href, Icon]) => (
