@@ -9,11 +9,10 @@
   --lq-text: #253044; --lq-text-dim: #687384; --lq-accent: #cc785c;
 }
 html[data-theme='dark'] {
-  color-scheme: dark;
-  --tool-paper: #171d28; --tool-panel: #1c2431; --tool-soft: #232d3c;
-  --tool-ink: #e0e5ee; --tool-muted: #a1aaba; --tool-line: #303a4a;
-  --tool-accent: #e0a18a; --tool-accent-hover: #f1bda7; --tool-selected: #44342f;
-  --lq-text: #e0e5ee; --lq-text-dim: #a1aaba; --lq-accent: #e0a18a;
+  background: var(--dark-canvas);
+  --tool-paper: var(--dark-canvas); --tool-panel: var(--dark-panel); --tool-soft: var(--dark-raised);
+  --tool-ink: var(--dark-ink); --tool-heading: var(--dark-heading); --tool-muted: var(--dark-muted); --tool-line: var(--dark-line);
+  --tool-accent: var(--dark-accent); --tool-accent-hover: var(--dark-accent-hover); --tool-selected: var(--dark-active-bg);
 }
 body.tool-page {
   --ink: var(--tool-ink); --muted: var(--tool-muted); --line: var(--tool-line);
@@ -36,7 +35,7 @@ body.tool-page {
 .tool-page [data-icon], .tool-page .toast-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .tool-page ::selection { background: var(--tool-selected); }
 .tool-page .bg-pattern, .tool-page .paper-grid { display: none; }
-.tool-page h1, .tool-page h2 { font-family: Georgia,'Songti SC',serif; color: var(--tool-ink); }
+.tool-page h1, .tool-page h2 { font-family: Georgia,'Songti SC',serif; color: var(--tool-heading, var(--tool-ink)); }
 .tool-page code, .tool-page kbd, .tool-page textarea, .tool-page .preview-text { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
 .tool-page footer { max-width: 1184px; margin: 48px auto 0; padding: 28px 24px 35px; border-top: 1px solid var(--tool-line); color: var(--tool-muted); font: inherit; font-size: 12px; line-height: 1.7; }
 .tool-page footer a { text-decoration: none; }
@@ -44,7 +43,7 @@ body.tool-page {
 .tool-page .footer-brand { font-family: inherit; }
 #tool-chrome { position: sticky; top: 18px; z-index: 40; max-width: 1184px; margin: 18px auto 0; padding: 0 24px; }
 .tool-page .tool-nav > .liqui-glass__content { min-height: 58px; padding: 8px 12px 8px 23px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.tool-page .tool-nav-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--tool-ink); font-size: 15px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.tool-page .tool-nav-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--tool-heading, var(--tool-ink)); font-size: 15px; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .tool-nav-brand > svg { color: var(--tool-accent); }
 .tool-nav-actions { display: flex; gap: 5px; align-items: center; }
 .tool-page .tool-nav-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 36px; min-height: 36px; padding: 8px; border: 0; border-radius: 100px; background: transparent; color: var(--tool-muted); text-decoration: none; font-size: 13px; }
@@ -196,7 +195,7 @@ html[data-theme='dark'] .tool-page :is(.action-btn-primary,.download-button) { -
 @media (max-width: 370px) { .tool-page .tool-nav-actions > a[aria-label='View source on GitHub'] { display: none; } }
 @media (prefers-reduced-transparency: reduce) { .tool-page .tool-glass { --lq-tint: var(--tool-panel); --lq-tint-deep: var(--tool-panel); } .tool-page .liqui-glass__backdrop,.tool-page .liqui-glass__refract,.tool-page .liqui-glass__specular { display: none; } }
 @media (prefers-reduced-motion: reduce) { .tool-page *, .tool-page *::before, .tool-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
-.tool-page[data-tool='qrstamp'] .hero h1 { font-family: Georgia,'Songti SC',serif; color: var(--tool-ink); }
+.tool-page[data-tool='qrstamp'] .hero h1 { font-family: Georgia,'Songti SC',serif; color: var(--tool-heading, var(--tool-ink)); }
 .tool-page[data-tool='qrstamp'] .tool-hero-description { color: var(--tool-muted); font-size: 15px; }
 .tool-page .corner-menu.tool-glass-host { position: absolute; }
 .tool-page .logo-color-controls { background: var(--tool-panel); border-color: var(--tool-line); }
@@ -207,13 +206,10 @@ html[data-theme='dark'] .logo-grid:not(.custom-logo-colors) :is([data-logo='gith
 }
 .tool-page .corner-title { color: var(--tool-muted); }
 .tool-page .placeholder b { color: #253044; }
-/* Each tool keeps its identity while sharing the same material and geometry. */
-.tool-page[data-tool='nanobanana-peel'] { --tool-accent: #b77913; --tool-accent-hover: #94600c; --tool-selected: #fbefd7; --tool-button-ink: #fff; }
-.tool-page[data-tool='texpurify'] { --tool-accent: #357abd; --tool-accent-hover: #29669f; --tool-selected: #e4effb; }
-.tool-page[data-tool='qrstamp'] { --tool-accent: #6657d8; --tool-accent-hover: #5547c1; --tool-selected: #eeebff; }
-html[data-theme='dark'] .tool-page[data-tool='nanobanana-peel'] { --tool-accent: #efb34d; --tool-accent-hover: #ffc96e; --tool-selected: #463a26; }
-html[data-theme='dark'] .tool-page[data-tool='texpurify'] { --tool-accent: #82b6ed; --tool-accent-hover: #acd2fa; --tool-selected: #263d55; }
-html[data-theme='dark'] .tool-page[data-tool='qrstamp'] { --tool-accent: #b1a5f3; --tool-accent-hover: #cec4ff; --tool-selected: #36304e; }
+/* Tool-specific accents in the light theme. */
+:where(html:not([data-theme='dark'])) .tool-page[data-tool='nanobanana-peel'] { --tool-accent: #b77913; --tool-accent-hover: #94600c; --tool-selected: #fbefd7; }
+:where(html:not([data-theme='dark'])) .tool-page[data-tool='texpurify'] { --tool-accent: #357abd; --tool-accent-hover: #29669f; --tool-selected: #e4effb; }
+:where(html:not([data-theme='dark'])) .tool-page[data-tool='qrstamp'] { --tool-accent: #6657d8; --tool-accent-hover: #5547c1; --tool-selected: #eeebff; }
 .tool-page .text-field input:focus-visible { outline: none; }
 
 /* Primary actions stay gently tinted rather than becoming solid color blocks. */

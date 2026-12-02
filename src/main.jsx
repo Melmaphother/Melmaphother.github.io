@@ -1,4 +1,4 @@
-import { getGlassTheme } from './glass-theme.js';
+import { darkNavigationGlass, getGlassTheme } from './glass-theme.js';
 import { toggleTheme, useDarkTheme } from './theme.js';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -229,13 +229,12 @@ function App() {
     <a href="#about" className="skip-link">{t('Skip to content', '跳至正文')}</a>
     <div className="topbar-wrap">
       <Surface
-        className="topbar"
+        className="topbar navigation-glass"
         radius={100}
         bezel={17}
         refraction={75}
-        dispersion={dark ? 0 : 0.025}
-        specular={dark ? 0.19 : undefined}
-        blur={dark ? 10 : 0.35}
+        dispersion={0.025}
+        {...(dark ? darkNavigationGlass : {})}
       >
         <a className="wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
         <nav className="desktop-nav" aria-label={t('Main navigation', '主导航')}>{sections.map(([id, en, zh, Icon]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}><Icon size={14} aria-hidden="true" />{t(en, zh)}</a>)}</nav>

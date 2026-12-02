@@ -5,3 +5,5 @@ export const getGlassTheme = (dark) => ({
   specular: dark ? 0.24 : 0.85,
   profile: 'squircle',
 });
+
+export const darkNavigationGlass = { dispersion: 0, specular: 0.19, blur: 10 };

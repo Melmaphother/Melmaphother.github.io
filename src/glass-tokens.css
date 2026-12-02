@@ -5,10 +5,33 @@
   --lq-rim-lo: rgba(104,121,146,.28);
   --lq-shadow: 0 8px 26px rgba(30,48,75,.09), 0 1px 3px rgba(30,48,75,.035);
 }
-[data-theme='dark'] {
-  --lq-tint: rgba(28,35,47,.92);
-  --lq-tint-deep: rgba(23,30,42,.82);
-  --lq-rim-hi: rgba(207,221,245,.14);
-  --lq-rim-lo: rgba(207,221,245,.04);
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --dark-canvas: #0d1117;
+  --dark-panel: #161b22;
+  --dark-raised: #21252b;
+  --dark-heading: #f4f4f4;
+  --dark-ink: #dde2e8;
+  --dark-muted: #abb2bc;
+  --dark-line: #30363d;
+  --dark-accent: #e8ab92;
+  --dark-accent-hover: #f0c8b5;
+  --dark-active-bg: #ffffff13;
+  --lq-accent: var(--dark-accent);
+  --lq-text: var(--dark-ink);
+  --lq-text-dim: var(--dark-muted);
+  --lq-tint: #22262ced;
+  --lq-tint-deep: #14171ce0;
+  --lq-rim-hi: rgba(255,255,255,.14);
+  --lq-rim-lo: rgba(255,255,255,.04);
   --lq-shadow: 0 5px 24px rgba(0,0,0,.20);
 }
+[data-theme='dark'] .navigation-glass {
+  --lq-tint: #24282eb8;
+  --lq-tint-deep: #12161c8c;
+  --lq-rim-hi: rgba(255,255,255,.12);
+  --lq-shadow: 0 5px 18px rgba(0,0,0,.22);
+  outline: 1px solid rgba(255,255,255,.11);
+  outline-offset: -1px;
+}
+[data-theme='dark'] .navigation-glass .liqui-glass__specular { opacity: .35; }
