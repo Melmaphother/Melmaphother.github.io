@@ -72,7 +72,8 @@
       "award": "CIKM 2026 (Oral)",
       "links": {
         "pdf": "https://arxiv.org/abs/2601.04879",
-        "code": "https://github.com/ustc-ai4science/Mind2Report"
+        "code": "https://github.com/ustc-ai4science/Mind2Report",
+        "project": "https://agentr1.github.io/mind2report/"
       }
     },
     {
@@ -127,6 +128,33 @@
       }
     },
     {
+      "title": "PaperScout: An Autonomous Agent for Academic Paper Search with Process-Aware Sequence-Level Policy Optimization",
+      "authors": [
+        "Tingyue Pan",
+        "Jie Ouyang",
+        "Mingyue Cheng",
+        "Qingchuan Li",
+        "Zirui Liu",
+        "Daoyu Wang",
+        "Mingfan Pan",
+        "Shuo Yu",
+        "Qi Liu",
+        "Enhong Chen"
+      ],
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+      "sortDate": "2026-10-24",
+      "thumbnail": "images/publications/paperscout.png",
+      "selected": 0,
+      "award": "EMNLP 2026 Findings",
+      "links": {
+        "pdf": "https://arxiv.org/abs/2601.10029",
+        "code": "https://github.com/AgentR1/PaperScout",
+        "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data",
+        "project": "https://agentr1.github.io/paperscout/"
+      }
+    },
+    {
       "title": "From Values to Tokens: An LLM-Driven Framework for Context-Aware Time Series Forecasting via Symbolic Discretization",
       "authors": [
         "Xiaoyu Tao",
@@ -167,7 +195,8 @@
       "award": "ICML 2026",
       "links": {
         "pdf": "https://arxiv.org/pdf/2602.03564",
-        "code": "https://github.com/ustc-time-series/CoGenCast"
+        "code": "https://github.com/ustc-time-series/CoGenCast",
+        "dataSources": "https://github.com/ustc-time-series/CoGenCast#datasets"
       }
     },
     {
@@ -189,7 +218,8 @@
       "award": "WWW 2026",
       "links": {
         "pdf": "https://arxiv.org/abs/2510.07713",
-        "code": "https://github.com/fishsure/MemWeaver"
+        "code": "https://github.com/fishsure/MemWeaver",
+        "benchmark": "https://lamp-benchmark.github.io/download"
       }
     },
     {
@@ -213,7 +243,8 @@
       "links": {
         "pdf": "https://arxiv.org/abs/2604.18401",
         "code": "https://github.com/AgentR1/CAPO",
-        "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data"
+        "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data",
+        "project": "https://agentr1.github.io/capo/"
       }
     },
     {
@@ -238,7 +269,8 @@
       "selectedOrder": 6,
       "award": "",
       "links": {
-        "pdf": "https://www.preprints.org/manuscript/202604.0935"
+        "pdf": "https://www.preprints.org/manuscript/202604.0935",
+        "project": "https://agentr1.github.io/"
       }
     },
     {
@@ -259,7 +291,8 @@
       "award": "AAAI 2026",
       "links": {
         "pdf": "https://arxiv.org/abs/2512.03360",
-        "code": "https://github.com/qingchuanli/HBLR"
+        "code": "https://github.com/qingchuanli/HBLR",
+        "data": "https://github.com/qingchuanli/HBLR/tree/main/data"
       }
     },
     {
@@ -351,7 +384,8 @@
       "links": {
         "pdf": "https://arxiv.org/abs/2409.15337",
         "code": "https://github.com/USTCAGI/CRAG-in-KDD-Cup2024",
-        "data": "https://github.com/facebookresearch/CRAG/blob/main/docs/dataset.md#download-crag-data"
+        "data": "https://github.com/facebookresearch/CRAG/blob/main/docs/dataset.md#download-crag-data",
+        "project": "https://agentr1.github.io/crag-kdd-cup/"
       }
     }
   ]

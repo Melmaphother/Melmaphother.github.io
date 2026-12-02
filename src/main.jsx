@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Dialog } from '@base-ui/react/dialog';
 import { Popover } from '@base-ui/react/popover';
-import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, ImageMinus, FileText, QrCode, Code2, Database, Globe, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
+import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, ImageMinus, FileText, QrCode, Code2, Database, Globe, Trophy, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
 import { Button } from './components/button';
 import content from './content.json';
 import newsData from './news.json';
@@ -54,8 +54,16 @@ const sections = [
   ['projects', 'Projects', '项目', Layers],
   ['awards', 'Journey', '经历', BriefcaseBusiness],
 ];
-const linkLabels = { pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'], project: ['Website', '项目主页'], website: ['Website', '网站'], poster: ['Poster', '海报'], slides: ['Slides', '幻灯片'] };
-const linkIcons = { pdf: FileText, code: Code2, data: Database, project: Globe, website: Globe, poster: Presentation, slides: Presentation };
+const linkLabels = {
+  pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'],
+  dataSources: ['Data Sources', '数据来源'], benchmark: ['Benchmark', '评测基准'],
+  project: ['Website', '项目主页'], website: ['Website', '网站'], leaderboard: ['Leaderboard', '排行榜'],
+  poster: ['Poster', '海报'], slides: ['Slides', '幻灯片'],
+};
+const linkIcons = {
+  pdf: FileText, code: Code2, data: Database, dataSources: Database, benchmark: Database,
+  project: Globe, website: Globe, leaderboard: Trophy, poster: Presentation, slides: Presentation,
+};
 const allPublications = [...publicationsData.publications]
   .sort((a, b) => (b.sortDate ?? '').localeCompare(a.sortDate ?? ''));
 const selectedPublications = allPublications.filter(paper => paper.selected === 1)
