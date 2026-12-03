@@ -73,6 +73,7 @@
       "links": {
         "pdf": "https://arxiv.org/abs/2601.04879",
         "code": "https://github.com/ustc-ai4science/Mind2Report",
+        "data": "https://huggingface.co/datasets/Melmaphother/Mind2Report",
         "project": "https://agentr1.github.io/mind2report/"
       }
     },

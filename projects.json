@@ -13,6 +13,7 @@
             "thumbnail": "images/projects/claw-r1.png",
             "selected": 1,
             "links": {
+                "pdf": "https://arxiv.org/abs/2606.09138",
                 "code": "https://github.com/AgentR1/Claw-R1",
                 "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data",
                 "website": "https://agentr1.github.io/Claw-R1/"

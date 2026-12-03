@@ -5,7 +5,8 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Dialog } from '@base-ui/react/dialog';
 import { Popover } from '@base-ui/react/popover';
-import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, ImageMinus, FileText, QrCode, Code2, Database, Globe, Trophy, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
+import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, FileText, Code2, Database, Globe, Trophy, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
+import { MoreWorksPanel } from './components/more-works.jsx';
 import { Button } from './components/button';
 import content from './content.json';
 import newsData from './news.json';
@@ -43,11 +44,6 @@ const chineseAuthorNames = {
   "Xin Li": "李鑫",
   "Jiqian Yang": "杨纪千"
 };
-const tools = [
-  ['Nanobanana Peel', 'AI image background removal', 'AI 图像增加背景透明', 'nanobanana-peel/', ImageMinus],
-  ['TexPurify', 'A cleaner canvas for LaTeX', '清除 LaTeX 文本格式', 'texpurify/', FileText],
-  ['QRStamp', 'Make a QR code your own', '定制你的专属二维码', 'qrstamp/', QrCode],
-];
 const sections = [
   ['about', 'Research', '研究', Compass],
   ['publications', 'Publications', '论文', BookOpen],
@@ -180,6 +176,7 @@ function App() {
   const visiblePublications = pubFilter === 'all' ? allPublications : selectedPublications;
   const [projectFilter, setProjectFilter] = useState('selected');
   const [active, setActive] = useState('about');
+  const [compactTools, setCompactTools] = useState(false);
   const [preview, setPreview] = useState(null);
   const t = (en, zh) => lang === 'zh' ? zh : en;
   const nextLanguage = t('zh', 'en');
@@ -195,6 +192,7 @@ function App() {
     const updateActive = () => {
       frame = 0;
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      setCompactTools(scrollTop > 80);
       if (scrollTop > 0 && scrollHeight - clientHeight - scrollTop <= 2) {
         setActive(sections.at(-1)[0]);
         return;
@@ -288,23 +286,9 @@ function App() {
     </main>
     <Popover.Root>
       <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48} {...toolsGlass}>
-        <Popover.Trigger className="tools-trigger"><FlaskConical size={20} /><span>{t('More works', '更多工具')}</span><span className="tools-plus">+</span></Popover.Trigger>
+        <Popover.Trigger className="tools-trigger" data-compact={compactTools} aria-label={t('More works', '更多工具')}><FlaskConical size={20} aria-hidden="true" /><span>{t('More works', '更多工具')}</span></Popover.Trigger>
       </Surface>
-      <Popover.Portal>
-        <Popover.Positioner positionMethod="fixed" side="top" align="end" sideOffset={14} collisionPadding={18} className="tools-positioner">
-          <Popover.Popup render={<Surface className="tools-panel" radius={26} bezel={20} refraction={55} {...toolsGlass} />}>
-            <Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title>
-            <p className="tools-subtitle">{t('A few things I have built.', '我做的一些小作品。')}</p>
-            {tools.map(([title, en, zh, href, Icon]) => (
-              <a key={title} href={href} className="tool-link" target="_blank" rel="noreferrer">
-                <span className="tool-icon"><Icon size={22} aria-hidden="true" /></span>
-                <div><strong>{title}</strong><span>{t(en, zh)}</span></div>
-                <ArrowUpRight size={17} />
-              </a>
-            ))}
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
+      <MoreWorksPanel t={t} />
     </Popover.Root>
     <Dialog.Root open={!!preview} onOpenChange={open => { if (!open) setPreview(null); }}>
       <Dialog.Portal><Dialog.Backdrop className="dialog-backdrop" /><Dialog.Popup aria-describedby={undefined} render={<Surface className="image-dialog" radius={18} bezel={12} refraction={45} frost={0.16} />}><div className="dialog-header"><Dialog.Title className="preview-title">{preview?.title}</Dialog.Title><Dialog.Close nativeButton={false} render={<Button size="sm" glass={{ radius: 100, bezel: 8 }} className="dialog-close-button" />} aria-label={t('Close image', '关闭图片')}><X size={21} /></Dialog.Close></div>{preview && <img className="preview-image" src={preview.thumbnail} alt={preview.title} />}</Dialog.Popup></Dialog.Portal>

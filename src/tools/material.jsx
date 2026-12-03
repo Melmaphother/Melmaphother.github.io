@@ -5,13 +5,9 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Popover } from '@base-ui/react/popover';
 import { Sun, Moon, House, Github, ChevronDown, FlaskConical, ImageMinus, FileText, QrCode, Ban, Upload, SlidersHorizontal, RotateCw, Copy, Download, WandSparkles, Check, TriangleAlert, X, Clipboard, ShieldCheck } from 'lucide-react';
+import { MoreWorksPanel, tools } from '../components/more-works.jsx';
 import './tools.css';
 
-const tools = [
-  ['nanobanana-peel', 'Nanobanana Peel', 'Remove image backgrounds', ImageMinus],
-  ['texpurify', 'TexPurify', 'Clean LaTeX formatting', FileText],
-  ['qrstamp', 'QRStamp', 'Create custom QR codes', QrCode],
-];
 const current = tools.find(([slug]) => slug === document.body.dataset.tool);
 const iconMap = { Ban, QrCode, Upload, SlidersHorizontal, RotateCw, Copy, Download, WandSparkles, Check, TriangleAlert, X, Clipboard, ShieldCheck, Github, ChevronDown, FileText, ImageMinus };
 const roots = [];
@@ -25,12 +21,15 @@ function Glass({ className = '', children, radius = 100, ...props }) {
 }
 function Header() {
   const dark = useDarkTheme();
-  const [, name, , Icon] = current;
+  const [slug, name, , , Icon] = current;
   return <Theme><Glass className="tool-nav navigation-glass" bezel={17} refraction={75} dispersion={0.025} {...(dark ? darkNavigationGlass : {})}>
-    <a className="tool-nav-brand" href={`/${current[0]}/`}><Icon size={22} /><span>{name}</span></a>
+    <a className="tool-nav-brand" href={`/${slug}/`}><Icon size={22} /><span>{name}</span></a>
     <div className="tool-nav-actions">
-      <Popover.Root><Popover.Trigger className="tool-nav-button tool-switcher" aria-label="Switch tool"><FlaskConical size={17} /><span>Tools</span><ChevronDown size={14} /></Popover.Trigger>
-        <Popover.Portal><Popover.Positioner side="bottom" align="end" sideOffset={12} collisionPadding={16} className="tool-switcher-positioner"><Popover.Popup render={<Glass className="tool-switcher-menu" radius={22} />}><Popover.Title className="tool-menu-title">Small tools</Popover.Title>{tools.map(([slug,title,description,ToolIcon]) => <a className={`tool-menu-link ${slug === current[0] ? 'current' : ''}`} key={slug} href={`/${slug}/`} aria-current={slug === current[0] ? 'page' : undefined}><ToolIcon size={20} /><span><strong>{title}</strong><small>{description}</small></span>{slug === current[0] && <Check size={15} />}</a>)}</Popover.Popup></Popover.Positioner></Popover.Portal>
+      <Popover.Root>
+        <Popover.Trigger className="tool-nav-button tool-switcher" aria-label="More works">
+          <FlaskConical size={17} aria-hidden="true" /><span>More works</span><ChevronDown size={14} aria-hidden="true" />
+        </Popover.Trigger>
+        <MoreWorksPanel currentTool={slug} />
       </Popover.Root>
       <a className="tool-nav-button" href="/" aria-label="Back to homepage" title="Back to homepage"><House size={18} /></a>
       <a className="tool-nav-button" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label="View source on GitHub" title="View source"><Github size={18} /></a>

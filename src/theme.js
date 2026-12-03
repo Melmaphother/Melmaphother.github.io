@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
 
-const themeKey = 'homepage-theme-override';
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 const listeners = new Set();
 
+let manualDark;
+
 function isDark() {
-  const override = localStorage.getItem(themeKey);
-  return override === 'dark' || (override !== 'light' && systemTheme.matches);
+  return manualDark ?? systemTheme.matches;
 }
 
 function refreshTheme() {
@@ -20,9 +20,6 @@ function subscribe(listener) {
 }
 
 systemTheme.addEventListener('change', refreshTheme);
-window.addEventListener('storage', event => {
-  if (event.key === themeKey || event.key === null) refreshTheme();
-});
 refreshTheme();
 
 export function useDarkTheme() {
@@ -30,6 +27,6 @@ export function useDarkTheme() {
 }
 
 export function toggleTheme() {
-  localStorage.setItem(themeKey, isDark() ? 'light' : 'dark');
+  manualDark = !isDark();
   refreshTheme();
 }
