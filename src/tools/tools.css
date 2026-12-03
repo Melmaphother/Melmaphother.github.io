@@ -2,14 +2,14 @@
 @import '../glass-tokens.css';
 
 :root {
-  --tool-paper: #fbfcfe; --tool-panel: #fff; --tool-soft: #f3f5f8;
+  background-color: var(--site-canvas);
+  --tool-paper: var(--site-canvas); --tool-panel: #fff; --tool-soft: #f3f5f8;
   --tool-ink: #253044; --tool-muted: #687384; --tool-line: #e3e7ed;
   --tool-accent: #cc785c; --tool-accent-hover: #a55d4b; --tool-selected: #f4e6df;
   --lq-text: #253044; --lq-text-dim: #687384; --lq-accent: #cc785c;
 }
 html[data-theme='dark'] {
-  background: var(--dark-canvas);
-  --tool-paper: var(--dark-canvas); --tool-panel: var(--dark-panel); --tool-soft: var(--dark-raised);
+  --tool-panel: var(--dark-panel); --tool-soft: var(--dark-raised);
   --tool-ink: var(--dark-ink); --tool-heading: var(--dark-heading); --tool-muted: var(--dark-muted); --tool-line: var(--dark-line);
   --tool-accent: var(--dark-accent); --tool-accent-hover: var(--dark-accent-hover); --tool-selected: var(--dark-active-bg);
 }
