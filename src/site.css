@@ -3,7 +3,6 @@
 @import "./glass-tokens.css";
 
 :root {
-  color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
   --ink: #253044; --muted: #687384; --accent: #cc785c; --accent-hover: #a55d4b; --lq-accent: #cc785c; --line: #e7eaf0;
   --nav-active-bg: rgba(204,120,92,.09);

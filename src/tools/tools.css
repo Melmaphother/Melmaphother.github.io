@@ -2,7 +2,6 @@
 @import '../glass-tokens.css';
 
 :root {
-  color-scheme: light;
   --tool-paper: #fbfcfe; --tool-panel: #fff; --tool-soft: #f3f5f8;
   --tool-ink: #253044; --tool-muted: #687384; --tool-line: #e3e7ed;
   --tool-accent: #cc785c; --tool-accent-hover: #a55d4b; --tool-selected: #f4e6df;

@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+  color-scheme: only light;
   --lq-tint: rgba(255,255,255,.68);
   --lq-tint-deep: rgba(245,248,252,.28);
   --lq-rim-hi: rgba(255,255,255,.95);
