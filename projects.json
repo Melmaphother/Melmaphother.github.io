@@ -18,8 +18,7 @@
                 "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data",
                 "website": "https://agentr1.github.io/Claw-R1/"
             },
-            "award": "Stars 193",
-            "awardZh": "193 颗星",
+            "award": "193 Stars",
             "venueZh": "维护者（2026 年 2 月）"
         },
         {
@@ -36,8 +35,7 @@
             "venue": "Maintainer (Aug. 2025)",
             "thumbnail": "images/projects/science-star.png",
             "selected": 1,
-            "award": "Stars 755",
-            "awardZh": "755 颗星",
+            "award": "755 Stars",
             "links": {
                 "code": "https://github.com/ustc-ai4science/Science-Star",
                 "website": "https://ustcagi-sci.github.io/scistar/"
@@ -82,8 +80,7 @@
             "venue": "Committer (May 2025)",
             "thumbnail": "images/projects/agent-r1.png",
             "selected": 0,
-            "award": "Stars 1,682",
-            "awardZh": "1,682 颗星",
+            "award": "1,682 Stars",
             "links": {
                 "pdf": "https://arxiv.org/abs/2511.14460",
                 "code": "https://github.com/AgentR1/Agent-R1",

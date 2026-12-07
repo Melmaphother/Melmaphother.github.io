@@ -17,7 +17,6 @@
       "selected": 1,
       "selectedOrder": 2,
       "award": "WSDM 2027 (Oral)",
-      "awardZh": "WSDM 2027（口头报告）",
       "links": {
         "pdf": "https://arxiv.org/abs/2510.10909",
         "code": "https://github.com/ustc-ai4science/PaperArena",
@@ -71,7 +70,6 @@
       "selected": 1,
       "selectedOrder": 4,
       "award": "CIKM 2026 (Oral)",
-      "awardZh": "CIKM 2026（口头报告）",
       "links": {
         "pdf": "https://arxiv.org/abs/2601.04879",
         "code": "https://github.com/ustc-ai4science/Mind2Report",
@@ -96,7 +94,6 @@
       "thumbnail": "images/publications/time-r1.png",
       "selected": 0,
       "award": "CIKM 2026 (Oral)",
-      "awardZh": "CIKM 2026（口头报告）",
       "links": {
         "pdf": "https://arxiv.org/abs/2506.10630",
         "code": "https://github.com/ustc-time-series/Time-R1"
