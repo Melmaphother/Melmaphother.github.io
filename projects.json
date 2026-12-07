@@ -20,7 +20,7 @@
             },
             "award": "Stars 193",
             "awardZh": "193 颗星",
-            "venueZh": "维护者（2026年2月）"
+            "venueZh": "维护者（2026 年 2 月）"
         },
         {
             "title": "Science-Star: Platform for Building, Extending, and Experimenting with Scientific Agents",
@@ -42,7 +42,7 @@
                 "code": "https://github.com/ustc-ai4science/Science-Star",
                 "website": "https://ustcagi-sci.github.io/scistar/"
             },
-            "venueZh": "维护者（2025年8月）"
+            "venueZh": "维护者（2025 年 8 月）"
         },
         {
             "title": "GIFT-Eval: General Time Series Forecasting Leaderboard",
@@ -53,11 +53,11 @@
                 "Qi Liu"
             ],
             "venue": "Ranked 1st, June–August 2026 (Jun. 2026)",
-            "venueZh": "2026年6月–8月第一名（2026年6月）",
+            "venueZh": "2026 年 6–8 月第一名（2026 年 6 月）",
             "thumbnail": "images/projects/gift-eval.png",
             "selected": 1,
             "award": "1st Place · Jun–Aug 2026",
-            "awardZh": "第一名 · 2026年6月–8月",
+            "awardZh": "第一名 · 2026 年 6–8 月",
             "links": {
                 "code": "https://github.com/SalesforceAIResearch/gift-eval/blob/main/notebooks/caststar.ipynb",
                 "data": "https://huggingface.co/datasets/Salesforce/GiftEval",
@@ -90,7 +90,7 @@
                 "data": "https://huggingface.co/datasets/Melmaphother/Agent-R1-data",
                 "website": "https://agentr1.github.io/agent-r1/"
             },
-            "venueZh": "贡献者（2025年5月）"
+            "venueZh": "贡献者（2025 年 5 月）"
         },
         {
             "title": "Meta KDD Cup 2024 CRAG · Comprehensive RAG Benchmark",
@@ -113,7 +113,7 @@
                 "data": "https://github.com/facebookresearch/CRAG/blob/main/docs/dataset.md#download-crag-data",
                 "website": "https://agentr1.github.io/crag-kdd-cup/"
             },
-            "venueZh": "贡献者（2024年6月）",
+            "venueZh": "贡献者（2024 年 6 月）",
             "awardZh": "银牌"
         }
     ]

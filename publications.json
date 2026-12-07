@@ -6,7 +6,6 @@
         "Daoyu Wang",
         "Mingyue Cheng",
         "Shuo Yu",
-        "Zirui Liu",
         "Ze Guo",
         "Xin Li",
         "Qi Liu"
@@ -18,6 +17,7 @@
       "selected": 1,
       "selectedOrder": 2,
       "award": "WSDM 2027 (Oral)",
+      "awardZh": "WSDM 2027（口头报告）",
       "links": {
         "pdf": "https://arxiv.org/abs/2510.10909",
         "code": "https://github.com/ustc-ai4science/PaperArena",
@@ -42,6 +42,7 @@
       "selected": 1,
       "selectedOrder": 3,
       "award": "ICDM 2026 Demo",
+      "awardZh": "ICDM 2026 Demo Track",
       "links": {
         "pdf": "https://arxiv.org/abs/2606.09138",
         "code": "https://github.com/AgentR1/Claw-R1",
@@ -70,11 +71,35 @@
       "selected": 1,
       "selectedOrder": 4,
       "award": "CIKM 2026 (Oral)",
+      "awardZh": "CIKM 2026（口头报告）",
       "links": {
         "pdf": "https://arxiv.org/abs/2601.04879",
         "code": "https://github.com/ustc-ai4science/Mind2Report",
         "data": "https://huggingface.co/datasets/Melmaphother/Mind2Report",
         "project": "https://agentr1.github.io/mind2report/"
+      }
+    },
+    {
+      "title": "Time Series Forecasting via Reasoning: A Slow-Thinking Approach with Reinforcement Fine-Tuned LLMs",
+      "authors": [
+        "Yitong Zhou",
+        "Yucong Luo",
+        "Mingyue Cheng",
+        "Qi Liu",
+        "Jiahao Wang",
+        "Daoyu Wang",
+        "Enhong Chen"
+      ],
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "35th ACM International Conference on Information and Knowledge Management",
+      "sortDate": "2026-11-07",
+      "thumbnail": "images/publications/time-r1.png",
+      "selected": 0,
+      "award": "CIKM 2026 (Oral)",
+      "awardZh": "CIKM 2026（口头报告）",
+      "links": {
+        "pdf": "https://arxiv.org/abs/2506.10630",
+        "code": "https://github.com/ustc-time-series/Time-R1"
       }
     },
     {
@@ -97,6 +122,7 @@
       "thumbnail": "images/publications/agent-r1.png",
       "selected": 0,
       "award": "CIKM 2026 Demo",
+      "awardZh": "CIKM 2026 Demo Track",
       "links": {
         "pdf": "https://arxiv.org/abs/2511.14460",
         "code": "https://github.com/AgentR1/Agent-R1",
@@ -122,6 +148,7 @@
       "thumbnail": "images/publications/tabclaw.png",
       "selected": 0,
       "award": "CIKM 2026 Demo",
+      "awardZh": "CIKM 2026 Demo Track",
       "links": {
         "pdf": "https://arxiv.org/abs/2606.10316",
         "code": "https://github.com/ustc-table-mining/TabClaw",
@@ -197,7 +224,7 @@
       "links": {
         "pdf": "https://arxiv.org/pdf/2602.03564",
         "code": "https://github.com/ustc-time-series/CoGenCast",
-        "dataSources": "https://github.com/ustc-time-series/CoGenCast#datasets"
+        "data": "https://github.com/ustc-time-series/CoGenCast#datasets"
       }
     },
     {
@@ -229,10 +256,12 @@
         "Daoyu Wang",
         "Qingchuan Li",
         "Mingyue Cheng",
-        "Jie Ouyang",
         "Shuo Yu",
+        "Jie Ouyang",
         "Chunli Liu",
-        "Shijin Wang"
+        "Shijin Wang",
+        "Qi Liu",
+        "Enhong Chen"
       ],
       "correspondingAuthor": "Mingyue Cheng",
       "venue": "41st Annual AAAI Conference on Artificial Intelligence",

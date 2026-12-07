@@ -53,8 +53,10 @@
     "month": "2026-08",
     "en": "Agent-R1 and TabClaw are accepted to the CIKM 2026 Demo Track.",
     "zh": "Agent-R1 和 TabClaw 被 CIKM 2026 Demo Track 录用。",
-    "highlight": "Agent-R1 and TabClaw",
-    "highlightZh": "Agent-R1 和 TabClaw"
+    "highlights": [
+      { "highlight": "Agent-R1", "url": "https://arxiv.org/abs/2511.14460" },
+      { "highlight": "TabClaw", "url": "https://arxiv.org/abs/2606.10316" }
+    ]
   },
   {
     "month": "2026-06",
@@ -89,8 +91,8 @@
   },
   {
     "month": "2026-04",
-    "en": "TokenCast is accepted to IJCAI-ECAI 2026.",
-    "zh": "TokenCast 被 IJCAI-ECAI 2026 录用。",
+    "en": "TokenCast is accepted to IJCAI 2026.",
+    "zh": "TokenCast 被 IJCAI 2026 录用。",
     "highlight": "TokenCast",
     "url": "https://arxiv.org/abs/2508.09191"
   },
@@ -138,7 +140,7 @@
   {
     "month": "2024-07",
     "en": "Our team wins silver in Tasks 2 and 3 of the Meta KDD Cup 2024 CRAG Challenge.",
-    "zh": "我所在的团队获得 Meta KDD Cup 2024 CRAG 挑战赛 Task 2 和 Task 3 银牌。",
+    "zh": "我所在的团队获得 Meta KDD Cup 2024 CRAG 挑战赛任务 2 和 3 银牌。",
     "highlight": "silver",
     "highlightZh": "银牌",
     "url": "https://discourse.aicrowd.com/t/meta-crag-challenge-2024-winners-announcement/10786"

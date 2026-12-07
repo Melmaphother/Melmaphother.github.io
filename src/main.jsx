@@ -37,9 +37,21 @@ const chineseAuthorNames = {
   "Shijin Wang": "王士进",
   "Jie Ouyang": "欧阳杰",
   "Yucong Luo": "罗彧淙",
+  "Yiju Zhang": "张义举",
   "Yitong Zhou": "周奕同",
   "Yuqian Wang": "王雨乾",
   "Zirui Liu": "刘子瑞",
+  "Qingyang Mao": "毛清扬",
+  "Mingfan Pan": "潘明凡",
+  "Tingyue Pan": "潘廷岳",
+  "Shilong Zhang": "张世龙",
+  "Bokai Pan": "潘铂凯",
+  "Changqing Zhang": "张长清",
+  "Yaguo Liu": "刘亚国",
+  "Jiahao Wang": "王嘉豪",
+  "Yuting Zeng": "曾玉婷",
+  "Tongxuan Liu": "刘童璇",
+  "Chenyi Lei": "雷陈奕",
   "Ze Guo": "郭泽",
   "Xin Li": "李鑫",
   "Jiqian Yang": "杨纪千"
@@ -52,12 +64,12 @@ const sections = [
 ];
 const linkLabels = {
   pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'],
-  dataSources: ['Data Sources', '数据来源'], benchmark: ['Benchmark', '评测基准'],
-  project: ['Website', '项目主页'], website: ['Website', '网站'], leaderboard: ['Leaderboard', '排行榜'],
+  benchmark: ['Benchmark', '评测基准'],
+  project: ['Website', '项目主页'], website: ['Website', '项目主页'], leaderboard: ['Leaderboard', '排行榜'],
   poster: ['Poster', '海报'], slides: ['Slides', '幻灯片'],
 };
 const linkIcons = {
-  pdf: FileText, code: Code2, data: Database, dataSources: Database, benchmark: Database,
+  pdf: FileText, code: Code2, data: Database, benchmark: Database,
   project: Globe, website: Globe, leaderboard: Trophy, poster: Presentation, slides: Presentation,
 };
 const allPublications = [...publicationsData.publications]
@@ -110,23 +122,29 @@ function News({ t }) {
       </button>}
     </div>
     <ul id="news-list" className="news-list">
-      {visibleNews.map(({ month, en, zh, highlight, highlightZh, url }) => {
+      {visibleNews.map(({ month, en, zh, highlight, highlightZh, url, highlights }) => {
         const [year, monthCode] = month.split('-');
         const monthNumber = Number(monthCode);
         const date = t(`${shortMonths[monthNumber - 1]} ${year}`, `${year} 年 ${monthNumber} 月`);
-        const keyword = t(highlight, highlightZh ?? highlight);
-        const [before, after] = t(en, zh).split(keyword);
-        return <li key={en} className="news-item">
-          <time dateTime={month}>[{date}]</time>{' '}
-          {before}
-          <strong>
-            {url ? (
+        let remaining = t(en, zh);
+        const emphasized = (highlights ?? [{ highlight, highlightZh, url }]).map(({ highlight, highlightZh, url }) => {
+          const keyword = t(highlight, highlightZh ?? highlight);
+          const start = remaining.indexOf(keyword);
+          if (start === -1) return null;
+          const before = remaining.slice(0, start);
+          remaining = remaining.slice(start + keyword.length);
+          return <React.Fragment key={keyword}>
+            {before}
+            <strong>{url ? (
               <a href={url} target="_blank" rel="noreferrer">
                 {keyword}<ArrowUpRight size={12} aria-hidden="true" />
               </a>
-            ) : keyword}
-          </strong>
-          {after}
+            ) : keyword}</strong>
+          </React.Fragment>;
+        });
+        return <li key={en} className="news-item">
+          <time dateTime={month}>[{date}]</time>{' '}
+          {emphasized}{remaining}
         </li>;
       })}
     </ul>
@@ -264,7 +282,7 @@ function App() {
       <div className="details-column">
       <div className="intro-grid">
         <Panel className="section-surface intro-section"><div id="about" className="section-anchor" /><SectionHeading t={t} number="01" title="About Me" zh="关于我" subtitle="THE PERSON" subtitleZh="研究者" /><Legacy name="about" /></Panel>
-        <Panel className="section-surface interest-section"><div id="research-interest" className="section-anchor" /><SectionHeading t={t} number="02" title="Research Interests" zh="研究兴趣" subtitle="THE QUESTIONS" subtitleZh="探索方向" /><Legacy name="research-interest" /></Panel>
+        <Panel className="section-surface interest-section"><div id="research-interest" className="section-anchor" /><SectionHeading t={t} number="02" title="Research Interests" zh="研究方向" subtitle="THE QUESTIONS" subtitleZh="探索方向" /><Legacy name="research-interest" /></Panel>
         <News t={t} />
       </div>
       <section id="publications" className="work-section">

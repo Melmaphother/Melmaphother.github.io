@@ -18,6 +18,7 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid #cc785c; outline-offset: 4px; }
 ::selection { background: #f4dfd5; color: #744432; }
 .lang-en .zh-text, .lang-zh .en-text { display: none !important; }
+.lang-zh { --reading-size-adjustment: 1px; }
 .surface { color: var(--ink); }
 .surface > .liqui-glass__content { height: 100%; }
 .page { max-width: 1000px; margin: auto; padding: 0 42px; }
@@ -48,16 +49,16 @@ h1 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 39p
 .section-anchor, .work-section { scroll-margin-top: 105px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
 .eyebrow { display: none; }
-h2 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 25px; line-height: 1.3; font-weight: 550; letter-spacing: -.2px; margin: 0; }
+h2 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: calc(25px + var(--reading-size-adjustment, 0px)); line-height: 1.3; font-weight: 550; letter-spacing: -.2px; margin: 0; }
 .legacy-content section > h2 { display: none; }
-.legacy-content p { font-size: 15px; line-height: 1.9; color: var(--ink); margin: 0 0 13px; }
+.legacy-content p { font-size: calc(15px + var(--reading-size-adjustment, 0px)); line-height: 1.9; color: var(--ink); margin: 0 0 13px; }
 .legacy-content p:last-child { margin-bottom: 0; }
 .interest-section .legacy-content p { margin-bottom: 8px; }
 .legacy-content a { color: var(--accent); }
 .legacy-content a:hover { text-decoration: underline; }
 .legacy-content strong { font-weight: 600; }
 .legacy-content ul, .news-list { list-style: disc; padding-inline-start: 22px; margin: 8px 0 0; }
-.legacy-content li, .news-item { padding: 3px 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
+.legacy-content li, .news-item { padding: 3px 0; color: var(--ink); font-size: calc(15px + var(--reading-size-adjustment, 0px)); line-height: 1.6; }
 .news-section > .section-heading { margin-bottom: 8px; }
 .news-item time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .news-item strong { color: var(--accent); font-weight: inherit; }
@@ -77,14 +78,14 @@ h2 { font-family: Georgia, "Times New Roman", "Songti SC", serif; font-size: 25p
 .work-index { display: none; }
 .venue-badge { font-size: 11px; line-height: 1.4; font-weight: 550; letter-spacing: .2px; color: var(--accent); background: rgba(204,120,92,.075); padding: 3px 7px; border-radius: 4px; }
 h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
-.authors { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0 0 4px; }
+.authors { font-size: calc(13px + var(--reading-size-adjustment, 0px)); line-height: 1.8; color: var(--muted); margin: 0 0 4px; }
 .authors strong { color: var(--ink); font-weight: 600; }
 .venue { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 0 0 9px; }
 .work-links { display: flex; flex-wrap: wrap; gap: 15px; }
 .work-links a { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--accent); padding: 2px 0; }
 .work-links a:hover { text-decoration: underline; }
 .project-grid { display: flex; flex-direction: column; }
-.award-item { display: grid; grid-template-columns: 60px 1fr; gap: 18px; padding: 12px 0; font-size: 14px; line-height: 1.75; }
+.award-item { display: grid; grid-template-columns: 60px 1fr; gap: 18px; padding: 12px 0; font-size: calc(14px + var(--reading-size-adjustment, 0px)); line-height: 1.75; }
 .award-year { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .award-desc { color: var(--ink); }
 :is(.experiences-surface, .internships-surface) .award-item { grid-template-columns: 180px 1fr; gap: 24px; padding: 17px 0; }
@@ -135,12 +136,12 @@ h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
   .email-link svg { display: block; } .academic-portrait { width: 94px; height: 120px; border-radius: 7px; }
   .social-links { gap: 9px 14px; } .social-links a { font-size: 12px; gap: 4px; }
   .intro-grid, .journey-grid { gap: 29px; margin-bottom: 33px; }
-  h2 { font-size: 23px; } .legacy-content p, .legacy-content li, .news-item { font-size: 14px; line-height: 1.85; }
+  h2 { font-size: calc(23px + var(--reading-size-adjustment, 0px)); } .legacy-content p, .legacy-content li, .news-item { font-size: calc(14px + var(--reading-size-adjustment, 0px)); line-height: 1.85; }
   .work-section { margin-bottom: 34px; } .section-heading { gap: 10px; }
   h3 { font-size: 15px; }
-  .authors { font-size: 12px; } .venue { font-size: 12px; } .work-links a { padding: 5px 0; }
+  .authors { font-size: calc(12px + var(--reading-size-adjustment, 0px)); } .venue { font-size: 12px; } .work-links a { padding: 5px 0; }
   .image-hint { opacity: 1; padding: 3px; } .image-hint svg { width: 13px; height: 13px; }
-  .award-item { grid-template-columns: 44px 1fr; gap: 13px; font-size: 13px; }
+  .award-item { grid-template-columns: 44px 1fr; gap: 13px; font-size: calc(13px + var(--reading-size-adjustment, 0px)); }
   :is(.experiences-surface, .internships-surface) .award-item { grid-template-columns: 1fr; gap: 4px; padding: 13px 0; }
   .award-year { font-size: 12px; } .award-desc small { font-size: 12px; }
   .footer-colophon { flex-wrap: wrap; gap: 12px; }
@@ -148,7 +149,7 @@ h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
   .image-dialog { width: calc(100vw - 24px); } .image-dialog > .liqui-glass__content { padding: 17px; }
   .dialog-header h2 { font-size: 14px; } .dialog-description { font-size: 11px; }
 }
-@media (max-width: 370px) { .page { padding: 0 20px; } .hero { gap: 12px; grid-template-columns: 1fr 76px; } .academic-portrait { width: 76px; height: 105px; } h1 { font-size: 28px; } .email-link { font-size: 11px; } h2 { font-size: 21px; } }
+@media (max-width: 370px) { .page { padding: 0 20px; } .hero { gap: 12px; grid-template-columns: 1fr 76px; } .academic-portrait { width: 76px; height: 105px; } h1 { font-size: 28px; } .email-link { font-size: 11px; } h2 { font-size: calc(21px + var(--reading-size-adjustment, 0px)); } }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .surface { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface { --lq-tint: #21252b; --lq-tint-deep: #21252b; } .liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__specular { display: none; } }
 
