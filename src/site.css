@@ -163,8 +163,25 @@ h3 { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 0 0 7px; }
   .dialog-header h2 { font-size: 14px; } .dialog-description { font-size: 11px; }
 }
 @media (max-width: 370px) { .page { padding: 0 20px; } .hero { gap: 12px; grid-template-columns: 1fr 76px; } .academic-portrait { width: 76px; height: 105px; } h1 { font-size: 28px; } .email-link { font-size: 11px; } h2 { font-size: calc(21px + var(--reading-size-adjustment, 0px)); } }
+@media (max-width: 760px) {
+  :where(:root[data-theme='light']) :is(.topbar, .tools-trigger-surface, .tools-panel) {
+    --lq-tint: rgba(255, 255, 255, .58);
+    --lq-tint-deep: rgba(220, 228, 239, .47);
+    --lq-rim-hi: #fff;
+    --lq-rim-lo: rgba(92, 115, 145, .4);
+    --lq-shadow: 0 0 0 .5px rgba(112, 134, 160, .22), 0 8px 22px rgba(30, 48, 75, .13), 0 2px 4px rgba(30, 48, 75, .06);
+  }
+  :where(:root[data-theme='light']) .tools-panel {
+    --lq-tint: rgba(255, 255, 255, .9);
+    --lq-tint-deep: rgba(231, 237, 245, .79);
+  }
+  :where(:root[data-theme='light']) .tools-panel > .liqui-glass__tint {
+    /* LiquiGlass sets this opacity inline. A denser tint keeps overlapping text legible. */
+    opacity: .9 !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media (prefers-reduced-transparency: reduce) { .surface { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface { --lq-tint: #21252b; --lq-tint-deep: #21252b; } .liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__specular { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .surface, :where(:root[data-theme='light']) .tools-panel { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface { --lq-tint: #21252b; --lq-tint-deep: #21252b; } .liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__specular { display: none; } }
 
 .wordmark { display: inline-flex; align-items: center; gap: 9px; }
 .wordmark img { width: 26px; height: 26px; object-fit: contain; }
