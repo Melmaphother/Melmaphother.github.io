@@ -1,6 +1,16 @@
 [
   {
     "month": "2026-12",
+    "en": "PaperArena is featured in the Stanford AI Index Report 2026 and highlighted as one of the key findings in the Science chapter.",
+    "zh": "PaperArena 被《斯坦福 2026 年人工智能指数报告》收录，并入选 Science 章节的重点发现。",
+    "highlights": [
+      { "highlight": "PaperArena" },
+      { "highlight": "Stanford AI Index Report 2026", "highlightZh": "斯坦福 2026 年人工智能指数报告", "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/" },
+      { "highlight": "Science", "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/science" }
+    ]
+  },
+  {
+    "month": "2026-12",
     "en": "CAPO is accepted to AAAI 2027.",
     "zh": "CAPO 被 AAAI 2027 录用。",
     "highlight": "CAPO",
