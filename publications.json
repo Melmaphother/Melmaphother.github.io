@@ -1,6 +1,28 @@
 {
   "publications": [
     {
+      "title": "ScholarQuest: A Taxonomy-Guided Benchmark for Agentic Academic Paper Search in Open Literature Environments",
+      "authors": [
+        "Tingyue Pan",
+        "Mingyue Cheng",
+        "Daoyu Wang",
+        "Yitong Zhou",
+        "Jie Ouyang",
+        "Qi Liu",
+        "Enhong Chen"
+      ],
+      "correspondingAuthor": "Mingyue Cheng",
+      "venue": "15th International Conference on Learning Representations",
+      "sortDate": "2027-04-26",
+      "thumbnail": "images/publications/scholarquest.png",
+      "selected": 0,
+      "award": "ICLR 2027",
+      "links": {
+        "pdf": "https://arxiv.org/abs/2606.20235",
+        "code": "https://github.com/pty12345/ScholarQuest"
+      }
+    },
+    {
       "title": "PaperArena: An Evaluation Benchmark for Tool-Augmented Agentic Reasoning on Scientific Literature",
       "authors": [
         "Daoyu Wang",

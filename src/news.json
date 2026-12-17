@@ -1,6 +1,13 @@
 [
   {
     "month": "2026-12",
+    "en": "ScholarQuest is accepted to ICLR 2027.",
+    "zh": "ScholarQuest 被 ICLR 2027 录用。",
+    "highlight": "ScholarQuest",
+    "url": "https://arxiv.org/abs/2606.20235"
+  },
+  {
+    "month": "2026-12",
     "en": "PaperArena is featured in the Stanford AI Index Report 2026 and highlighted as one of the key findings in the Science chapter.",
     "zh": "PaperArena 被《斯坦福 2026 年人工智能指数报告》收录，并入选 Science 章节的重点发现。",
     "highlights": [
