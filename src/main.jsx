@@ -79,6 +79,11 @@ const selectedPublications = allPublications.filter(paper => paper.selected === 
 const news = [...newsData].sort((a, b) => b.month.localeCompare(a.month));
 const recentNewsCount = 6;
 const shortMonths = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+function formatMonth(date, t) {
+  const [year, monthCode] = date.split('-');
+  const month = Number(monthCode);
+  return t(`${shortMonths[month - 1]} ${year}`, `${year} 年 ${month} 月`);
+}
 function Panel({ className = '', children }) { return <div className={`academic-panel ${className}`}>{children}</div>; }
 function Surface({ className = '', children, ...props }) {
   return <LiquiGlass elevated radius={28} bezel={20} refraction={48} blur={0.35} className={`surface ${className}`} {...props}>{children}</LiquiGlass>;
@@ -123,9 +128,7 @@ function News({ t }) {
     </div>
     <ul id="news-list" className="news-list">
       {visibleNews.map(({ month, en, zh, highlight, highlightZh, url, highlights }) => {
-        const [year, monthCode] = month.split('-');
-        const monthNumber = Number(monthCode);
-        const date = t(`${shortMonths[monthNumber - 1]} ${year}`, `${year} 年 ${monthNumber} 月`);
+        const date = formatMonth(month, t);
         let remaining = t(en, zh);
         const emphasized = (highlights ?? [{ highlight, highlightZh, url }]).map(({ highlight, highlightZh, url }) => {
           const keyword = t(highlight, highlightZh ?? highlight);
@@ -158,11 +161,15 @@ function SectionHeading({ t, number, title, zh, subtitle, subtitleZh, filter, on
 }
 function WorkCard({ item, type, index, t, onPreview }) {
   const correspondingAuthorLabel = t('Corresponding Author', '通讯作者');
+  const month = item.sortDate?.slice(0, 7);
   return <article className={`work-card ${type}`}>
-    <button className="work-image" onClick={() => onPreview(item)} aria-label={t(`Enlarge figure: ${item.title}`, `查看大图：${item.title}`)}>
-      <img src={item.thumbnail} alt={item.title} loading="lazy" />
-      <span className="image-hint"><ImagePlus size={16} /></span>
-    </button>
+    <div className="work-figure">
+      {month && <time className="work-date" dateTime={month}>{formatMonth(month, t)}</time>}
+      <button className="work-image" onClick={() => onPreview(item)} aria-label={t(`Enlarge figure: ${item.title}`, `查看大图：${item.title}`)}>
+        <img src={item.thumbnail} alt={item.title} loading="lazy" />
+        <span className="image-hint"><ImagePlus size={16} /></span>
+      </button>
+    </div>
     <div className="work-content">
       <div className="work-meta"><span className="work-index">{String(index + 1).padStart(2, '0')}</span><span className="venue-badge">{(item.award && t(item.award, item.awardZh || item.award)) || (type === 'publication' ? t('Preprint', '预印本') : t('Open source', '开源项目'))}</span></div>
       <h3>{item.title}</h3>
