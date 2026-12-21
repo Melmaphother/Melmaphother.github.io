@@ -250,15 +250,9 @@ function App() {
   }, []);
   return <LiquiThemeProvider theme={{ glass: getGlassTheme(dark) }}>
     <a href="#about" className="skip-link">{t('Skip to content', '跳至正文')}</a>
-    <div className="topbar-wrap">
-      <Surface
-        className="topbar navigation-glass"
-        radius={100}
-        bezel={17}
-        refraction={75}
-        {...getNavigationGlass(dark)}
-      >
-        <a className="wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
+    <header className="site-navigation">
+      <Surface className="topbar navigation-glass" {...getNavigationGlass(dark)}>
+        <a className="navigation-brand wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
         <nav className="desktop-nav" aria-label={t('Main navigation', '主导航')}>{sections.map(([id, en, zh, Icon]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}><Icon size={14} aria-hidden="true" />{t(en, zh)}</a>)}</nav>
         <div className="nav-controls">
           <button type="button" className="icon-button labeled-icon-button" onClick={() => setLang(nextLanguage)} aria-label={languageAction} title={languageAction}>
@@ -269,7 +263,7 @@ function App() {
           <button className="icon-button" onClick={toggleTheme} aria-label={t(dark ? 'Switch to light theme' : 'Switch to dark theme', dark ? '切换浅色主题' : '切换深色主题')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
         </div>
       </Surface>
-    </div>
+    </header>
     <main id="top" className="page">
       <aside className="profile-sidebar">
       <header className="hero">

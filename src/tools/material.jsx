@@ -22,18 +22,18 @@ function Glass({ className = '', children, radius = 100, ...props }) {
 function Header() {
   const dark = useDarkTheme();
   const [slug, name, , , Icon] = current;
-  return <Theme><Glass className="tool-nav navigation-glass" bezel={17} refraction={75} {...getNavigationGlass(dark)}>
-    <a className="tool-nav-brand" href={`/${slug}/`}><Icon size={22} /><span>{name}</span></a>
-    <div className="tool-nav-actions">
+  return <Theme><Glass className="tool-nav navigation-glass" {...getNavigationGlass(dark)}>
+    <a className="navigation-brand" href={`/${slug}/`}><Icon aria-hidden="true" /><span>{name}</span></a>
+    <div className="nav-controls">
       <Popover.Root>
-        <Popover.Trigger className="tool-nav-button tool-switcher" aria-label="More works">
-          <FlaskConical size={17} aria-hidden="true" /><span>More works</span><ChevronDown size={14} aria-hidden="true" />
+        <Popover.Trigger className="icon-button labeled-icon-button tool-switcher" aria-label="More works">
+          <FlaskConical size={18} aria-hidden="true" /><span>More works</span><ChevronDown size={14} aria-hidden="true" />
         </Popover.Trigger>
         <MoreWorksPanel currentTool={slug} />
       </Popover.Root>
-      <a className="tool-nav-button" href="/" aria-label="Back to homepage" title="Back to homepage"><House size={18} /></a>
-      <a className="tool-nav-button" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label="View source on GitHub" title="View source"><Github size={18} /></a>
-      <button className="tool-nav-button" type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+      <a className="icon-button" href="/" aria-label="Back to homepage" title="Back to homepage"><House size={18} /></a>
+      <a className="icon-button" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label="View source on GitHub" title="View source"><Github size={18} /></a>
+      <button className="icon-button" type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
     </div>
   </Glass></Theme>;
 }

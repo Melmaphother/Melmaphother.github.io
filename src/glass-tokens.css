@@ -2,8 +2,15 @@
   color-scheme: light;
   color-scheme: only light;
   --site-canvas: #fbfcfe;
-  --lq-tint: rgba(255,255,255,.68);
-  --lq-tint-deep: rgba(245,248,252,.28);
+  --site-ink: #253044;
+  --site-muted: #687384;
+  --site-heading: var(--site-ink);
+  --site-line: #e7eaf0;
+  --site-accent: #cc785c;
+  --site-accent-hover: #a55d4b;
+  --site-nav-active-bg: rgba(204,120,92,.09);
+  --lq-tint: #ffffffad;
+  --lq-tint-deep: #f5f8fc47;
   --lq-rim-hi: rgba(255,255,255,.95);
   --lq-rim-lo: rgba(104,121,146,.28);
   --lq-shadow: 0 8px 26px rgba(30,48,75,.09), 0 1px 3px rgba(30,48,75,.035);
@@ -22,6 +29,13 @@
   --dark-accent: #e8ab92;
   --dark-accent-hover: #f0c8b5;
   --dark-active-bg: #ffffff13;
+  --site-ink: var(--dark-ink);
+  --site-muted: var(--dark-muted);
+  --site-heading: var(--dark-heading);
+  --site-line: var(--dark-line);
+  --site-accent: var(--dark-accent);
+  --site-accent-hover: var(--dark-accent-hover);
+  --site-nav-active-bg: var(--dark-active-bg);
   --lq-accent: var(--dark-accent);
   --lq-text: var(--dark-ink);
   --lq-text-dim: var(--dark-muted);
@@ -40,7 +54,27 @@
   outline-offset: -1px;
 }
 
+@media (max-width: 760px) {
+  :where(:root[data-theme='light']) :is(.navigation-glass, .tools-trigger-surface, .tools-panel) {
+    --lq-tint: #ffffff94;
+    --lq-tint-deep: #dce4ef78;
+    --lq-rim-hi: #fff;
+    --lq-rim-lo: rgba(92, 115, 145, .4);
+    --lq-shadow: 0 0 0 .5px rgba(112, 134, 160, .22), 0 8px 22px rgba(30, 48, 75, .13), 0 2px 4px rgba(30, 48, 75, .06);
+  }
+  :where(:root[data-theme='light']) .tools-panel {
+    --lq-tint: #ffffffe6;
+    --lq-tint-deep: #e7edf5c9;
+  }
+  :where(:root[data-theme='light']) .tools-panel > .liqui-glass__tint {
+    /* LiquiGlass sets this opacity inline. A denser tint keeps overlapping text legible. */
+    opacity: .9 !important;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
+  .navigation-glass, :where(:root[data-theme='light']) .tools-panel { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; }
+  [data-theme='dark'] .navigation-glass { --lq-tint: var(--dark-raised); --lq-tint-deep: var(--dark-raised); }
   :root .liqui-glass > :is(.liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__copy, .liqui-glass__specular) {
     display: none;
   }

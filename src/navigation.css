@@ -1,0 +1,80 @@
+:root {
+  --site-content-width: 1280px;
+  --site-content-gutter: 48px;
+  --site-content-top: 124px;
+}
+
+.site-navigation {
+  position: fixed;
+  inset: 18px 0 auto;
+  z-index: 30;
+  padding-inline: var(--site-content-gutter);
+}
+.site-navigation > .navigation-glass { max-width: 1184px; margin-inline: auto; }
+.navigation-glass > .liqui-glass__content {
+  min-height: 54px;
+  padding: 7px 10px 7px 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.site-navigation .navigation-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+  color: var(--site-heading);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navigation-brand > span { overflow: hidden; text-overflow: ellipsis; }
+.navigation-brand > :is(img, svg) { width: 26px; height: 26px; flex-shrink: 0; object-fit: contain; }
+.navigation-brand > svg { padding: 2px; color: var(--site-accent); }
+.nav-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.icon-button, .site-navigation .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--site-muted);
+  background: transparent;
+  text-decoration: none;
+}
+.icon-button:hover { background: rgba(225,233,244,.5); }
+[data-theme='dark'] .icon-button:hover { background: var(--site-nav-active-bg); }
+.labeled-icon-button, .site-navigation .labeled-icon-button {
+  width: auto;
+  gap: 5px;
+  padding-inline: 9px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  :root { --site-content-gutter: 32px; }
+}
+@media (max-width: 850px) {
+  .navigation-glass > .liqui-glass__content { gap: 10px; }
+}
+@media (max-width: 760px) {
+  :root { --site-content-gutter: 24px; --site-content-top: 108px; }
+}
+@media (max-width: 680px) {
+  .site-navigation { top: 12px; }
+  .navigation-glass > .liqui-glass__content { min-height: 50px; padding: 6px 8px 6px 18px; }
+  .site-navigation .navigation-brand { font-size: 14px; }
+}
+@media (max-width: 370px) {
+  :root { --site-content-gutter: 20px; }
+}

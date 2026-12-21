@@ -15,7 +15,6 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melmaphother.github.io/qrstamp/">
     <meta property="og:image" content="https://melmaphother.github.io/qrstamp/assets/qrstamp-logo.png">
-    <meta name="theme-color" content="#6657d8">
     <title>QRStamp — Link to QR Code</title>
     <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
@@ -26,15 +25,15 @@
 </head>
 
 <body class="tool-page" data-tool="qrstamp">
-    <div id="tool-chrome"></div>
+    <header id="tool-chrome" class="site-navigation"></header>
     <div class="paper-grid" aria-hidden="true"></div>
 
 
     <main class="shell">
-        <section class="hero">
+        <header class="tool-hero">
             <h1>Create your QR code.</h1>
-            <p class="tool-hero-description">Style a link or email, then export a crisp QR code.</p>
-        </section>
+            <p>Style a link or email, then export a crisp QR code.</p>
+        </header>
 
         <div class="workspace">
             <form class="config-panel" id="config-form" novalidate>
@@ -465,8 +464,8 @@
     </main>
 
     <footer>
-        <span class="footer-brand"><img src="assets/qrstamp-logo.png" alt="">QRStamp made by <a href="https://melmaphother.github.io/">Daoyu Wang</a></span>
-        <span>All processing happens locally in your browser. Your links and images never leave your device.</span>
+        <p class="footer-brand"><img src="assets/qrstamp-logo.png" alt="">QRStamp made by <a href="https://melmaphother.github.io/">Daoyu Wang</a></p>
+        <p>All processing happens locally in your browser. Your links and images never leave your device.</p>
     </footer>
 
     <script src="vendor/qrcode-generator.min.js"></script>
