@@ -1,0 +1,15 @@
+diff --git a/node_modules/@liqui-design/glass/dist/index.js b/node_modules/@liqui-design/glass/dist/index.js
+--- a/node_modules/@liqui-design/glass/dist/index.js
++++ b/node_modules/@liqui-design/glass/dist/index.js
+@@ -845,8 +845,9 @@ const LiquiGlass = React.forwardRef(function LiquiGlass$1(props, forwardedRef) {
+ 	const filtered = tier === "refract" || tier === "copy";
+ 	const measured = size !== null && tier !== "clear";
+ 	const lit = measured && specular > 0;
+-	const toneLift = Math.round(180 * (1 - .45 * frost)) / 1e3;
+-	const toneRoll = Math.round(140 * (1 - .45 * frost)) / 1e3;
++	// Preserve the backdrop's highlights and shadows through the refraction pass.
++	const toneLift = 0;
++	const toneRoll = 0;
+ 	const bakeRound = roundCorners || !squircleActive;
+ 	const images = React.useMemo(() => {
+ 		if (!measured || !(lit || filtered)) return null;

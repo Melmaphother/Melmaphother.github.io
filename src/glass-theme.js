@@ -2,8 +2,12 @@
 export const getGlassTheme = (dark) => ({
   frost: 0.08,
   dispersion: 0,
-  specular: dark ? 0.24 : 0.85,
+  specular: dark ? 0.4 : 0.85,
+  edgeShade: 0.16,
   profile: 'squircle',
 });
 
-export const darkNavigationGlass = { dispersion: 0, specular: 0.19, blur: 10 };
+const navigationGlass = { dispersion: 0.05 };
+const darkNavigationGlass = { ...navigationGlass, blur: 10 };
+
+export const getNavigationGlass = (dark) => dark ? darkNavigationGlass : navigationGlass;

@@ -39,4 +39,9 @@
   outline: 1px solid rgba(255,255,255,.11);
   outline-offset: -1px;
 }
-[data-theme='dark'] .navigation-glass .liqui-glass__specular { opacity: .35; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root .liqui-glass > :is(.liqui-glass__backdrop, .liqui-glass__refract, .liqui-glass__copy, .liqui-glass__specular) {
+    display: none;
+  }
+}

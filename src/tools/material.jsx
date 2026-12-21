@@ -1,4 +1,4 @@
-import { darkNavigationGlass, getGlassTheme } from '../glass-theme.js';
+import { getGlassTheme, getNavigationGlass } from '../glass-theme.js';
 import { toggleTheme, useDarkTheme } from '../theme.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -22,7 +22,7 @@ function Glass({ className = '', children, radius = 100, ...props }) {
 function Header() {
   const dark = useDarkTheme();
   const [slug, name, , , Icon] = current;
-  return <Theme><Glass className="tool-nav navigation-glass" bezel={17} refraction={75} dispersion={0.025} {...(dark ? darkNavigationGlass : {})}>
+  return <Theme><Glass className="tool-nav navigation-glass" bezel={17} refraction={75} {...getNavigationGlass(dark)}>
     <a className="tool-nav-brand" href={`/${slug}/`}><Icon size={22} /><span>{name}</span></a>
     <div className="tool-nav-actions">
       <Popover.Root>

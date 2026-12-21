@@ -1,4 +1,4 @@
-import { darkNavigationGlass, getGlassTheme } from './glass-theme.js';
+import { getGlassTheme, getNavigationGlass } from './glass-theme.js';
 import { toggleTheme, useDarkTheme } from './theme.js';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -256,8 +256,7 @@ function App() {
         radius={100}
         bezel={17}
         refraction={75}
-        dispersion={0.025}
-        {...(dark ? darkNavigationGlass : {})}
+        {...getNavigationGlass(dark)}
       >
         <a className="wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
         <nav className="desktop-nav" aria-label={t('Main navigation', '主导航')}>{sections.map(([id, en, zh, Icon]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}><Icon size={14} aria-hidden="true" />{t(en, zh)}</a>)}</nav>
