@@ -2,7 +2,7 @@
 
 My personal academic homepage, featuring research interests, publications, projects, and experience. Supports English and Chinese, with light and dark themes.
 
-Visit [melmaphother.github.io](https://melmaphother.github.io/).
+Visit [melmaphother.com](https://melmaphother.com/).
 
 The site also includes three small tools: Nanobanana Peel, TexPurify, and QRStamp.
 
