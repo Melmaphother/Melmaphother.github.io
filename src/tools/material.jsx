@@ -1,5 +1,6 @@
 import { getGlassTheme, getNavigationGlass } from '../glass-theme.js';
 import { toggleTheme, useDarkTheme } from '../theme.js';
+import { useSmoothScroll } from '../use-smooth-scroll.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
@@ -21,6 +22,7 @@ function Glass({ className = '', children, radius = 100, ...props }) {
 }
 function Header() {
   const dark = useDarkTheme();
+  useSmoothScroll({ allowNestedScroll: true });
   const [slug, name, , , Icon] = current;
   return <Theme><Glass className="tool-nav navigation-glass" {...getNavigationGlass(dark)}>
     <a className="navigation-brand" href={`/${slug}/`}><Icon aria-hidden="true" /><span>{name}</span></a>

@@ -1,5 +1,6 @@
 import { getGlassTheme, getNavigationGlass } from './glass-theme.js';
 import { toggleTheme, useDarkTheme } from './theme.js';
+import { useSmoothScroll } from './use-smooth-scroll.js';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
@@ -204,6 +205,7 @@ function App() {
   const [active, setActive] = useState('about');
   const [compactTools, setCompactTools] = useState(false);
   const [preview, setPreview] = useState(null);
+  useSmoothScroll();
   const t = (en, zh) => lang === 'zh' ? zh : en;
   const nextLanguage = t('zh', 'en');
   const languageAction = t('Switch to Chinese', '切换至英文');
@@ -217,29 +219,6 @@ function App() {
     document.title = lang === 'zh' ? '王道宇 - 个人主页' : 'Daoyu Wang - Homepage';
     localStorage.setItem('homepage-language', lang);
   }, [lang]);
-  useEffect(() => {
-    const desktopScroll = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    let lenis;
-    function syncScroll() {
-      lenis?.destroy();
-      lenis = undefined;
-      if (!desktopScroll.matches) return;
-      lenis = new Lenis({
-        lerp: 0.11,
-        wheelMultiplier: 0.95,
-        smoothWheel: true,
-        syncTouch: false,
-        autoRaf: true,
-        anchors: true,
-      });
-    }
-    syncScroll();
-    desktopScroll.addEventListener('change', syncScroll);
-    return () => {
-      desktopScroll.removeEventListener('change', syncScroll);
-      lenis?.destroy();
-    };
-  }, []);
   useEffect(() => {
     let frame = 0;
     const updateActive = () => {
