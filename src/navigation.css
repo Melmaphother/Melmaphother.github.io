@@ -33,7 +33,7 @@
 }
 .navigation-brand > span { overflow: hidden; text-overflow: ellipsis; }
 .navigation-brand > :is(img, svg) { width: 26px; height: 26px; flex-shrink: 0; object-fit: contain; }
-.navigation-brand > svg { padding: 2px; color: var(--site-accent); }
+.navigation-brand > svg { padding: 2px; color: var(--accent); }
 .nav-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 .icon-button, .site-navigation .icon-button {
   display: inline-flex;
