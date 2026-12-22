@@ -47,7 +47,7 @@
       }
     },
     {
-      "title": "Claw-R1: A Step-Level Data Middleware System for Agentic Reinforcement Learning",
+      "title": "AgentWorld: A Data Factory for Training LLM Agents from Multi-Turn Interactions",
       "authors": [
         "Daoyu Wang",
         "Mingyue Cheng",
@@ -411,6 +411,28 @@
         "code": "https://github.com/ustc-time-series/TimeDART",
         "data": "https://drive.google.com/drive/folders/19P---oV4nQ53JgKnE0VX3t_N1jLliVSv?usp=drive_link",
         "poster": "https://icml.cc/virtual/2025/poster/43701"
+      }
+    },
+    {
+      "title": "Routing-based RAG for dynamic question answering: lessons from Meta KDD Cup 2024 CRAG",
+      "authors": [
+        "Jie Ouyang",
+        "Yucong Luo",
+        "Mingyue Cheng",
+        "Daoyu Wang",
+        "Shuo Yu",
+        "Qi Liu",
+        "Enhong Chen"
+      ],
+      "correspondingAuthor": "Jie Ouyang",
+      "venue": "Frontiers of Computer Science",
+      "sortDate": "2026-04-17",
+      "thumbnail": "images/publications/routing-rag.jpg",
+      "selected": 0,
+      "award": "FCS",
+      "links": {
+        "pdf": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51987-z",
+        "project": "https://agentr1.github.io/crag-kdd-cup/"
       }
     },
     {

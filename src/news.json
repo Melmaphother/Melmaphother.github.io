@@ -37,6 +37,13 @@
     "highlight": "The Web Conference 2027"
   },
   {
+    "month": "2026-10",
+    "en": "PaperScout is accepted to Findings of EMNLP 2026.",
+    "zh": "PaperScout 被 Findings of EMNLP 2026 录用。",
+    "highlight": "PaperScout",
+    "url": "https://arxiv.org/abs/2601.10029"
+  },
+  {
     "month": "2026-09",
     "en": "I receive the National Scholarship.",
     "zh": "我获得国家奖学金。",
@@ -54,9 +61,9 @@
   },
   {
     "month": "2026-09",
-    "en": "Claw-R1 is accepted to the ICDM 2026 Demo Track.",
-    "zh": "Claw-R1 被 ICDM 2026 Demo Track 录用。",
-    "highlight": "Claw-R1",
+    "en": "The Claw-R1 demo paper, AgentWorld, was accepted to the ICDM 2026 Demo Track.",
+    "zh": "Claw-R1 的演示论文 AgentWorld 被 ICDM 2026 Demo Track 录用。",
+    "highlight": "AgentWorld",
     "url": "https://arxiv.org/abs/2606.09138"
   },
   {
@@ -74,6 +81,13 @@
       { "highlight": "Agent-R1", "url": "https://arxiv.org/abs/2511.14460" },
       { "highlight": "TabClaw", "url": "https://arxiv.org/abs/2606.10316" }
     ]
+  },
+  {
+    "month": "2026-07",
+    "en": "CastStar ranked first by MASE and second by CRPS on GIFT-Eval.",
+    "zh": "CastStar 在 GIFT-Eval 榜单上按 MASE 排名第一，按 CRPS 排名第二。",
+    "highlight": "CastStar",
+    "url": "https://ustc-time-series.github.io/CastStar/"
   },
   {
     "month": "2026-06",
@@ -98,6 +112,14 @@
     "en": "I serve as a reviewer for the journal Pattern Recognition.",
     "zh": "我担任了 Pattern Recognition 期刊审稿人。",
     "highlight": "Pattern Recognition"
+  },
+  {
+    "month": "2026-04",
+    "en": "Our Router-based RAG paper is published online in Frontiers of Computer Science.",
+    "zh": "我们的基于路由的 RAG 论文在 Frontiers of Computer Science 在线发表。",
+    "highlight": "Router-based RAG",
+    "highlightZh": "基于路由的 RAG",
+    "url": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51987-z"
   },
   {
     "month": "2026-04",
