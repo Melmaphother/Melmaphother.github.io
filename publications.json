@@ -424,12 +424,12 @@
         "Qi Liu",
         "Enhong Chen"
       ],
-      "correspondingAuthor": "Jie Ouyang",
+      "correspondingAuthor": "Mingyue Cheng",
       "venue": "Frontiers of Computer Science",
       "sortDate": "2026-04-17",
       "thumbnail": "images/publications/routing-rag.jpg",
       "selected": 0,
-      "award": "FCS",
+      "award": "FCS 2027",
       "links": {
         "pdf": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51987-z",
         "project": "https://agentr1.github.io/crag-kdd-cup/"
