@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Dialog } from '@base-ui/react/dialog';
 import { Popover } from '@base-ui/react/popover';
+import Lenis from 'lenis';
 import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, FileText, Code2, Database, Globe, Trophy, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
 import { MoreWorksPanel } from './components/more-works.jsx';
 import { Button } from './components/button';
@@ -206,12 +207,39 @@ function App() {
   const t = (en, zh) => lang === 'zh' ? zh : en;
   const nextLanguage = t('zh', 'en');
   const languageAction = t('Switch to Chinese', '切换至英文');
+  function openPreview(item) {
+    Lenis.get(document.documentElement)?.reset();
+    setPreview(item);
+  }
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.body.className = `lang-${lang}`;
     document.title = lang === 'zh' ? '王道宇 - 个人主页' : 'Daoyu Wang - Homepage';
     localStorage.setItem('homepage-language', lang);
   }, [lang]);
+  useEffect(() => {
+    const desktopScroll = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let lenis;
+    function syncScroll() {
+      lenis?.destroy();
+      lenis = undefined;
+      if (!desktopScroll.matches) return;
+      lenis = new Lenis({
+        lerp: 0.11,
+        wheelMultiplier: 0.95,
+        smoothWheel: true,
+        syncTouch: false,
+        autoRaf: true,
+        anchors: true,
+      });
+    }
+    syncScroll();
+    desktopScroll.addEventListener('change', syncScroll);
+    return () => {
+      desktopScroll.removeEventListener('change', syncScroll);
+      lenis?.destroy();
+    };
+  }, []);
   useEffect(() => {
     let frame = 0;
     const updateActive = () => {
@@ -287,12 +315,12 @@ function App() {
       </div>
       <section id="publications" className="work-section">
         <SectionHeading t={t} number="03" title="Publications" zh="论文与研究" subtitle="PUBLICATIONS" subtitleZh="学术论文" filter={pubFilter} onFilter={setPubFilter} />
-        <Panel className="work-surface"><div className="work-list">{visiblePublications.map((p, i) => <WorkCard t={t} onPreview={setPreview} key={p.title} item={p} type="publication" index={i} />)}</div></Panel>
+        <Panel className="work-surface"><div className="work-list">{visiblePublications.map((p, i) => <WorkCard t={t} onPreview={openPreview} key={p.title} item={p} type="publication" index={i} />)}</div></Panel>
 
       </section>
       <section id="projects" className="work-section">
         <SectionHeading t={t} number="04" title="Projects and Competitions" zh="项目与竞赛" subtitle="PROJECTS AND COMPETITIONS" subtitleZh="开源与实践" filter={projectFilter} onFilter={setProjectFilter} />
-        <div className="project-grid">{projectsData.projects.filter(p => projectFilter === 'all' || p.selected === 1).map((p, i) => <Panel key={p.title} className="project-surface"><WorkCard t={t} onPreview={setPreview} item={p} type="project" index={i} /></Panel>)}</div>
+        <div className="project-grid">{projectsData.projects.filter(p => projectFilter === 'all' || p.selected === 1).map((p, i) => <Panel key={p.title} className="project-surface"><WorkCard t={t} onPreview={openPreview} item={p} type="project" index={i} /></Panel>)}</div>
       </section>
       <div className="journey-grid">
         <Panel className="section-surface awards-surface"><div id="awards" className="section-anchor" /><SectionHeading t={t} number="05" title="Awards" zh="荣誉奖项" subtitle="RECOGNITION" subtitleZh="成长印记" /><Legacy name="awards" /></Panel>
@@ -309,7 +337,7 @@ function App() {
       <MoreWorksPanel t={t} />
     </Popover.Root>
     <Dialog.Root open={!!preview} onOpenChange={open => { if (!open) setPreview(null); }}>
-      <Dialog.Portal><Dialog.Backdrop className="dialog-backdrop" /><Dialog.Popup aria-describedby={undefined} render={<Surface className="image-dialog" radius={18} bezel={12} refraction={45} frost={0.16} />}><div className="dialog-header"><Dialog.Title className="preview-title">{preview?.title}</Dialog.Title><Dialog.Close nativeButton={false} render={<Button size="sm" glass={{ radius: 100, bezel: 8 }} className="dialog-close-button" />} aria-label={t('Close image', '关闭图片')}><X size={21} /></Dialog.Close></div>{preview && <img className="preview-image" src={preview.thumbnail} alt={preview.title} />}</Dialog.Popup></Dialog.Portal>
+      <Dialog.Portal><Dialog.Backdrop className="dialog-backdrop" data-lenis-prevent="" /><Dialog.Popup aria-describedby={undefined} data-lenis-prevent="" render={<Surface className="image-dialog" radius={18} bezel={12} refraction={45} frost={0.16} />}><div className="dialog-header"><Dialog.Title className="preview-title">{preview?.title}</Dialog.Title><Dialog.Close nativeButton={false} render={<Button size="sm" glass={{ radius: 100, bezel: 8 }} className="dialog-close-button" />} aria-label={t('Close image', '关闭图片')}><X size={21} /></Dialog.Close></div>{preview && <img className="preview-image" src={preview.thumbnail} alt={preview.title} />}</Dialog.Popup></Dialog.Portal>
     </Dialog.Root>
   </LiquiThemeProvider>;
 }
