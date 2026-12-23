@@ -1,26 +1,24 @@
-import { getGlassTheme, getNavigationGlass } from './glass-theme.js';
-import { toggleTheme, useDarkTheme } from './theme.js';
+import { getGlassTheme } from './glass-theme.js';
+import { useSiteLanguage } from './language.js';
+import { useDarkTheme } from './theme.js';
 import { useSmoothScroll } from './use-smooth-scroll.js';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
-import { Dialog } from '@base-ui/react/dialog';
-import { Popover } from '@base-ui/react/popover';
+import { LiquiThemeProvider } from '@liqui-design/glass';
 import Lenis from 'lenis';
-import { ArrowUpRight, Sun, Moon, Github, Mail, GraduationCap, University, BookOpen, Layers, Compass, BriefcaseBusiness, FlaskConical, X, ImagePlus, MessageCircleQuestion, BookHeart, FileText, Code2, Database, Globe, Trophy, Presentation, Languages, ListFilter, ChevronsDown, ChevronsUp } from 'lucide-react';
-import { MoreWorksPanel } from './components/more-works.jsx';
-import { Button } from './components/button';
+import { ArrowUpRight, FlaskConical, Github, Mail, GraduationCap, University, ImagePlus, FileText, Code2, Database, Globe, Trophy, Presentation, ListFilter, ChevronsDown, ChevronsUp, Sparkles } from 'lucide-react';
+import { FloatingMoreWorks } from './components/more-works.jsx';
+import { SiteColophon } from './components/site-colophon.jsx';
+import { SiteHeader, sections } from './components/site-header.jsx';
+import { ImagePreview } from './components/image-preview.jsx';
 import content from './content.json';
 import newsData from './news.json';
 import publicationsData from '../publications.json';
 import projectsData from '../projects.json';
-import './site.css';
 
 const socialLinks = [
   ['Google Scholar', '谷歌学术', 'https://scholar.google.com/citations?user=uM4iaOUAAAAJ&hl=zh-CN', GraduationCap],
   ['GitHub', 'GitHub', 'https://github.com/melmaphother', Github],
-  ['Zhihu', '知乎', 'https://www.zhihu.com/people/melmaphother/posts', MessageCircleQuestion],
-  ['Xiaohongshu', '小红书', 'https://www.xiaohongshu.com/user/profile/6126f8a100000000010058b0?m_source=pwa', BookHeart],
 ];
 const chineseAuthorNames = {
   "Daoyu Wang": "王道宇",
@@ -58,12 +56,6 @@ const chineseAuthorNames = {
   "Xin Li": "李鑫",
   "Jiqian Yang": "杨纪千"
 };
-const sections = [
-  ['about', 'Research', '研究', Compass],
-  ['publications', 'Publications', '论文', BookOpen],
-  ['projects', 'Projects', '项目', Layers],
-  ['awards', 'Journey', '经历', BriefcaseBusiness],
-];
 const linkLabels = {
   pdf: ['Paper', '论文'], code: ['Code', '代码'], data: ['Data', '数据'],
   benchmark: ['Benchmark', '评测基准'],
@@ -87,9 +79,6 @@ function formatMonth(date, t) {
   return t(`${shortMonths[month - 1]} ${year}`, `${year} 年 ${month} 月`);
 }
 function Panel({ className = '', children }) { return <div className={`academic-panel ${className}`}>{children}</div>; }
-function Surface({ className = '', children, ...props }) {
-  return <LiquiGlass elevated radius={28} bezel={20} refraction={48} blur={0.35} className={`surface ${className}`} {...props}>{children}</LiquiGlass>;
-}
 function WorkFilter({ t, value, onChange }) {
   const isSelected = value === 'selected';
   const label = isSelected ? t('Selected', '精选') : t('All', '全部');
@@ -196,35 +185,30 @@ function WorkCard({ item, type, index, t, onPreview }) {
   </article>;
 }
 function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem('homepage-language') || 'en');
+  const { lang, t, setLang } = useSiteLanguage(['Daoyu Wang - Homepage', '王道宇 - 个人主页']);
   const dark = useDarkTheme();
-  const toolsGlass = dark ? { material: 'frost', saturation: 0 } : {};
   const [pubFilter, setPubFilter] = useState('selected');
   const visiblePublications = pubFilter === 'all' ? allPublications : selectedPublications;
   const [projectFilter, setProjectFilter] = useState('selected');
   const [active, setActive] = useState('about');
-  const [compactTools, setCompactTools] = useState(false);
   const [preview, setPreview] = useState(null);
+
+  useLayoutEffect(() => {
+    // A fragment link can arrive before React has rendered the target section.
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   useSmoothScroll();
-  const t = (en, zh) => lang === 'zh' ? zh : en;
-  const nextLanguage = t('zh', 'en');
-  const languageAction = t('Switch to Chinese', '切换至英文');
   function openPreview(item) {
     Lenis.get(document.documentElement)?.reset();
-    setPreview(item);
+    setPreview({ title: item.title, src: item.thumbnail });
   }
-  useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.body.className = `lang-${lang}`;
-    document.title = lang === 'zh' ? '王道宇 - 个人主页' : 'Daoyu Wang - Homepage';
-    localStorage.setItem('homepage-language', lang);
-  }, [lang]);
   useEffect(() => {
     let frame = 0;
     const updateActive = () => {
       frame = 0;
       const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      setCompactTools(scrollTop > 80);
       if (scrollTop > 0 && scrollHeight - clientHeight - scrollTop <= 2) {
         setActive(sections.at(-1)[0]);
         return;
@@ -257,20 +241,7 @@ function App() {
   }, []);
   return <LiquiThemeProvider theme={{ glass: getGlassTheme(dark) }}>
     <a href="#about" className="skip-link">{t('Skip to content', '跳至正文')}</a>
-    <header className="site-navigation">
-      <Surface className="topbar navigation-glass" {...getNavigationGlass(dark)}>
-        <a className="navigation-brand wordmark" href="#top" aria-label={t('Daoyu Wang, back to top', '王道宇，回到顶部')}><img src="images/favicon/android-chrome-512x512.png" alt="" /><span>{t('Daoyu Wang', '王道宇')}</span></a>
-        <nav className="desktop-nav" aria-label={t('Main navigation', '主导航')}>{sections.map(([id, en, zh, Icon]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}><Icon size={14} aria-hidden="true" />{t(en, zh)}</a>)}</nav>
-        <div className="nav-controls">
-          <button type="button" className="icon-button labeled-icon-button" onClick={() => setLang(nextLanguage)} aria-label={languageAction} title={languageAction}>
-            <Languages size={18} aria-hidden="true" />
-            <span lang={nextLanguage}>{t('中文', 'EN')}</span>
-          </button>
-          <a className="icon-button" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label={t('View source on GitHub', '在 GitHub 查看源码')} title={t('View source', '查看源码')}><Github size={18} aria-hidden="true" /></a>
-          <button className="icon-button" onClick={toggleTheme} aria-label={t(dark ? 'Switch to light theme' : 'Switch to dark theme', dark ? '切换浅色主题' : '切换深色主题')}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-        </div>
-      </Surface>
-    </header>
+    <SiteHeader t={t} setLang={setLang} dark={dark} activeSection={active} />
     <main id="top" className="page">
       <aside className="profile-sidebar">
       <header className="hero">
@@ -281,7 +252,13 @@ function App() {
           </h1>
           <p className="academic-role"><University size={15} aria-hidden="true" /><span>{t('CS Master Student · University of Science and Technology of China', '计算机科学与技术硕士在读 · 中国科学技术大学')}</span></p>
           <a className="email-link" href="mailto:daoyu.wang@mail.ustc.edu.cn"><Mail size={15} aria-hidden="true" /><span>daoyu.wang@mail.ustc.edu.cn</span></a>
-          <div className="social-links">{socialLinks.map(([en, zh, href, Icon]) => <a href={href} key={en} target="_blank" rel="noreferrer"><Icon size={15} aria-hidden="true" />{t(en, zh)}</a>)}</div>
+          <div className="social-links">
+            {socialLinks.map(([en, zh, href, Icon]) => <a href={href} key={en} target="_blank" rel="noreferrer"><Icon size={15} aria-hidden="true" />{t(en, zh)}</a>)}
+            <a href="/blog/"><Sparkles size={15} aria-hidden="true" />{t('Blog', '博客')}</a>
+            <a href="/works/">
+              <FlaskConical size={15} aria-hidden="true" />{t('More Works', '更多作品')}
+            </a>
+          </div>
         </div>
         <img className="academic-portrait" src="images/profile.png" alt={t('Portrait of Daoyu Wang', '王道宇的照片')} fetchPriority="high" />
       </header>
@@ -306,18 +283,13 @@ function App() {
         <Panel className="section-surface experiences-surface"><div id="experiences" className="section-anchor" /><SectionHeading t={t} number="06" title="Education" zh="教育经历" subtitle="EDUCATION" subtitleZh="我的旅程" /><Legacy name="experiences" /></Panel>
         <Panel className="section-surface internships-surface"><div id="internships" className="section-anchor" /><SectionHeading t={t} number="07" title="Internships" zh="实习经历" subtitle="INTERNSHIPS" subtitleZh="实践经历" /><Legacy name="internships" /></Panel>
       </div>
-      <div className="footer-content"><Legacy name="footer" /><div className="footer-colophon"><span>© {new Date().getFullYear()} {t('Daoyu Wang', '王道宇')}</span><span><a href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer">{t('View source', '查看源码')}<Github size={13} aria-hidden="true" /></a></span></div></div>
+      </div>
+      <div className="footer-content">
+        <div className="footer-inner"><Legacy name="footer" /><SiteColophon t={t} /></div>
       </div>
     </main>
-    <Popover.Root>
-      <Surface className="tools-trigger-surface" radius={100} bezel={12} refraction={48} {...toolsGlass}>
-        <Popover.Trigger className="tools-trigger" data-compact={compactTools} aria-label={t('More works', '更多工具')}><FlaskConical size={20} aria-hidden="true" /><span>{t('More works', '更多工具')}</span></Popover.Trigger>
-      </Surface>
-      <MoreWorksPanel t={t} />
-    </Popover.Root>
-    <Dialog.Root open={!!preview} onOpenChange={open => { if (!open) setPreview(null); }}>
-      <Dialog.Portal><Dialog.Backdrop className="dialog-backdrop" data-lenis-prevent="" /><Dialog.Popup aria-describedby={undefined} data-lenis-prevent="" render={<Surface className="image-dialog" radius={18} bezel={12} refraction={45} frost={0.16} />}><div className="dialog-header"><Dialog.Title className="preview-title">{preview?.title}</Dialog.Title><Dialog.Close nativeButton={false} render={<Button size="sm" glass={{ radius: 100, bezel: 8 }} className="dialog-close-button" />} aria-label={t('Close image', '关闭图片')}><X size={21} /></Dialog.Close></div>{preview && <img className="preview-image" src={preview.thumbnail} alt={preview.title} />}</Dialog.Popup></Dialog.Portal>
-    </Dialog.Root>
+    <FloatingMoreWorks t={t} />
+    <ImagePreview image={preview} onClose={() => setPreview(null)} t={t} />
   </LiquiThemeProvider>;
 }
 createRoot(document.getElementById('root')).render(<App />);

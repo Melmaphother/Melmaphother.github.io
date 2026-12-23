@@ -45,7 +45,7 @@
   --lq-rim-lo: rgba(255,255,255,.04);
   --lq-shadow: 0 5px 24px rgba(0,0,0,.20);
 }
-[data-theme='dark'] .navigation-glass {
+[data-theme='dark'] :is(.navigation-glass, .image-dialog) {
   --lq-tint: #24282eb8;
   --lq-tint-deep: #12161c8c;
   --lq-rim-hi: rgba(255,255,255,.12);
@@ -55,7 +55,7 @@
 }
 
 @media (max-width: 760px) {
-  :where(:root[data-theme='light']) :is(.navigation-glass, .tools-trigger-surface, .tools-panel) {
+  :where(:root[data-theme='light']) :is(.navigation-glass, .image-dialog, .tools-trigger-surface, .tools-panel) {
     --lq-tint: #ffffff94;
     --lq-tint-deep: #dce4ef78;
     --lq-rim-hi: #fff;

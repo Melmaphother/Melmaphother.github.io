@@ -1,44 +1,67 @@
 import React from 'react';
 import { Popover } from '@base-ui/react/popover';
 import { LiquiGlass } from '@liqui-design/glass';
-import { ArrowUpRight, Check, FileText, ImageMinus, QrCode } from 'lucide-react';
+import { ArrowUpRight, Check, FlaskConical } from 'lucide-react';
 import { useDarkTheme } from '../theme.js';
-import './more-works.css';
+import { tools, toolUrl } from '../tools/catalog.js';
 
-export const tools = [
-  ['nanobanana-peel', 'Nanobanana Peel', 'AI image background removal', 'AI 图像增加背景透明', ImageMinus],
-  ['texpurify', 'TexPurify', 'A cleaner canvas for LaTeX', '清除 LaTeX 文本格式', FileText],
-  ['qrstamp', 'QRStamp', 'Make a QR code your own', '定制你的专属二维码', QrCode],
-];
+export function FloatingControlSurface({ children, className = '' }) {
+  const dark = useDarkTheme();
+  const glass = dark ? { material: 'frost', saturation: 0 } : {};
+  return <LiquiGlass className={`surface tools-trigger-surface ${className}`} elevated radius={100} bezel={12} refraction={48} blur={0.35} {...glass}>
+    {children}
+  </LiquiGlass>;
+}
 
-export function MoreWorksPanel({ t = en => en, currentTool }) {
+export function FloatingMoreWorks({ t = en => en, currentTool, additionalOffset = 0 }) {
+  const label = t('More works', '更多作品');
+
+  return <Popover.Root>
+    <FloatingControlSurface>
+      <Popover.Trigger
+        className="tools-trigger"
+        aria-label={label}
+      >
+        <FlaskConical size={20} aria-hidden="true" />
+        <span className="tools-trigger-label" aria-hidden="true"><span>{label}</span></span>
+      </Popover.Trigger>
+    </FloatingControlSurface>
+    <MoreWorksPanel t={t} currentTool={currentTool} additionalOffset={additionalOffset} />
+  </Popover.Root>;
+}
+
+function MoreWorksPanel({ t, currentTool, additionalOffset }) {
   const dark = useDarkTheme();
   const panelGlass = dark ? { material: 'frost', saturation: 0 } : {};
   return <Popover.Portal>
     <Popover.Positioner
       positionMethod="fixed"
-      side={currentTool ? 'bottom' : 'top'}
+      side="top"
       align="end"
-      sideOffset={currentTool ? 12 : 14}
+      sideOffset={14 + additionalOffset}
+      collisionAvoidance={additionalOffset > 0 ? { side: 'none', align: 'shift' } : undefined}
       collisionPadding={18}
       className="tools-positioner"
     >
-      <Popover.Popup render={<LiquiGlass className="tools-panel" elevated radius={26} bezel={20} refraction={55} blur={0.35} {...panelGlass} />}>
-        <Popover.Title className="tools-title">{t('More Works', '更多工具')}</Popover.Title>
-        <Popover.Description className="tools-subtitle">{t('A few things I have built.', '我做的一些小作品。')}</Popover.Description>
-        {tools.map(([slug, title, en, zh, Icon]) => {
+      <Popover.Popup data-lenis-prevent="" render={<LiquiGlass className="tools-panel" elevated radius={26} bezel={20} refraction={55} blur={0.35} {...panelGlass} />}>
+        <Popover.Title className="tools-title">
+          <a href="/works/">{t('More Works', '更多作品')}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        </Popover.Title>
+        <Popover.Description className="tools-subtitle">{t('A few things I have built.', '我做的一些小工具')}</Popover.Description>
+        {tools.map(({ slug, name, shortDescription, Icon }) => {
           const current = slug === currentTool;
           const EndIcon = current ? Check : ArrowUpRight;
           return <a
             key={slug}
-            href={`/${slug}/`}
+            href={toolUrl(slug)}
             className="tool-link"
+            data-tool={slug}
             aria-current={current ? 'page' : undefined}
             target={currentTool ? undefined : '_blank'}
             rel={currentTool ? undefined : 'noreferrer'}
           >
             <span className="tool-icon"><Icon size={22} aria-hidden="true" /></span>
-            <div><strong>{title}</strong><span>{t(en, zh)}</span></div>
+            <div><strong>{name}</strong><span>{t(...shortDescription)}</span></div>
             <EndIcon size={17} aria-hidden="true" />
           </a>;
         })}

@@ -21,10 +21,11 @@
     <meta property="og:title" content="🔬 TexPurify - LaTeX Text Cleaner">
     <meta property="og:description" content="Clean LaTeX text by removing formatting commands for academic writing">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://melmaphother.com/texpurify/">
+    <meta property="og:url" content="https://melmaphother.com/works/texpurify/">
     <title>TexPurify - LaTeX Text Cleaner</title>
-    <link rel="canonical" href="https://melmaphother.com/texpurify/">
+    <link rel="canonical" href="https://melmaphother.com/works/texpurify/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="/src/tools/tools.css">
 </head>
 
 <body class="tool-page" data-tool="texpurify">
@@ -83,7 +84,7 @@
                             <span class="preview-card-title">Purified</span>
                             <div class="preview-card-actions">
                                 <button class="action-btn action-btn-primary" id="btn-copy" title="Copy to clipboard">
-                                    <span data-icon="Copy" aria-hidden="true"></span>
+                                    <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
                                     <span>Copy</span>
                                 </button>
                             </div>
@@ -106,18 +107,15 @@
             </div>
         </main>
 
-        <footer>
+        <footer class="site-footer">
             <p>TexPurify made by <a href="/" target="_blank">Daoyu Wang</a></p>
             <p>All processing happens locally in your browser. Your text never leaves your
                 device.</p>
+            <div id="tool-colophon"></div>
         </footer>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast" role="status" aria-live="polite">
-        <span class="toast-icon" aria-hidden="true"></span>
-        <span class="toast-message">Text purified successfully!</span>
-    </div>
+    <div id="tool-actions"></div>
 
     <script>
         // Formatting commands configuration
@@ -146,7 +144,6 @@
         const purifiedText = document.getElementById('purified-text');
         const removedCount = document.getElementById('removed-count');
         const savedCount = document.getElementById('saved-count');
-        const toast = document.getElementById('toast');
 
         // State: selected commands (default: all selected)
         let selectedCommands = new Set(Object.keys(formattingCommands));
@@ -394,8 +391,7 @@
 
             try {
                 await navigator.clipboard.writeText(text);
-                showToast('Copied to clipboard!', '📋');
-            } catch (err) {
+            } catch {
                 // Fallback for older browsers
                 const textArea = document.createElement('textarea');
                 textArea.value = text;
@@ -404,24 +400,20 @@
                 document.body.appendChild(textArea);
                 textArea.select();
                 try {
-                    document.execCommand('copy');
-                    showToast('Copied to clipboard!', '📋');
-                } catch (err) {
+                    if (!document.execCommand('copy')) throw new Error('Clipboard access is unavailable.');
+                } catch {
                     showToast('Failed to copy', '❌');
+                    return;
+                } finally {
+                    textArea.remove();
                 }
-                document.body.removeChild(textArea);
             }
+            btnCopy.dispatchEvent(new Event('tool-copy-success'));
+            showToast('Copied to clipboard!');
         }
 
         function showToast(message, icon = '✅') {
-            const toastEl = document.getElementById('toast');
-            document.dispatchEvent(new CustomEvent('tool-toast', { detail: icon }));
-            toastEl.querySelector('.toast-message').textContent = message;
-            toastEl.classList.add('visible');
-
-            setTimeout(() => {
-                toastEl.classList.remove('visible');
-            }, 3000);
+            document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
         }
     </script>
     <script type="module" src="/src/tools/material.jsx"></script>

@@ -1,0 +1,13 @@
+.site-footer { grid-column: 1 / -1; width: min(100%, 900px); margin-inline: auto; }
+.footer-colophon {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 13px;
+  color: var(--site-muted);
+  font-size: 11px;
+}
+.footer-colophon a { display: inline-flex; align-items: center; gap: 5px; }
+@media (max-width: 680px) {
+  .footer-colophon { flex-wrap: wrap; gap: 12px; }
+}

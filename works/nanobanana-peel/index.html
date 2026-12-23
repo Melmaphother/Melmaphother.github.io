@@ -21,10 +21,11 @@
     <meta property="og:title" content="🍌 Nanobanana Peel - Background Remover">
     <meta property="og:description" content="Remove backgrounds from AI-generated images instantly in your browser">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://melmaphother.com/nanobanana-peel/">
+    <meta property="og:url" content="https://melmaphother.com/works/nanobanana-peel/">
     <title>Nanobanana Peel - Background Remover</title>
-    <link rel="canonical" href="https://melmaphother.com/nanobanana-peel/">
+    <link rel="canonical" href="https://melmaphother.com/works/nanobanana-peel/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="/src/tools/tools.css">
 </head>
 
 <body class="tool-page" data-tool="nanobanana-peel">
@@ -47,14 +48,18 @@
             </div>
 
             <!-- Settings Panel -->
-            <div class="settings-panel" id="settings-panel">
+            <div class="settings-panel visible">
                 <div class="settings-header">
                     <span class="settings-title"><span data-icon="SlidersHorizontal" aria-hidden="true"></span>Settings</span>
+                    <button type="button" class="action-btn" id="reset-settings" aria-label="Reset settings">
+                        <span data-icon="RotateCcw" aria-hidden="true"></span>
+                        <span>Reset</span>
+                    </button>
                 </div>
                 <div class="settings-grid">
                     <div class="setting-item">
                         <div class="setting-label">
-                            <span>Transparency Threshold</span>
+                            <label for="threshold-slider">Transparency Threshold</label>
                             <span class="setting-value" id="threshold-value">0.10</span>
                         </div>
                         <input type="range" id="threshold-slider" min="0" max="0.5" step="0.01" value="0.1">
@@ -63,10 +68,10 @@
                     </div>
                     <div class="setting-item">
                         <div class="setting-label">
-                            <span>Background Color</span>
+                            <label for="bg-color-input">Background Color</label>
                         </div>
                         <div class="color-picker-wrapper">
-                            <input type="color" id="bg-color-picker" value="#ffffff">
+                            <input type="color" id="bg-color-picker" value="#ffffff" aria-label="Background Color Picker">
                             <input type="text" class="color-input" id="bg-color-input" value="#ffffff"
                                 placeholder="#hex or r, g, b">
                         </div>
@@ -76,26 +81,22 @@
             </div>
 
             <!-- Preview Section -->
-            <div class="preview-section" id="preview-section">
+            <div class="preview-section visible">
                 <div class="preview-grid">
                     <div class="preview-card">
                         <div class="preview-card-header">
                             <span class="preview-card-title">Original</span>
-                            <button class="action-btn" id="btn-process" title="Re-process image">
-                                <span data-icon="RotateCw" aria-hidden="true"></span>
-                                <span>Reprocess</span>
-                            </button>
                         </div>
                         <div class="preview-card-body">
-                            <img id="original-preview" alt="Original image">
+                            <img id="original-preview" src="favicon.svg" alt="Nanobanana Peel icon on a white background">
                         </div>
                     </div>
-                    <div class="preview-card">
+                    <div class="preview-card" id="processed-card">
                         <div class="preview-card-header">
                             <span class="preview-card-title">Processed</span>
                             <div class="preview-card-actions">
                                 <button class="action-btn" id="btn-copy" disabled title="Copy PNG to clipboard">
-                                    <span data-icon="Copy" aria-hidden="true"></span>
+                                    <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
                                     <span>Copy</span>
                                 </button>
                                 <button class="action-btn action-btn-primary" id="btn-download" disabled
@@ -113,40 +114,38 @@
             </div>
         </main>
 
-        <footer>
+        <footer class="site-footer">
             <p>Nanobanana Peel made by <a href="/" target="_blank">Daoyu Wang</a></p>
             <p>All processing happens locally in your browser. Your images never leave your
                 device.</p>
+            <div id="tool-colophon"></div>
         </footer>
     </div>
 
-    <!-- Toast -->
-    <div class="toast" id="toast" role="status" aria-live="polite">
-        <span class="toast-icon" aria-hidden="true"></span>
-        <span class="toast-message">Image processed successfully!</span>
-    </div>
+    <div id="tool-actions"></div>
 
     <script>
         // DOM Elements
         const uploadZone = document.getElementById('upload-zone');
         const fileInput = document.getElementById('file-input');
-        const settingsPanel = document.getElementById('settings-panel');
-        const previewSection = document.getElementById('preview-section');
+        const previewSection = document.querySelector('.preview-section');
         const originalPreview = document.getElementById('original-preview');
         const processedPreview = document.getElementById('processed-preview');
+        const processedCard = document.getElementById('processed-card');
         const thresholdSlider = document.getElementById('threshold-slider');
         const thresholdValue = document.getElementById('threshold-value');
         const bgColorPicker = document.getElementById('bg-color-picker');
         const bgColorInput = document.getElementById('bg-color-input');
-        const btnProcess = document.getElementById('btn-process');
         const btnCopy = document.getElementById('btn-copy');
         const btnDownload = document.getElementById('btn-download');
-        const toast = document.getElementById('toast');
+        const canvas = document.createElement('canvas');
 
         // State
         let originalImage = null;
         let processedDataURL = null;
         let fileName = 'image';
+        let imageRequest = 0;
+        let processTimer;
 
         // === Event Listeners ===
 
@@ -191,26 +190,44 @@
         });
 
         // Threshold slider
-        thresholdSlider.addEventListener('input', (e) => {
-            thresholdValue.textContent = parseFloat(e.target.value).toFixed(2);
+        function syncThresholdValue() {
+            thresholdValue.textContent = Number(thresholdSlider.value).toFixed(2);
+        }
+        thresholdSlider.addEventListener('input', () => {
+            syncThresholdValue();
+            scheduleProcessing();
         });
 
         // Color picker
-        bgColorPicker.addEventListener('input', (e) => {
-            bgColorInput.value = e.target.value;
-        });
+        function syncPickedColor() {
+            bgColorInput.value = bgColorPicker.value;
+            scheduleProcessing();
+        }
+        bgColorPicker.addEventListener('input', syncPickedColor);
+        bgColorPicker.addEventListener('change', syncPickedColor);
 
         // Color input - supports both hex and rgb
         bgColorInput.addEventListener('change', (e) => {
             const color = parseColorInput(e.target.value);
             if (color) {
                 bgColorPicker.value = color.hex;
-                bgColorInput.value = color.hex;
+                scheduleProcessing();
+            } else {
+                showToast('Enter a valid hex or RGB color', '⚠️');
             }
+            bgColorInput.value = bgColorPicker.value;
+        });
+        bgColorInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') bgColorInput.blur();
         });
 
-        // Process button
-        btnProcess.addEventListener('click', processImage);
+        document.getElementById('reset-settings').addEventListener('click', () => {
+            thresholdSlider.value = thresholdSlider.defaultValue;
+            syncThresholdValue();
+            bgColorPicker.value = bgColorPicker.defaultValue;
+            bgColorInput.value = bgColorInput.defaultValue;
+            scheduleProcessing(0);
+        });
 
         // Copy button
         btnCopy.addEventListener('click', copyImage);
@@ -221,102 +238,88 @@
         // === Functions ===
 
         function handleFile(file) {
-            if (!file.type.startsWith('image/')) {
+            if (!file?.type.startsWith('image/')) {
                 showToast('Please upload an image file', '⚠️');
                 return;
             }
 
-            fileName = file.name.replace(/\.[^/.]+$/, '');
-
+            const request = ++imageRequest;
             const reader = new FileReader();
-            reader.onload = (e) => {
-                originalImage = new Image();
-                originalImage.onload = () => {
-                    originalPreview.src = e.target.result;
-                    processedPreview.src = '';
-                    processedDataURL = null;
-                    btnCopy.disabled = true;
-                    btnDownload.disabled = true;
-
-                    settingsPanel.classList.add('visible');
-                    previewSection.classList.add('visible');
-
-                    // Auto-process
-                    processImage();
-                };
-                originalImage.src = e.target.result;
-            };
+            reader.onload = () => loadImage(reader.result, file.name.replace(/\.[^/.]+$/, ''), request);
+            reader.onerror = () => reportImageError(request);
             reader.readAsDataURL(file);
         }
 
-        function processImage() {
+        function reportImageError(request) {
+            if (request === imageRequest) showToast('Could not open the image', '❌');
+        }
+
+        async function loadImage(src, name, request, example = false) {
+            if (request !== imageRequest) return;
+
+            const image = new Image();
+            image.src = src;
+            try {
+                await image.decode();
+                if (request !== imageRequest) return;
+
+                originalImage = image;
+                fileName = name;
+                previewSection.toggleAttribute('data-example', example);
+                originalPreview.alt = example ? 'Nanobanana Peel icon on a white background' : 'Original image';
+                originalPreview.src = src;
+                processedPreview.removeAttribute('src');
+                scheduleProcessing(0, !example);
+            } catch {
+                reportImageError(request);
+            }
+        }
+
+        function scheduleProcessing(delay = 180, announce = false) {
             if (!originalImage) return;
 
-            // Show processing state on button
-            btnProcess.classList.add('processing');
+            clearTimeout(processTimer);
+            processedDataURL = null;
+            btnCopy.disabled = true;
+            btnDownload.disabled = true;
+            processedCard.setAttribute('aria-busy', 'true');
+            processTimer = setTimeout(() => processImage(announce), delay);
+        }
 
-            // Use setTimeout to allow UI to update
-            setTimeout(() => {
-                try {
-                    const threshold = parseFloat(thresholdSlider.value);
-                    const colorResult = parseColorInput(bgColorInput.value);
-                    const bgColor = colorResult ? colorResult.rgb : { r: 255, g: 255, b: 255 };
+        function processImage(announce) {
+            try {
+                const threshold = Number(thresholdSlider.value);
+                const background = hexToRgb(bgColorPicker.value);
+                const maxDistance = Math.sqrt(255 * 255 * 3);
+                if (canvas.width !== originalImage.naturalWidth) canvas.width = originalImage.naturalWidth;
+                if (canvas.height !== originalImage.naturalHeight) canvas.height = originalImage.naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(originalImage, 0, 0);
 
-                    // Create canvas
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    canvas.width = originalImage.width;
-                    canvas.height = originalImage.height;
-
-                    // Draw original image
-                    ctx.drawImage(originalImage, 0, 0);
-
-                    // Get image data
-                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const data = imageData.data;
-
-                    // Max distance in RGB space
-                    const maxDistance = Math.sqrt(255 * 255 * 3); // ≈ 441.67
-
-                    // Process each pixel
-                    for (let i = 0; i < data.length; i += 4) {
-                        const r = data[i];
-                        const g = data[i + 1];
-                        const b = data[i + 2];
-
-                        // Calculate Euclidean distance to background color
-                        const dr = r - bgColor.r;
-                        const dg = g - bgColor.g;
-                        const db = b - bgColor.b;
-                        const distance = Math.sqrt(dr * dr + dg * dg + db * db);
-
-                        // Normalize distance to [0, 1]
-                        const normalizedDistance = distance / maxDistance;
-
-                        // Apply transparency based on threshold
-                        if (normalizedDistance < threshold) {
-                            data[i + 3] = 0; // Fully transparent
-                        }
-                        // Else keep original alpha
-                    }
-
-                    // Put processed data back
-                    ctx.putImageData(imageData, 0, 0);
-
-                    // Get result
-                    processedDataURL = canvas.toDataURL('image/png');
-                    processedPreview.src = processedDataURL;
-                    btnCopy.disabled = false;
-                    btnDownload.disabled = false;
-
-                    showToast('Processed!', '✅');
-                } catch (error) {
-                    console.error('Processing error:', error);
-                    showToast('Error processing image', '❌');
-                } finally {
-                    btnProcess.classList.remove('processing');
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const dr = data[i] - background.r;
+                    const dg = data[i + 1] - background.g;
+                    const db = data[i + 2] - background.b;
+                    const distance = Math.sqrt(dr * dr + dg * dg + db * db);
+                    if (distance / maxDistance < threshold) data[i + 3] = 0;
                 }
-            }, 10);
+                ctx.putImageData(imageData, 0, 0);
+
+                processedDataURL = canvas.toDataURL('image/png');
+                processedPreview.src = processedDataURL;
+                btnCopy.disabled = false;
+                btnDownload.disabled = false;
+                if (announce) showToast('Processed!', '✅');
+            } catch (error) {
+                console.error('Processing error:', error);
+                processedPreview.removeAttribute('src');
+                showToast('Error processing image', '❌');
+            } finally {
+                processedCard.removeAttribute('aria-busy');
+            }
         }
 
         function downloadImage() {
@@ -348,7 +351,8 @@
                     })
                 ]);
 
-                showToast('Image copied!', '📋');
+                btnCopy.dispatchEvent(new Event('tool-copy-success'));
+                showToast('Image copied!');
             } catch (error) {
                 console.error('Copy error:', error);
                 showToast('Could not copy image', '❌');
@@ -356,14 +360,7 @@
         }
 
         function showToast(message, icon = '✅') {
-            const toastEl = document.getElementById('toast');
-            document.dispatchEvent(new CustomEvent('tool-toast', { detail: icon }));
-            toastEl.querySelector('.toast-message').textContent = message;
-            toastEl.classList.add('visible');
-
-            setTimeout(() => {
-                toastEl.classList.remove('visible');
-            }, 3000);
+            document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
         }
 
         // === Utility Functions ===
@@ -385,9 +382,9 @@
         }
 
         function parseRgbInput(input) {
-            const parts = input.split(',').map(s => parseInt(s.trim()));
-            if (parts.length === 3 && parts.every(n => !isNaN(n) && n >= 0 && n <= 255)) {
-                return { r: parts[0], g: parts[1], b: parts[2] };
+            const parts = input.split(',').map(part => part.trim());
+            if (parts.length === 3 && parts.every(part => /^\d{1,3}$/.test(part) && Number(part) <= 255)) {
+                return { r: Number(parts[0]), g: Number(parts[1]), b: Number(parts[2]) };
             }
             return null;
         }
@@ -402,19 +399,52 @@
                     ? '#' + trimmed[1] + trimmed[1] + trimmed[2] + trimmed[2] + trimmed[3] + trimmed[3]
                     : trimmed;
                 if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
-                    const rgb = hexToRgb(hex);
-                    return { hex, rgb };
+                    return { hex };
                 }
             }
 
             // Try rgb format
             const rgb = parseRgbInput(trimmed);
             if (rgb) {
-                return { hex: rgbToHex(rgb.r, rgb.g, rgb.b), rgb };
+                return { hex: rgbToHex(rgb.r, rgb.g, rgb.b) };
             }
 
             return null;
         }
+
+        async function loadExample() {
+            const request = imageRequest;
+            let iconUrl;
+            try {
+                const response = await fetch(originalPreview.src);
+                const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+                const size = 432;
+                svg.setAttribute('width', size);
+                svg.setAttribute('height', size);
+
+                iconUrl = URL.createObjectURL(new Blob([svg.outerHTML], { type: 'image/svg+xml' }));
+                const icon = new Image();
+                icon.src = iconUrl;
+                await icon.decode();
+                if (request !== imageRequest) return;
+
+                const example = document.createElement('canvas');
+                example.width = 1440;
+                example.height = 900;
+                const context = example.getContext('2d');
+                context.fillStyle = bgColorPicker.defaultValue;
+                context.fillRect(0, 0, example.width, example.height);
+
+                context.drawImage(icon, (example.width - size) / 2, (example.height - size) / 2);
+                loadImage(example.toDataURL('image/png'), 'nanobanana-peel-example', request, true);
+            } catch {
+                reportImageError(request);
+            } finally {
+                if (iconUrl) URL.revokeObjectURL(iconUrl);
+            }
+        }
+
+        loadExample();
     </script>
     <script type="module" src="/src/tools/material.jsx"></script>
 </body>

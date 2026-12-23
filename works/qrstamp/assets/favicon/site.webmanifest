@@ -2,32 +2,32 @@
   "name": "QRStamp",
   "short_name": "QRStamp",
   "description": "Create custom QR codes locally in your browser.",
-  "start_url": "/qrstamp/",
-  "scope": "/qrstamp/",
+  "start_url": "/works/qrstamp/",
+  "scope": "/works/qrstamp/",
   "display": "standalone",
   "background_color": "#fbfcfe",
   "theme_color": "#6657d8",
   "icons": [
     {
-      "src": "/qrstamp/assets/favicon/android-chrome-192x192.png",
+      "src": "/works/qrstamp/assets/favicon/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/qrstamp/assets/favicon/android-chrome-512x512.png",
+      "src": "/works/qrstamp/assets/favicon/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/qrstamp/assets/favicon/maskable-192x192.png",
+      "src": "/works/qrstamp/assets/favicon/maskable-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/qrstamp/assets/favicon/maskable-512x512.png",
+      "src": "/works/qrstamp/assets/favicon/maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

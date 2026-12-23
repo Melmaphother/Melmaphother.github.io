@@ -1279,14 +1279,6 @@ select {
     white-space: nowrap;
 }
 
-.action-message {
-    min-height: 16px;
-    margin: 6px 0 0;
-    color: var(--green);
-    text-align: center;
-    font-size: .66rem;
-}
-
 .scan-tip {
     display: grid;
     grid-template-columns: auto 1fr;

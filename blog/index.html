@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Daoyu Wang's reflections and notes on learning, research, and engineering.">
+    <title>Blog · Daoyu Wang</title>
+    <link rel="canonical" href="https://melmaphother.com/blog/">
+    <link rel="icon" href="/images/favicon/favicon.ico">
+    <link rel="stylesheet" href="/src/site.css">
+    <link rel="stylesheet" href="/src/archive.css">
+    <link rel="stylesheet" href="/src/blog-math.css">
+    <script>
+        try {
+            document.documentElement.dataset.siteLanguage = localStorage.getItem('homepage-language') === 'zh' ? 'zh' : 'en';
+            if (localStorage.getItem('site-theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch {}
+        window.addEventListener('error', ({ target }) => {
+            if (target instanceof HTMLScriptElement && target.type === 'module') {
+                delete document.documentElement.dataset.siteLanguage;
+            }
+        }, true);
+    </script>
+</head>
+<body>
+    <div id="root" data-page="blog"><!-- blog-content --></div>
+    <!-- blog-data -->
+    <script type="module" src="/src/archive.jsx"></script>
+</body>
+</html>

@@ -41,7 +41,6 @@
     };
     let currentSvg = '';
     let renderTimer = null;
-    let actionMessageTimer = null;
     const QUIET_ZONE = 2;
 
     const el = {
@@ -61,7 +60,6 @@
         copyQr: $('#copy-qr-button'),
         copyLink: $('#copy-link-button'),
         share: $('#share-button'),
-        actionMessage: $('#action-message'),
         pngSizeRow: $('#png-size-row'),
         contrastWarning: $('#contrast-warning'),
         solidPanel: $('#solid-panel'),
@@ -191,7 +189,7 @@
             button.disabled = !valid;
         });
         if (!valid) {
-            setActionMessage('');
+            showToast('');
             el.targetLink.removeAttribute('href');
             el.targetLink.removeAttribute('target');
             el.targetLink.removeAttribute('title');
@@ -964,14 +962,8 @@
         }
     }
 
-    function setActionMessage(message) {
-        clearTimeout(actionMessageTimer);
-        el.actionMessage.textContent = message;
-        if (message) {
-            actionMessageTimer = setTimeout(() => {
-                el.actionMessage.textContent = '';
-            }, 2800);
-        }
+    function showToast(message, icon = '✅') {
+        document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
     }
 
     async function copyText(text) {
@@ -992,7 +984,7 @@
 
     async function copyQrCode() {
         if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-            setActionMessage('Image copying is not supported in this browser.');
+            showToast('Image copying is not supported in this browser.', '⚠️');
             return;
         }
         try {
@@ -1000,10 +992,11 @@
             await navigator.clipboard.write([
                 new ClipboardItem({ 'image/png': pngBlob })
             ]);
-            setActionMessage('QR code copied.');
+            el.copyQr.dispatchEvent(new Event('tool-copy-success'));
+            showToast('QR code copied.');
         } catch (error) {
             console.error(error);
-            setActionMessage('Could not copy the QR code.');
+            showToast('Could not copy the QR code.', '❌');
         }
     }
 
@@ -1012,11 +1005,11 @@
         if (!isValidUri(content)) return false;
         try {
             await copyText(content);
-            setActionMessage('Link copied.');
+            showToast('Link copied.');
             return true;
         } catch (error) {
             console.error(error);
-            setActionMessage('Could not copy the link.');
+            showToast('Could not copy the link.', '❌');
             return false;
         }
     }
@@ -1026,7 +1019,7 @@
         if (!isValidUri(content)) return;
         if (!navigator.share) {
             if (await copyTargetLink()) {
-                setActionMessage('Sharing is unavailable, so the link was copied.');
+                showToast('Sharing is unavailable, so the link was copied.');
             }
             return;
         }
@@ -1057,11 +1050,11 @@
                 shareData.url = content;
             }
             await navigator.share(shareData);
-            setActionMessage('Shared.');
+            showToast('Shared.');
         } catch (error) {
             if (error.name !== 'AbortError') {
                 console.error(error);
-                setActionMessage('Could not share this link.');
+                showToast('Could not share this link.', '❌');
             }
         }
     }
@@ -1271,7 +1264,9 @@
         else downloadPng();
     });
     el.copyQr.addEventListener('click', copyQrCode);
-    el.copyLink.addEventListener('click', copyTargetLink);
+    el.copyLink.addEventListener('click', async () => {
+        if (await copyTargetLink()) el.copyLink.dispatchEvent(new Event('tool-copy-success'));
+    });
     el.share.addEventListener('click', shareTarget);
 
     $('#reset-all').addEventListener('click', resetAll);

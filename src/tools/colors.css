@@ -1,0 +1,17 @@
+[data-tool='nanobanana-peel'] {
+  --tool-accent: #b77913; --tool-accent-hover: #94600c; --tool-selected: #fbefd7;
+  --tool-dark-accent: #e8b85d; --tool-dark-accent-hover: #f3cd87;
+}
+[data-tool='texpurify'] {
+  --tool-accent: #357abd; --tool-accent-hover: #29669f; --tool-selected: #e4effb;
+  --tool-dark-accent: #8bbcf0; --tool-dark-accent-hover: #b1d3fb;
+}
+[data-tool='qrstamp'] {
+  --tool-accent: #6657d8; --tool-accent-hover: #5547c1; --tool-selected: #eeebff;
+  --tool-dark-accent: #ad9ff2; --tool-dark-accent-hover: #cabffb;
+}
+:root[data-theme='dark'] [data-tool] {
+  --tool-accent: var(--tool-dark-accent);
+  --tool-accent-hover: var(--tool-dark-accent-hover);
+  --tool-selected: color-mix(in srgb, var(--tool-accent) 14%, transparent);
+}

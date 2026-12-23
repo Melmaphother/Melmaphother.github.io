@@ -19,16 +19,17 @@
     <meta property="og:title" content="QRStamp — Link to QR Code">
     <meta property="og:description" content="Stamp your Link to QR Code.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://melmaphother.com/qrstamp/">
-    <meta property="og:image" content="https://melmaphother.com/qrstamp/assets/qrstamp-logo.png">
+    <meta property="og:url" content="https://melmaphother.com/works/qrstamp/">
+    <meta property="og:image" content="https://melmaphother.com/works/qrstamp/assets/qrstamp-logo.png">
     <title>QRStamp — Link to QR Code</title>
-    <link rel="canonical" href="https://melmaphother.com/qrstamp/">
+    <link rel="canonical" href="https://melmaphother.com/works/qrstamp/">
     <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="/src/tools/tools.css">
 </head>
 
 <body class="tool-page" data-tool="qrstamp">
@@ -431,19 +432,11 @@
 
                     <div class="secondary-actions">
                         <button type="button" id="copy-qr-button" disabled>
-                            <!-- Lucide: copy -->
-                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-                            </svg>
+                            <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
                             <span>Copy PNG</span>
                         </button>
                         <button type="button" id="copy-link-button" disabled>
-                            <!-- Lucide: link -->
-                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                            </svg>
+                            <span data-icon="Link" data-copy-feedback aria-hidden="true"></span>
                             <span>Copy link</span>
                         </button>
                         <button type="button" id="share-button" disabled>
@@ -459,7 +452,6 @@
                         </button>
                     </div>
                     <p class="download-meta" id="download-meta">2048 × 2048 px · Good for web and social</p>
-                    <p class="action-message" id="action-message" aria-live="polite"></p>
                 </div>
 
                 <div class="scan-tip">
@@ -470,10 +462,13 @@
         </div>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p class="footer-brand"><img src="assets/qrstamp-logo.png" alt="">QRStamp made by <a href="/">Daoyu Wang</a></p>
         <p>All processing happens locally in your browser. Your links and images never leave your device.</p>
+        <div id="tool-colophon"></div>
     </footer>
+
+    <div id="tool-actions"></div>
 
     <script src="vendor/qrcode-generator.min.js"></script>
     <script type="module" src="app.js"></script>
