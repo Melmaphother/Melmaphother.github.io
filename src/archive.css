@@ -18,6 +18,18 @@
 .archive-heading h1 { color: var(--site-heading); font-size: clamp(40px, 6vw, 62px); margin: 0 0 12px; }
 .archive-heading p { color: var(--muted); font-size: calc(16px + var(--reading-size-adjustment, 0px)); line-height: 1.65; }
 
+.archive-content > :is(.news-list, .archive-work-list) { border-top: 1px solid var(--line); }
+.archive-content > .news-list { margin: 0; padding: 0; list-style: none; }
+.archive-content .news-item {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.archive-content .news-item time { color: var(--muted); }
+.archive-work-list .work-title { color: var(--site-heading); overflow-wrap: anywhere; }
+
 .post-list { border-top: 1px solid var(--line); }
 .post-row {
   display: grid;
@@ -159,10 +171,10 @@
   font-size: 12px;
 }
 .archive-footer .footer-colophon { padding-top: 0; }
-.reading-position-surface { bottom: calc(var(--floating-bottom) + var(--floating-icon-size) + 10px); }
 @media (max-width: 1120px) {
   #root[data-page='blog'] .archive-footer { padding-bottom: 72px; }
-  #root[data-page='blog'] .article-page .archive-footer { padding-bottom: 126px; }
+  #root[data-page='blog'] .article-page .archive-footer,
+  #root:is([data-page='news'], [data-page='publications'], [data-page='projects']) .archive-footer { padding-bottom: 126px; }
 }
 @media (min-width: 1024px) {
   .archive-page {
@@ -219,6 +231,8 @@
   .tool-card p { margin-bottom: 13px; }
 }
 @media (max-width: 540px) {
+  .archive-content .news-item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .archive-content .news-item time { font-size: 12px; }
   .post-row { padding: 18px 0; }
   .post-row:not(:has(.post-cover)) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .post-row:not(:has(.post-cover)) .post-meta { flex-direction: row; }

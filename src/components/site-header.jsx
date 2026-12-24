@@ -11,7 +11,7 @@ export const sections = [
   ['awards', 'Journey', '经历', BriefcaseBusiness],
 ];
 
-export function SiteHeader({ t, setLang, dark, activeSection, activePage }) {
+export function SiteHeader({ t, setLang, dark, activeSection, activePage, onSectionClick }) {
   const onHome = activePage === undefined;
   const nextLanguage = t('zh', 'en');
   const languageAction = t('Switch to Chinese', '切换至英文');
@@ -26,7 +26,7 @@ export function SiteHeader({ t, setLang, dark, activeSection, activePage }) {
         <span>{t('Daoyu Wang', '王道宇')}</span>
       </a>
       <nav className="site-nav-links" aria-label={t('Main navigation', '主导航')}>
-        {sections.map(([id, en, zh, Icon]) => <a key={id} href={`${onHome ? '' : '/'}#${id}`} aria-current={activeSection === id ? 'location' : undefined}>
+        {sections.map(([id, en, zh, Icon]) => <a key={id} href={`${onHome ? '' : '/'}#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={event => onSectionClick?.(event, id)}>
           <Icon size={14} aria-hidden="true" />{t(en, zh)}
         </a>)}
         <a href="/blog/" aria-current={activePage === '/blog/' ? 'page' : undefined}>

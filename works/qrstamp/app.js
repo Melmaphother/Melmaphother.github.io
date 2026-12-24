@@ -1,3 +1,5 @@
+import qrcode from './vendor/qrcode-generator.min.js';
+
 (() => {
     'use strict';
 
@@ -91,8 +93,8 @@
         github: 'assets/logos/github.svg',
         arxiv: 'assets/logos/arxiv.svg',
         gmail: 'assets/logos/gmail.svg',
-        mail: 'assets/logos/mail.svg',
         huggingface: 'assets/logos/huggingface.svg',
+        modelscope: 'assets/logos/modelscope.svg',
         x: 'assets/logos/x.svg',
         linkedin: 'assets/logos/linkedin.svg',
         youtube: 'assets/logos/youtube.svg',
@@ -108,8 +110,8 @@
         github: '#181717',
         arxiv: '#b31b1b',
         gmail: '#ea4335',
-        mail: '#18171b',
         huggingface: '#fbd21e',
+        modelscope: '#624aff',
         x: '#000000',
         linkedin: '#0a66c2',
         youtube: '#ff0000',

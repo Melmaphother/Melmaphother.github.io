@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import Lenis from 'lenis';
-import { ArrowLeft, ImagePlus } from 'lucide-react';
-import { SiteColophon } from './components/site-colophon.jsx';
+import { ImagePlus } from 'lucide-react';
+import { ArchiveHeading } from './components/archive-layout.jsx';
 
 export function postTranslation(post, lang) {
   return post.translations[lang] ?? post.translations.en ?? post.translations.zh;
@@ -18,27 +18,7 @@ function PostMeta({ post, t }) {
   </div>;
 }
 
-export function ArchivePage({ t, isArticle = false, children }) {
-  return <main id="content" tabIndex={-1} className={isArticle ? 'archive-page article-page' : 'archive-page'}>
-    <a className="archive-back" href={isArticle ? '/blog/' : '/'}>
-      <ArrowLeft size={16} aria-hidden="true" />
-      {isArticle ? t('All articles', '全部文章') : t('Back to home', '返回主页')}
-    </a>
-    <div className="archive-content">
-      {children}
-    </div>
-    <footer className="site-footer archive-footer"><SiteColophon t={t} /></footer>
-  </main>;
-}
-
-export function ArchiveHeading({ title, description }) {
-  return <header className="archive-heading">
-    <h1>{title}</h1>
-    <p>{description}</p>
-  </header>;
-}
-
-export function BlogIndex({ posts, t, lang, onPreviewCover }) {
+export function BlogIndex({ posts, t, lang, onPreview }) {
   return <>
     <ArchiveHeading title={t('Blog', '博客')} description={t(
       'Reflections and notes on learning, research, and engineering.',
@@ -57,7 +37,7 @@ export function BlogIndex({ posts, t, lang, onPreviewCover }) {
                 style={{ '--cover-zoom': entry.coverZoom }}
                 aria-label={t('Enlarge cover: ' + entry.title, '查看封面：' + entry.title)}
                 aria-haspopup="dialog"
-                onClick={() => onPreviewCover?.(entry)}
+                onClick={() => onPreview?.({ title: entry.title, src: entry.cover })}
               >
                 <img src={entry.cover} alt="" loading="lazy" decoding="async" {...entry.coverDimensions} />
                 <span className="image-hint"><ImagePlus size={16} aria-hidden="true" /></span>

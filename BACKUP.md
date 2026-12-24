@@ -4,4 +4,4 @@ Backup of the complete working directory before the Liquid Glass redesign, inclu
 
 `/Users/melmaphother/Documents/Code/Melmaphother.github.io-backup-20261004-182720`
 
-To restore the original homepage, copy `index.html`, `styles.css`, and `scripts.js` from that directory into this repository. The backup also contains the original JSON data, images, tool sites, and a Git bundle. Restoring those three files restores the original no-build homepage; the new `src/` and build configuration can remain unused.
+To restore the original no-build homepage, copy `index.html`, `styles.css`, and `scripts.js` from that directory into the repository root. The legacy script also expects `publications.json` and `projects.json` at the root. Copy them from `src/` for the current data or from the backup for the original data. The backup also contains images, tool sites, and a Git bundle.

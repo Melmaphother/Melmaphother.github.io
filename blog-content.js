@@ -14,7 +14,8 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
 import { SKIP, visit } from 'unist-util-visit';
-import { ArchivePage, Article, BlogIndex, postTranslation } from './src/blog.jsx';
+import { Article, BlogIndex, postTranslation } from './src/blog.jsx';
+import { ArchivePage } from './src/components/archive-layout.jsx';
 
 const contentDir = resolve('blog');
 const blogEntry = 'blog/index.html';

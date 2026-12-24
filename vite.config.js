@@ -6,6 +6,7 @@ import { dirname, relative, resolve, sep } from 'node:path';
 import { blogContent } from './blog-content.js';
 
 const legacyToolPaths = new Set(['/nanobanana-peel', '/texpurify', '/qrstamp']);
+const publicDataFiles = new Set(['publications.json', 'projects.json']);
 
 function sectionEntries(directory) {
   const children = readdirSync(directory, { withFileTypes: true })
@@ -16,7 +17,10 @@ function sectionEntries(directory) {
   return [resolve(directory, 'index.html'), ...children];
 }
 
-const sectionPages = [resolve('blog/index.html'), ...sectionEntries('works')];
+const sectionPages = [
+  ...['blog', 'news', 'publications', 'projects'].map(section => resolve(section, 'index.html')),
+  ...sectionEntries('works'),
+];
 const sectionPaths = new Set(sectionPages.map(entry => `/${relative(process.cwd(), dirname(entry)).split(sep).join('/')}`));
 
 export default defineConfig({
@@ -39,12 +43,16 @@ export default defineConfig({
 
         const directory = url.pathname.replace(/\/$/, '');
         if (legacyToolPaths.has(directory)) request.url = `${directory}/index.html${url.search}`;
+        if (publicDataFiles.has(url.pathname.slice(1))) request.url = `/src${url.pathname}${url.search}`;
         next();
       });
     },
     closeBundle() {
-      for (const entry of ['images', 'works/qrstamp/assets', 'works/qrstamp/vendor', 'publications.json', 'projects.json']) {
+      for (const entry of ['images', 'works/qrstamp/assets', 'works/qrstamp/vendor']) {
         cpSync(resolve(entry), resolve('dist', entry), { recursive: true });
+      }
+      for (const file of publicDataFiles) {
+        cpSync(resolve('src', file), resolve('dist', file));
       }
     },
   }],

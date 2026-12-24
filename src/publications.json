@@ -317,6 +317,10 @@
       "selected": 1,
       "selectedOrder": 6,
       "award": "",
+      "citation": {
+        "type": "misc",
+        "howpublished": "Preprints.org"
+      },
       "links": {
         "pdf": "https://www.preprints.org/manuscript/202604.0935",
         "project": "https://agentr1.github.io/"
@@ -430,6 +434,14 @@
       "thumbnail": "images/publications/routing-rag.jpg",
       "selected": 0,
       "award": "FCS 2027",
+      "citation": {
+        "type": "article",
+        "year": 2027,
+        "volume": "21",
+        "number": "9",
+        "pages": "2109363",
+        "doi": "10.1007/s11704-026-51987-z"
+      },
       "links": {
         "pdf": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51987-z",
         "project": "https://agentr1.github.io/crag-kdd-cup/"

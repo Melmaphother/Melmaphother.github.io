@@ -9,6 +9,7 @@
   right: var(--floating-right);
   z-index: 35;
 }
+.reading-position-surface { bottom: calc(var(--floating-bottom) + var(--floating-icon-size) + 10px); }
 @media (max-width: 680px) {
   :root { --floating-bottom: 17px; --floating-right: 17px; }
 }

@@ -73,7 +73,7 @@
   color: var(--site-muted);
   font-size: 13px;
   white-space: nowrap;
-  transition: background .2s, color .2s;
+  transition: background .12s, color .12s;
 }
 .site-nav-links a[aria-current] { color: var(--site-accent-hover); background: var(--site-nav-active-bg); }
 .site-nav-links a:hover:not([aria-current]) {

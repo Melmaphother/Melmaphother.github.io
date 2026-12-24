@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
+import { LiquiGlass } from '@liqui-design/glass';
 import { ArrowRight } from 'lucide-react';
-import Lenis from 'lenis';
-import { ArchiveHeading, ArchivePage, Article, BlogIndex, postTranslation } from './blog.jsx';
+import { Article, BlogIndex, postTranslation } from './blog.jsx';
+import { ArchiveHeading, ArchivePage } from './components/archive-layout.jsx';
 import { FloatingMoreWorks } from './components/more-works.jsx';
-import { ImagePreview } from './components/image-preview.jsx';
+import { ImagePreview, useImagePreview } from './components/image-preview.jsx';
 import { ReadingPosition } from './components/reading-position.jsx';
-import { SiteHeader } from './components/site-header.jsx';
-import { getGlassTheme } from './glass-theme.js';
+import { SiteFrame } from './components/site-frame.jsx';
 import { useSiteLanguage } from './language.js';
-import { useDarkTheme } from './theme.js';
 import { tools, toolUrl } from './tools/catalog.js';
 import { useSmoothScroll } from './use-smooth-scroll.js';
 
@@ -41,28 +39,20 @@ function ToolGrid({ t }) {
 
 function Archive() {
   const { lang, t, setLang } = useSiteLanguage(title);
-  const dark = useDarkTheme();
-  const [preview, setPreview] = useState(null);
+  const { preview, openPreview, closePreview } = useImagePreview();
   useSmoothScroll();
 
-  function openCover(entry) {
-    Lenis.get(document.documentElement)?.reset();
-    setPreview({ title: entry.title, src: entry.cover });
-  }
-
-  return <LiquiThemeProvider theme={{ glass: getGlassTheme(dark) }}>
-    <a href="#content" className="skip-link">{t('Skip to content', '跳至正文')}</a>
-    <SiteHeader t={t} setLang={setLang} dark={dark} activePage={isWorks ? '/works/' : '/blog/'} />
+  return <SiteFrame t={t} setLang={setLang} activePage={isWorks ? '/works/' : '/blog/'}>
     <ArchivePage t={t} isArticle={Boolean(post)}>
       {isWorks ? <>
         <ArchiveHeading title={t('More Works', '更多作品')} description={t('A few things I have built.', '我做的一些小工具')} />
         <ToolGrid t={t} />
-      </> : post ? <Article post={post} t={t} lang={lang} /> : <BlogIndex posts={posts} t={t} lang={lang} onPreviewCover={openCover} />}
+      </> : post ? <Article post={post} t={t} lang={lang} /> : <BlogIndex posts={posts} t={t} lang={lang} onPreview={openPreview} />}
     </ArchivePage>
     {post && <ReadingPosition t={t} />}
     {!isWorks && <FloatingMoreWorks t={t} />}
-    {!isWorks && !post && <ImagePreview image={preview} onClose={() => setPreview(null)} t={t} />}
-  </LiquiThemeProvider>;
+    {!isWorks && !post && <ImagePreview image={preview} onClose={closePreview} t={t} />}
+  </SiteFrame>;
 }
 
 createRoot(root).render(<Archive />);
