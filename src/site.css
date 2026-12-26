@@ -88,8 +88,30 @@ h3, .work-title { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 
 .award-desc strong { font-weight: 600; color: var(--accent); }
 .award-desc small { display: inline-block; margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.7; }
 .footer-content { grid-column: 1 / -1; }
-.footer-inner { padding: 24px 0 calc(var(--floating-bottom) + 2 * var(--floating-icon-size) + 20px); border-top: 1px solid var(--line); }
+.footer-inner { padding-bottom: calc(var(--floating-bottom) + 2 * var(--floating-icon-size) + 20px); }
 .footer-content .home-content p { font-size: 12px; color: var(--muted); line-height: 1.9; margin-bottom: 13px; }
+.footer-slogan {
+  margin-bottom: 16px;
+  border-block-end: 1px solid var(--line);
+  padding-block: 20px;
+  scroll-margin-block-start: var(--site-content-top);
+  color: var(--muted);
+  font: 15px/1.75 Georgia, "Times New Roman", serif;
+}
+.footer-slogan blockquote {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 14px;
+  font-style: italic;
+}
+.footer-slogan .zh-text {
+  font-family: "Kaiti SC", KaiTi, STKaiti, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  font-size: 16px;
+  font-synthesis: style;
+}
+.footer-content .footer-slogan p { max-inline-size: 68ch; margin: 0; color: inherit; font: inherit; text-wrap: pretty; }
 @media (min-width: 761px) {
   .footer-content { display: grid; grid-template-columns: subgrid; }
   .footer-inner { grid-column: 2; }
@@ -121,6 +143,8 @@ h3, .work-title { font-size: 16px; line-height: 1.55; font-weight: 600; margin: 
   :is(.experiences-surface, .internships-surface) .award-item { grid-template-columns: 1fr; gap: 4px; padding: 13px 0; }
   .award-year, .work-date { font-size: 12px; } .award-desc small { font-size: 12px; }
   .dialog-header h2 { font-size: 14px; }
+  .footer-slogan { font-size: 14px; }
+  .footer-slogan .zh-text { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .surface:not(.navigation-glass) { --lq-tint: #f8fafc; --lq-tint-deep: #f8fafc; } [data-theme='dark'] .surface:not(.navigation-glass) { --lq-tint: var(--dark-raised); --lq-tint-deep: var(--dark-raised); } }

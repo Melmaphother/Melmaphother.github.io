@@ -164,6 +164,16 @@
     }
   ],
   "footer": {
+    "slogan": {
+      "en": [
+        "The world's greatest wonders often lie along distant and arduous paths.",
+        "To reach them requires resolve, strength, and the means to sustain the journey."
+      ],
+      "zh": [
+        "世之奇伟、瑰怪、非常之观，常在于险远。",
+        "非有志者不能至也，力不足者亦不能至也，无物以相之亦不能至也。"
+      ]
+    },
     "lastUpdated": "2026-12",
     "credits": {
       "en": [

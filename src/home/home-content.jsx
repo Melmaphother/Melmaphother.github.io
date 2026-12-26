@@ -101,10 +101,13 @@ function formatLastUpdated(date) {
 }
 
 export function HomeFooterContent() {
-  const { lastUpdated, credits, acknowledgments } = content.footer;
+  const { slogan, lastUpdated, credits, acknowledgments } = content.footer;
   const updated = formatLastUpdated(lastUpdated);
   return <div className="home-content">
     <footer>
+      <div className="footer-slogan" id="slogan">
+        <Localized as="blockquote">{lang => slogan[lang].map(sentence => <p key={sentence}>{sentence}</p>)}</Localized>
+      </div>
       <p><Localized as="span">{lang => <>
         {updated[lang]}<InlineText parts={credits[lang]} lang={lang} />
       </>}</Localized></p>
