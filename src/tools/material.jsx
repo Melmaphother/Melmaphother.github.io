@@ -6,11 +6,14 @@ import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Sun, Moon, House, Github, ChevronDown, ImageMinus, FileText, QrCode, Ban, Upload, SlidersHorizontal, RotateCcw, Copy, Link, Download, WandSparkles, Check, TriangleAlert, X, ShieldCheck } from 'lucide-react';
 import { FloatingMoreWorks } from '../components/more-works.jsx';
+import { LanguageSwitch } from '../components/language-switch.jsx';
 import { SiteColophon } from '../components/site-colophon.jsx';
+import { useLanguage, useSiteLanguage } from '../language.js';
 import { tools, toolUrl } from './catalog.js';
+import { localizeTool } from './language.js';
 
 const current = tools.find(({ slug }) => slug === document.body.dataset.tool);
-const iconMap = { Ban, QrCode, Upload, SlidersHorizontal, RotateCcw, Copy, Link, Download, WandSparkles, Check, TriangleAlert, X, Clipboard, ShieldCheck, Github, ChevronDown, FileText, ImageMinus };
+const iconMap = { Ban, QrCode, Upload, SlidersHorizontal, RotateCcw, Copy, Link, Download, WandSparkles, Check, TriangleAlert, X, ShieldCheck, Github, ChevronDown, FileText, ImageMinus };
 const toastIcons = { '✅': Check, '⚠️': TriangleAlert, '❌': X, '⬇️': Download };
 const roots = [];
 
@@ -23,19 +26,22 @@ function Glass({ className = '', children, radius = 100, ...props }) {
 }
 function Header() {
   const dark = useDarkTheme();
+  const { t, setLang } = useSiteLanguage();
   useSmoothScroll({ allowNestedScroll: true });
   const { slug, name, Icon } = current;
   return <Theme><Glass className="tool-nav navigation-glass" {...getNavigationGlass(dark)}>
     <a className="navigation-brand" href={toolUrl(slug)}><Icon aria-hidden="true" /><span>{name}</span></a>
     <div className="nav-controls">
-      <a className="icon-button" href="/" aria-label="Back to homepage" title="Back to homepage"><House size={18} /></a>
-      <a className="icon-button" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label="View source on GitHub" title="View source"><Github size={18} /></a>
-      <button className="icon-button" type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+      <a className="icon-button" href="/" aria-label={t('Back to homepage', '返回主页')} title={t('Back to homepage', '返回主页')}><House size={18} aria-hidden="true" /></a>
+      <LanguageSwitch t={t} setLang={setLang} />
+      <a className="icon-button source-control" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label={t('View source on GitHub', '在 GitHub 查看源码')} title={t('View source', '查看源码')}><Github size={18} aria-hidden="true" /></a>
+      <button className="icon-button" type="button" onClick={toggleTheme} aria-label={dark ? t('Switch to light theme', '切换浅色主题') : t('Switch to dark theme', '切换深色主题')} title={dark ? t('Light theme', '浅色主题') : t('Dark theme', '深色主题')}>{dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}</button>
     </div>
   </Glass></Theme>;
 }
 
 function ToolActions() {
+  const { t } = useLanguage();
   const [toast, setToast] = useState(null);
   const [toastHeight, setToastHeight] = useState(0);
   const toastRef = useRef(null);
@@ -66,14 +72,19 @@ function ToolActions() {
 
   const Icon = toastIcons[toast?.icon] ?? Check;
   return <Theme>
-    <FloatingMoreWorks currentTool={current.slug} additionalOffset={toast ? toastHeight + 12 : 0} />
+    <FloatingMoreWorks t={t} currentTool={current.slug} additionalOffset={toast ? toastHeight + 12 : 0} />
     <div ref={toastRef} className={toast ? 'toast visible' : 'toast'} role="status">
       <Glass className="toast-glass" radius={18}>
         <Icon className="toast-icon" size={18} aria-hidden="true" />
-        <span className="toast-message">{toast?.message}</span>
+        <span className="toast-message">{toast && t(...toast.message)}</span>
       </Glass>
     </div>
   </Theme>;
+}
+
+function ToolColophon() {
+  const { t } = useLanguage();
+  return <SiteColophon t={t} />;
 }
 
 function mount(node, element) {
@@ -82,8 +93,9 @@ function mount(node, element) {
   root.render(element);
   return root;
 }
+localizeTool();
 mount(document.getElementById('tool-chrome'), <Header />);
-mount(document.getElementById('tool-colophon'), <SiteColophon />);
+mount(document.getElementById('tool-colophon'), <ToolColophon />);
 mount(document.getElementById('tool-actions'), <ToolActions />);
 for (const node of document.querySelectorAll('[data-icon]')) {
   const Icon = iconMap[node.dataset.icon];
@@ -112,21 +124,4 @@ for (const host of document.querySelectorAll(surfaceSelectors)) {
   host.appendChild(backing);
   const popup = host.matches('.corner-menu');
   mount(backing, <Theme><Glass className="tool-material-glass" radius={popup ? 18 : 100} /></Theme>);
-}
-const upload = document.querySelector('body[data-tool="nanobanana-peel"] #upload-zone');
-if (upload) {
-  upload.setAttribute('tabindex', '0');
-  upload.setAttribute('role', 'button');
-  upload.setAttribute('aria-label', 'Upload an image');
-  upload.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); document.getElementById('file-input').click(); }
-  });
-}
-const settingsToggle = document.getElementById('settings-toggle');
-if (settingsToggle) {
-  const panel = document.getElementById('settings-panel');
-  const update = () => settingsToggle.setAttribute('aria-expanded', !panel.classList.contains('collapsed'));
-  settingsToggle.setAttribute('aria-controls', 'settings-grid');
-  update();
-  settingsToggle.addEventListener('click', update);
 }

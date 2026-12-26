@@ -14,14 +14,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="QRStamp — Create custom QR codes locally in your browser">
-    <meta name="author" content="Daoyu Wang">
-    <meta property="og:title" content="QRStamp — Link to QR Code">
-    <meta property="og:description" content="Stamp your Link to QR Code.">
+    <meta name="description" content="QRStamp — Create custom QR codes locally in your browser" data-zh-content="QRStamp — 在浏览器中创建自定义二维码">
+    <meta name="author" content="Daoyu Wang" data-zh-content="王道宇">
+    <meta property="og:title" content="QRStamp — Link to QR Code" data-zh-content="QRStamp — 链接转二维码">
+    <meta property="og:description" content="Stamp your Link to QR Code." data-zh-content="将链接转换为专属二维码。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melmaphother.com/works/qrstamp/">
     <meta property="og:image" content="https://melmaphother.com/works/qrstamp/assets/qrstamp-logo.png">
-    <title>QRStamp — Link to QR Code</title>
+    <title data-zh="QRStamp — 链接转二维码">QRStamp — Link to QR Code</title>
     <link rel="canonical" href="https://melmaphother.com/works/qrstamp/">
     <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
@@ -39,8 +39,8 @@
 
     <main class="shell">
         <header class="tool-hero">
-            <h1>Create your QR code.</h1>
-            <p>Style a link or email, then export a crisp QR code.</p>
+            <h1 data-zh="创建专属二维码">Create your QR code.</h1>
+            <p data-zh="将链接或邮箱地址转为二维码，自定义样式并导出。">Style a link or email, then export a crisp QR code.</p>
         </header>
 
         <div class="workspace">
@@ -49,12 +49,12 @@
                     <div class="section-heading">
                         <span class="step">01</span>
                         <div>
-                            <h2>Content</h2>
-                            <p>Your link or email and file name</p>
+                            <h2 data-zh="内容">Content</h2>
+                            <p data-zh="输入链接或邮箱地址，并设置文件名">Your link or email and file name</p>
                         </div>
                     </div>
 
-                    <label class="field-label" for="url-input">URL <b>required</b></label>
+                    <label class="field-label" for="url-input"><span data-zh="链接">URL</span> <b data-zh="必填">required</b></label>
                     <div class="text-field url-field">
                         <!-- Lucide: link -->
                         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -62,11 +62,11 @@
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
                         <input id="url-input" name="url" type="text" autocomplete="off"
-                            placeholder="https://example.com or hello@example.com" aria-describedby="url-message">
+                            placeholder="https://example.com or hello@example.com" data-zh-placeholder="输入链接或邮箱地址" aria-describedby="url-message">
                     </div>
                     <p class="field-message" id="url-message">Enter a complete link, URI, or email address.</p>
 
-                    <label class="field-label" for="name-input">Name <span>optional, used for the file name</span></label>
+                    <label class="field-label" for="name-input"><span data-zh="名称">Name</span> <span class="field-hint" data-zh="选填，用作文件名">optional, used for the file name</span></label>
                     <div class="text-field">
                         <input id="name-input" name="name" type="text" maxlength="80" placeholder="qrcode">
                         <span class="file-suffix">.png / .svg</span>
@@ -78,54 +78,54 @@
                     <div class="section-heading">
                         <span class="step">02</span>
                         <div>
-                            <h2>Shape</h2>
-                            <p>Choose the QR body first, then the finder corners</p>
+                            <h2 data-zh="形状">Shape</h2>
+                            <p data-zh="先选择码点样式，再设置定位角样式">Choose the QR body first, then the finder corners</p>
                         </div>
                     </div>
 
-                    <span class="field-label">Body Type</span>
-                    <div class="body-options" role="radiogroup" aria-label="QR body type">
-                        <button class="shape-card active" type="button" data-dot-style="square" role="radio" aria-checked="true" aria-label="Solid square body"><span class="shape-demo square-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="dots" role="radio" aria-checked="false" aria-label="Circle body"><span class="shape-demo dot-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="rounded" role="radio" aria-checked="false" aria-label="Rounded square body"><span class="shape-demo round-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="gap-square" role="radio" aria-checked="false" aria-label="Gapped square body"><span class="shape-demo gap-square-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="diamond" role="radio" aria-checked="false" aria-label="Diamond body"><span class="shape-demo diamond-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="star" role="radio" aria-checked="false" aria-label="Star body"><span class="shape-demo star-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="heart" role="radio" aria-checked="false" aria-label="Heart body"><span class="shape-demo heart-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="hexagon" role="radio" aria-checked="false" aria-label="Hexagon body"><span class="shape-demo hexagon-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="sparkle" role="radio" aria-checked="false" aria-label="Four point star body"><span class="shape-demo sparkle-demo"></span></button>
-                        <button class="shape-card" type="button" data-dot-style="clover" role="radio" aria-checked="false" aria-label="Clover body"><span class="shape-demo clover-demo"></span></button>
+                    <span class="field-label" data-zh="码点样式">Body Type</span>
+                    <div class="body-options" role="radiogroup" aria-label="QR body type" data-zh-aria-label="二维码码点样式">
+                        <button class="shape-card active" type="button" data-dot-style="square" role="radio" aria-checked="true" aria-label="Solid square body" data-zh-aria-label="实心方形码点"><span class="shape-demo square-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="dots" role="radio" aria-checked="false" aria-label="Circle body" data-zh-aria-label="圆形码点"><span class="shape-demo dot-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="rounded" role="radio" aria-checked="false" aria-label="Rounded square body" data-zh-aria-label="圆角方形码点"><span class="shape-demo round-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="gap-square" role="radio" aria-checked="false" aria-label="Gapped square body" data-zh-aria-label="带间隙的方形码点"><span class="shape-demo gap-square-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="diamond" role="radio" aria-checked="false" aria-label="Diamond body" data-zh-aria-label="菱形码点"><span class="shape-demo diamond-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="star" role="radio" aria-checked="false" aria-label="Star body" data-zh-aria-label="星形码点"><span class="shape-demo star-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="heart" role="radio" aria-checked="false" aria-label="Heart body" data-zh-aria-label="心形码点"><span class="shape-demo heart-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="hexagon" role="radio" aria-checked="false" aria-label="Hexagon body" data-zh-aria-label="六边形码点"><span class="shape-demo hexagon-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="sparkle" role="radio" aria-checked="false" aria-label="Four point star body" data-zh-aria-label="四角星形码点"><span class="shape-demo sparkle-demo"></span></button>
+                        <button class="shape-card" type="button" data-dot-style="clover" role="radio" aria-checked="false" aria-label="Clover body" data-zh-aria-label="四叶草形码点"><span class="shape-demo clover-demo"></span></button>
                     </div>
 
-                    <span class="field-label">Edges</span>
-                    <div class="edge-tabs" role="tablist" aria-label="Finder corner mode">
-                        <button type="button" class="active" data-edge-mode="all" role="tab" aria-selected="true">All</button>
-                        <button type="button" data-edge-mode="custom" role="tab" aria-selected="false">Custom</button>
+                    <span class="field-label" data-zh="定位角">Edges</span>
+                    <div class="edge-tabs" role="tablist" aria-label="Finder corner mode" data-zh-aria-label="定位角设置模式">
+                        <button type="button" class="active" data-edge-mode="all" role="tab" aria-selected="true" data-zh="统一设置">All</button>
+                        <button type="button" data-edge-mode="custom" role="tab" aria-selected="false" data-zh="分别设置">Custom</button>
                     </div>
-                    <div class="edge-options" id="edge-all-panel" role="radiogroup" aria-label="All finder corners">
-                        <button class="edge-card active" type="button" data-edge-preset="square" role="radio" aria-checked="true" aria-label="Square corners"><span class="edge-demo edge-square"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="rounded" role="radio" aria-checked="false" aria-label="Rounded corners"><span class="edge-demo edge-rounded"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="circle" role="radio" aria-checked="false" aria-label="Circle corners"><span class="edge-demo edge-circle"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="leaf-tl" role="radio" aria-checked="false" aria-label="Top left leaf corners"><span class="edge-demo edge-leaf-tl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="leaf-tr" role="radio" aria-checked="false" aria-label="Top right leaf corners"><span class="edge-demo edge-leaf-tr"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="leaf-br" role="radio" aria-checked="false" aria-label="Bottom right leaf corners"><span class="edge-demo edge-leaf-br"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="leaf-bl" role="radio" aria-checked="false" aria-label="Bottom left leaf corners"><span class="edge-demo edge-leaf-bl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="notch-tl" role="radio" aria-checked="false" aria-label="Top left notch corners"><span class="edge-demo edge-notch-tl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="notch-tr" role="radio" aria-checked="false" aria-label="Top right notch corners"><span class="edge-demo edge-notch-tr"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="notch-br" role="radio" aria-checked="false" aria-label="Bottom right notch corners"><span class="edge-demo edge-notch-br"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="notch-bl" role="radio" aria-checked="false" aria-label="Bottom left notch corners"><span class="edge-demo edge-notch-bl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="arc-tl" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing top left"><span class="edge-demo edge-arc-tl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="arc-tr" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing top right"><span class="edge-demo edge-arc-tr"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="arc-br" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing bottom right"><span class="edge-demo edge-arc-br"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="arc-bl" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing bottom left"><span class="edge-demo edge-arc-bl"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="dot-square" role="radio" aria-checked="false" aria-label="Dotted square corners"><span class="edge-demo edge-dot-square"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="dot-rounded" role="radio" aria-checked="false" aria-label="Dotted rounded corners"><span class="edge-demo edge-dot-rounded"></span></button>
-                        <button class="edge-card" type="button" data-edge-preset="dot-dense" role="radio" aria-checked="false" aria-label="Dense dotted corners"><span class="edge-demo edge-dot-dense"></span></button>
+                    <div class="edge-options" id="edge-all-panel" role="radiogroup" aria-label="All finder corners" data-zh-aria-label="统一定位角样式">
+                        <button class="edge-card active" type="button" data-edge-preset="square" role="radio" aria-checked="true" aria-label="Square corners" data-zh-aria-label="直角"><span class="edge-demo edge-square"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="rounded" role="radio" aria-checked="false" aria-label="Rounded corners" data-zh-aria-label="圆角"><span class="edge-demo edge-rounded"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="circle" role="radio" aria-checked="false" aria-label="Circle corners" data-zh-aria-label="圆形定位角"><span class="edge-demo edge-circle"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="leaf-tl" role="radio" aria-checked="false" aria-label="Top left leaf corners" data-zh-aria-label="朝左上的叶片形定位角"><span class="edge-demo edge-leaf-tl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="leaf-tr" role="radio" aria-checked="false" aria-label="Top right leaf corners" data-zh-aria-label="朝右上的叶片形定位角"><span class="edge-demo edge-leaf-tr"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="leaf-br" role="radio" aria-checked="false" aria-label="Bottom right leaf corners" data-zh-aria-label="朝右下的叶片形定位角"><span class="edge-demo edge-leaf-br"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="leaf-bl" role="radio" aria-checked="false" aria-label="Bottom left leaf corners" data-zh-aria-label="朝左下的叶片形定位角"><span class="edge-demo edge-leaf-bl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="notch-tl" role="radio" aria-checked="false" aria-label="Top left notch corners" data-zh-aria-label="朝左上的缺口定位角"><span class="edge-demo edge-notch-tl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="notch-tr" role="radio" aria-checked="false" aria-label="Top right notch corners" data-zh-aria-label="朝右上的缺口定位角"><span class="edge-demo edge-notch-tr"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="notch-br" role="radio" aria-checked="false" aria-label="Bottom right notch corners" data-zh-aria-label="朝右下的缺口定位角"><span class="edge-demo edge-notch-br"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="notch-bl" role="radio" aria-checked="false" aria-label="Bottom left notch corners" data-zh-aria-label="朝左下的缺口定位角"><span class="edge-demo edge-notch-bl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="arc-tl" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing top left" data-zh-aria-label="朝左上的圆弧水滴形定位角"><span class="edge-demo edge-arc-tl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="arc-tr" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing top right" data-zh-aria-label="朝右上的圆弧水滴形定位角"><span class="edge-demo edge-arc-tr"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="arc-br" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing bottom right" data-zh-aria-label="朝右下的圆弧水滴形定位角"><span class="edge-demo edge-arc-br"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="arc-bl" role="radio" aria-checked="false" aria-label="Circular arc waterdrop pointing bottom left" data-zh-aria-label="朝左下的圆弧水滴形定位角"><span class="edge-demo edge-arc-bl"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="dot-square" role="radio" aria-checked="false" aria-label="Dotted square corners" data-zh-aria-label="点阵方角"><span class="edge-demo edge-dot-square"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="dot-rounded" role="radio" aria-checked="false" aria-label="Dotted rounded corners" data-zh-aria-label="点阵圆角"><span class="edge-demo edge-dot-rounded"></span></button>
+                        <button class="edge-card" type="button" data-edge-preset="dot-dense" role="radio" aria-checked="false" aria-label="Dense dotted corners" data-zh-aria-label="密集点阵定位角"><span class="edge-demo edge-dot-dense"></span></button>
                     </div>
-                    <div class="edge-custom-panel hidden" id="edge-custom-panel" aria-label="Custom finder corners">
+                    <div class="edge-custom-panel hidden" id="edge-custom-panel" aria-label="Custom finder corners" data-zh-aria-label="分别设置定位角">
                         <div class="corner-picker" data-custom-corner="0">
-                            <span class="corner-title">Top left</span>
-                            <button class="corner-trigger" type="button" aria-label="Choose top-left corner style">
+                            <span class="corner-title" data-zh="左上">Top left</span>
+                            <button class="corner-trigger" type="button" aria-label="Choose top-left corner style" data-zh-aria-label="选择左上定位角样式">
                                 <span class="edge-demo edge-square"></span><span data-icon="ChevronDown" aria-hidden="true"></span>
                             </button>
                             <div class="corner-menu">
@@ -150,8 +150,8 @@
                             </div>
                         </div>
                         <div class="corner-picker" data-custom-corner="1">
-                            <span class="corner-title">Top right</span>
-                            <button class="corner-trigger" type="button" aria-label="Choose top-right corner style">
+                            <span class="corner-title" data-zh="右上">Top right</span>
+                            <button class="corner-trigger" type="button" aria-label="Choose top-right corner style" data-zh-aria-label="选择右上定位角样式">
                                 <span class="edge-demo edge-square"></span><span data-icon="ChevronDown" aria-hidden="true"></span>
                             </button>
                             <div class="corner-menu">
@@ -176,8 +176,8 @@
                             </div>
                         </div>
                         <div class="corner-picker" data-custom-corner="2">
-                            <span class="corner-title">Bottom left</span>
-                            <button class="corner-trigger" type="button" aria-label="Choose bottom-left corner style">
+                            <span class="corner-title" data-zh="左下">Bottom left</span>
+                            <button class="corner-trigger" type="button" aria-label="Choose bottom-left corner style" data-zh-aria-label="选择左下定位角样式">
                                 <span class="edge-demo edge-square"></span><span data-icon="ChevronDown" aria-hidden="true"></span>
                             </button>
                             <div class="corner-menu">
@@ -208,40 +208,40 @@
                     <div class="section-heading">
                         <span class="step">03</span>
                         <div>
-                            <h2>Color</h2>
-                            <p>Solid colors or curated gradients</p>
+                            <h2 data-zh="配色">Color</h2>
+                            <p data-zh="选择纯色或预设渐变">Solid colors or curated gradients</p>
                         </div>
                     </div>
 
-                    <div class="segmented" role="tablist" aria-label="Color mode">
-                        <button type="button" class="active" data-color-mode="solid" role="tab" aria-selected="true">Solid</button>
-                        <button type="button" data-color-mode="gradient" role="tab" aria-selected="false"><span>Gradient</span></button>
+                    <div class="segmented" role="tablist" aria-label="Color mode" data-zh-aria-label="配色模式">
+                        <button type="button" class="active" data-color-mode="solid" role="tab" aria-selected="true" data-zh="纯色">Solid</button>
+                        <button type="button" data-color-mode="gradient" role="tab" aria-selected="false"><span data-zh="渐变">Gradient</span></button>
                     </div>
 
                     <div id="solid-panel" class="color-panel">
-                        <div class="swatches" aria-label="Solid color presets">
-                            <button type="button" class="swatch active" style="--swatch:#17161a" data-color="#17161a" aria-label="Ink black"></button>
-                            <button type="button" class="swatch" style="--swatch:#3478f6" data-color="#3478f6" aria-label="Blue"></button>
-                            <button type="button" class="swatch" style="--swatch:#34c759" data-color="#34c759" aria-label="Green"></button>
-                            <button type="button" class="swatch" style="--swatch:#af52de" data-color="#af52de" aria-label="Purple"></button>
-                            <button type="button" class="swatch" style="--swatch:#ff3b30" data-color="#ff3b30" aria-label="Red"></button>
-                            <button type="button" class="swatch" style="--swatch:#ff9500" data-color="#ff9500" aria-label="Orange"></button>
-                            <button type="button" class="swatch" style="--swatch:#ffcc00" data-color="#ffcc00" aria-label="Yellow"></button>
-                            <button type="button" class="swatch" style="--swatch:#00a1d6" data-color="#00a1d6" aria-label="Cyan"></button>
-                            <button type="button" class="swatch" style="--swatch:#ff2d55" data-color="#ff2d55" aria-label="Pink"></button>
-                            <label class="custom-swatch" aria-label="Custom solid color">
+                        <div class="swatches" aria-label="Solid color presets" data-zh-aria-label="预设纯色">
+                            <button type="button" class="swatch active" style="--swatch:#17161a" data-color="#17161a" aria-label="Ink black" data-zh-aria-label="墨黑"></button>
+                            <button type="button" class="swatch" style="--swatch:#3478f6" data-color="#3478f6" aria-label="Blue" data-zh-aria-label="蓝色"></button>
+                            <button type="button" class="swatch" style="--swatch:#34c759" data-color="#34c759" aria-label="Green" data-zh-aria-label="绿色"></button>
+                            <button type="button" class="swatch" style="--swatch:#af52de" data-color="#af52de" aria-label="Purple" data-zh-aria-label="紫色"></button>
+                            <button type="button" class="swatch" style="--swatch:#ff3b30" data-color="#ff3b30" aria-label="Red" data-zh-aria-label="红色"></button>
+                            <button type="button" class="swatch" style="--swatch:#ff9500" data-color="#ff9500" aria-label="Orange" data-zh-aria-label="橙色"></button>
+                            <button type="button" class="swatch" style="--swatch:#ffcc00" data-color="#ffcc00" aria-label="Yellow" data-zh-aria-label="黄色"></button>
+                            <button type="button" class="swatch" style="--swatch:#00a1d6" data-color="#00a1d6" aria-label="Cyan" data-zh-aria-label="青色"></button>
+                            <button type="button" class="swatch" style="--swatch:#ff2d55" data-color="#ff2d55" aria-label="Pink" data-zh-aria-label="粉色"></button>
+                            <label class="custom-swatch" aria-label="Custom solid color" data-zh-aria-label="自定义纯色">
                                 <input type="color" id="solid-picker" value="#17161a">
                             </label>
                         </div>
                     </div>
 
                     <div id="gradient-panel" class="color-panel hidden">
-                        <div class="gradient-presets" aria-label="Gradient presets">
-                            <button type="button" class="active" style="--gradient:linear-gradient(135deg,#7c3aed,#ec4899)" data-start="#7c3aed" data-end="#ec4899" data-angle="135" aria-label="Purple pink"></button>
-                            <button type="button" style="--gradient:linear-gradient(135deg,#3478f6,#af52de)" data-start="#3478f6" data-end="#af52de" data-angle="135" aria-label="Blue purple"></button>
-                            <button type="button" style="--gradient:linear-gradient(135deg,#0a84ff,#30d158)" data-start="#0a84ff" data-end="#30d158" data-angle="135" aria-label="Blue green"></button>
-                            <button type="button" style="--gradient:linear-gradient(135deg,#ff9f0a,#ff375f)" data-start="#ff9f0a" data-end="#ff375f" data-angle="135" aria-label="Orange red"></button>
-                            <button type="button" style="--gradient:radial-gradient(circle,#5e5ce6,#bf5af2,#ff9f0a)" data-start="#5e5ce6" data-mid="#bf5af2" data-end="#ff9f0a" data-type="radial" aria-label="Aurora"></button>
+                        <div class="gradient-presets" aria-label="Gradient presets" data-zh-aria-label="预设渐变">
+                            <button type="button" class="active" style="--gradient:linear-gradient(135deg,#7c3aed,#ec4899)" data-start="#7c3aed" data-end="#ec4899" data-angle="135" aria-label="Purple pink" data-zh-aria-label="紫粉渐变"></button>
+                            <button type="button" style="--gradient:linear-gradient(135deg,#3478f6,#af52de)" data-start="#3478f6" data-end="#af52de" data-angle="135" aria-label="Blue purple" data-zh-aria-label="蓝紫渐变"></button>
+                            <button type="button" style="--gradient:linear-gradient(135deg,#0a84ff,#30d158)" data-start="#0a84ff" data-end="#30d158" data-angle="135" aria-label="Blue green" data-zh-aria-label="蓝绿渐变"></button>
+                            <button type="button" style="--gradient:linear-gradient(135deg,#ff9f0a,#ff375f)" data-start="#ff9f0a" data-end="#ff375f" data-angle="135" aria-label="Orange red" data-zh-aria-label="橙红渐变"></button>
+                            <button type="button" style="--gradient:radial-gradient(circle,#5e5ce6,#bf5af2,#ff9f0a)" data-start="#5e5ce6" data-mid="#bf5af2" data-end="#ff9f0a" data-type="radial" aria-label="Aurora" data-zh-aria-label="极光渐变"></button>
                         </div>
                     </div>
                     <p class="contrast-warning hidden" id="contrast-warning">
@@ -251,7 +251,7 @@
                             <path d="M12 9v4"/>
                             <path d="M12 17h.01"/>
                         </svg>
-                        This color may be too light for reliable scanning on white.
+                        <span data-zh="此颜色在白色背景上可能过浅，影响扫码识别。">This color may be too light for reliable scanning on white.</span>
                     </p>
                 </section>
 
@@ -259,13 +259,13 @@
                     <div class="section-heading">
                         <span class="step">04</span>
                         <div>
-                            <h2>Logo</h2>
-                            <p>Pick a simple mark or upload your own</p>
+                            <h2 data-zh="标志">Logo</h2>
+                            <p data-zh="选择预设标志，或上传自己的图片">Pick a simple mark or upload your own</p>
                         </div>
                     </div>
 
                     <div class="logo-grid" id="logo-grid">
-                        <button type="button" class="logo-option active" data-logo="" aria-pressed="true"><span data-icon="Ban" aria-hidden="true"></span>None</button>
+                        <button type="button" class="logo-option active" data-logo="" aria-pressed="true"><span data-icon="Ban" aria-hidden="true"></span><span data-zh="无">None</span></button>
                         <button type="button" class="logo-option" data-logo="github"><img src="assets/logos/github.svg" alt="" aria-hidden="true">GitHub</button>
                         <button type="button" class="logo-option" data-logo="arxiv"><img src="assets/logos/arxiv.svg" alt="" aria-hidden="true">arXiv</button>
                         <button type="button" class="logo-option" data-logo="gmail"><img src="assets/logos/gmail.svg" alt="" aria-hidden="true">Gmail</button>
@@ -275,36 +275,36 @@
                         <button type="button" class="logo-option" data-logo="linkedin"><img src="assets/logos/linkedin.svg" alt="" aria-hidden="true">LinkedIn</button>
                         <button type="button" class="logo-option" data-logo="youtube"><img src="assets/logos/youtube.svg" alt="" aria-hidden="true">YouTube</button>
                         <button type="button" class="logo-option" data-logo="discord"><img src="assets/logos/discord.svg" alt="" aria-hidden="true">Discord</button>
-                        <button type="button" class="logo-option" data-logo="wechat"><img src="assets/logos/wechat.svg" alt="" aria-hidden="true">WeChat</button>
-                        <button type="button" class="logo-option" data-logo="sinaweibo"><img src="assets/logos/sinaweibo.svg" alt="" aria-hidden="true">Weibo</button>
-                        <button type="button" class="logo-option" data-logo="zhihu"><img src="assets/logos/zhihu.svg" alt="" aria-hidden="true">Zhihu</button>
-                        <button type="button" class="logo-option" data-logo="bilibili"><img src="assets/logos/bilibili.svg" alt="" aria-hidden="true">Bilibili</button>
+                        <button type="button" class="logo-option" data-logo="wechat"><img src="assets/logos/wechat.svg" alt="" aria-hidden="true"><span data-zh="微信">WeChat</span></button>
+                        <button type="button" class="logo-option" data-logo="sinaweibo"><img src="assets/logos/sinaweibo.svg" alt="" aria-hidden="true"><span data-zh="微博">Weibo</span></button>
+                        <button type="button" class="logo-option" data-logo="zhihu"><img src="assets/logos/zhihu.svg" alt="" aria-hidden="true"><span data-zh="知乎">Zhihu</span></button>
+                        <button type="button" class="logo-option" data-logo="bilibili"><img src="assets/logos/bilibili.svg" alt="" aria-hidden="true"><span data-zh="哔哩哔哩">Bilibili</span></button>
                         <button type="button" class="logo-option" data-logo="tiktok"><img src="assets/logos/tiktok.svg" alt="" aria-hidden="true">TikTok</button>
-                        <button type="button" class="logo-option" data-logo="xiaohongshu"><img src="assets/logos/xiaohongshu.svg" alt="" aria-hidden="true">RED</button>
+                        <button type="button" class="logo-option" data-logo="xiaohongshu"><img src="assets/logos/xiaohongshu.svg" alt="" aria-hidden="true"><span data-zh="小红书">RED</span></button>
                     </div>
 
                     <div class="logo-color-controls" id="logo-color-controls">
-                        <div class="logo-color-mode" role="tablist" aria-label="Logo color mode">
-                            <button type="button" class="active" data-logo-color-mode="brand" role="tab" aria-selected="true">Brand color</button>
-                            <button type="button" data-logo-color-mode="custom" role="tab" aria-selected="false">Custom color</button>
+                        <div class="logo-color-mode" role="tablist" aria-label="Logo color mode" data-zh-aria-label="标志配色模式">
+                            <button type="button" class="active" data-logo-color-mode="brand" role="tab" aria-selected="true" data-zh="品牌色">Brand color</button>
+                            <button type="button" data-logo-color-mode="custom" role="tab" aria-selected="false" data-zh="自定义颜色">Custom color</button>
                         </div>
-                        <div class="logo-color-picker hidden" id="logo-color-picker-label" aria-label="Logo custom colors">
-                            <button type="button" class="logo-swatch active" style="--swatch:#18171b" data-logo-color="#18171b" aria-label="Ink black"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#3478f6" data-logo-color="#3478f6" aria-label="Blue"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#34c759" data-logo-color="#34c759" aria-label="Green"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#af52de" data-logo-color="#af52de" aria-label="Purple"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#ff3b30" data-logo-color="#ff3b30" aria-label="Red"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#ff9500" data-logo-color="#ff9500" aria-label="Orange"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#ffcc00" data-logo-color="#ffcc00" aria-label="Yellow"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#00a1d6" data-logo-color="#00a1d6" aria-label="Cyan"></button>
-                            <button type="button" class="logo-swatch" style="--swatch:#ff2d55" data-logo-color="#ff2d55" aria-label="Pink"></button>
-                            <label class="logo-custom-swatch" aria-label="Custom logo color">
+                        <div class="logo-color-picker hidden" id="logo-color-picker-label" aria-label="Logo custom colors" data-zh-aria-label="标志自定义配色">
+                            <button type="button" class="logo-swatch active" style="--swatch:#18171b" data-logo-color="#18171b" aria-label="Ink black" data-zh-aria-label="墨黑"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#3478f6" data-logo-color="#3478f6" aria-label="Blue" data-zh-aria-label="蓝色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#34c759" data-logo-color="#34c759" aria-label="Green" data-zh-aria-label="绿色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#af52de" data-logo-color="#af52de" aria-label="Purple" data-zh-aria-label="紫色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#ff3b30" data-logo-color="#ff3b30" aria-label="Red" data-zh-aria-label="红色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#ff9500" data-logo-color="#ff9500" aria-label="Orange" data-zh-aria-label="橙色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#ffcc00" data-logo-color="#ffcc00" aria-label="Yellow" data-zh-aria-label="黄色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#00a1d6" data-logo-color="#00a1d6" aria-label="Cyan" data-zh-aria-label="青色"></button>
+                            <button type="button" class="logo-swatch" style="--swatch:#ff2d55" data-logo-color="#ff2d55" aria-label="Pink" data-zh-aria-label="粉色"></button>
+                            <label class="logo-custom-swatch" aria-label="Custom logo color" data-zh-aria-label="自定义标志颜色">
                                 <input type="color" id="logo-color-picker" value="#18171b">
                             </label>
                         </div>
                     </div>
 
-                    <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Paste, click, or drop a custom logo">
+                    <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Paste, click, or drop a custom logo" data-zh-aria-label="粘贴、点击上传或拖入自定义标志">
                         <input id="logo-upload" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
                         <div class="upload-empty-state" id="upload-empty-state">
                             <!-- Lucide: upload -->
@@ -314,15 +314,15 @@
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             </svg>
                             <div class="upload-copy">
-                                <b>Upload a custom logo</b>
-                                <span>Paste, click, or drop PNG / JPG / WebP</span>
+                                <b data-zh="上传自定义标志">Upload a custom logo</b>
+                                <span data-zh="粘贴、点击上传或拖入 PNG / JPG / WebP">Paste, click, or drop PNG / JPG / WebP</span>
                             </div>
                         </div>
                         <div class="upload-selected-state hidden" id="upload-selected-state">
                             <span class="custom-logo-thumbnail"><img id="custom-logo-thumbnail" alt=""></span>
                             <div class="upload-copy">
-                                <b>Custom logo selected</b>
-                                <span id="custom-logo-detail">Click or drop to replace</span>
+                                <b data-zh="已选择自定义标志">Custom logo selected</b>
+                                <span id="custom-logo-detail" data-zh="点击或拖入图片以替换">Click or drop to replace</span>
                             </div>
                             <!-- Lucide: refresh-cw -->
                             <svg class="ui-icon upload-replace-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -336,13 +336,13 @@
                     <p class="field-message" id="upload-message"></p>
 
                     <div class="logo-settings hidden" id="logo-settings">
-                        <label>Logo size <output id="logo-size-output">20%</output>
+                        <label><span data-zh="标志尺寸">Logo size</span> <output id="logo-size-output">20%</output>
                             <input id="logo-size" type="range" min="14" max="28" value="20">
                         </label>
-                        <label>Background padding <output id="logo-padding-output">5%</output>
+                        <label><span data-zh="背景留白">Background padding</span> <output id="logo-padding-output">5%</output>
                             <input id="logo-padding" type="range" min="3" max="14" value="5">
                         </label>
-                        <button type="button" class="text-button" id="remove-logo">Remove logo</button>
+                        <button type="button" class="text-button" id="remove-logo" data-zh="移除标志">Remove logo</button>
                     </div>
                 </section>
 
@@ -352,7 +352,7 @@
                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                         <path d="M3 3v5h5"/>
                     </svg>
-                    Reset all settings
+                    <span data-zh="重置所有设置">Reset all settings</span>
                 </button>
             </form>
 
@@ -360,8 +360,8 @@
                 <div class="preview-card">
                     <div class="preview-heading">
                         <div>
-                            <span>LIVE PREVIEW</span>
-                            <h2>Your QR Code</h2>
+                            <span data-zh="实时预览">LIVE PREVIEW</span>
+                            <h2 data-zh="你的二维码">Your QR Code</h2>
                         </div>
                     </div>
 
@@ -370,10 +370,10 @@
                             <span class="placeholder-qr" aria-hidden="true">
                                 <img src="assets/qrstamp-logo.png" alt="">
                             </span>
-                            <b>Enter a URL or email to start</b>
-                            <p>Your preview appears here in real time</p>
+                            <b data-zh="输入链接或邮箱地址以开始">Enter a URL or email to start</b>
+                            <p data-zh="二维码将在这里实时预览">Your preview appears here in real time</p>
                         </div>
-                        <div id="qr-preview" role="img" aria-label="QR code preview"></div>
+                        <div id="qr-preview" role="img" aria-label="QR code preview" data-zh-aria-label="二维码预览"></div>
                     </div>
 
                     <p class="preview-note">
@@ -382,17 +382,17 @@
                             <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
                             <path d="m9 12 2 2 4-4"/>
                         </svg>
-                        Your URL, email, and logo stay in your browser
+                        <span data-zh="链接、邮箱地址和标志均保留在浏览器本地">Your URL, email, and logo stay in your browser</span>
                     </p>
 
                     <div class="export-settings">
                         <div class="export-option target-link-row" id="target-link-card">
-                            <span>Points to</span>
+                            <span data-zh="指向">Points to</span>
                             <a id="target-link" rel="noopener noreferrer">—</a>
                         </div>
 
                         <div class="format-row">
-                            <span>Format</span>
+                            <span data-zh="格式">Format</span>
                             <div class="format-switch">
                                 <button type="button" class="active" data-format="png">PNG</button>
                                 <button type="button" data-format="svg">SVG</button>
@@ -401,20 +401,20 @@
 
                         <div class="export-options">
                             <div class="export-option" id="png-size-row">
-                                <span>Image size</span>
-                                <div class="size-switch" aria-label="PNG image size">
+                                <span data-zh="图片尺寸">Image size</span>
+                                <div class="size-switch" aria-label="PNG image size" data-zh-aria-label="PNG 图片尺寸">
                                     <button type="button" data-png-size="1024" aria-pressed="false">1024</button>
                                     <button type="button" class="active" data-png-size="2048" aria-pressed="true">2048</button>
                                     <button type="button" data-png-size="4096" aria-pressed="false">4096</button>
                                 </div>
                             </div>
                             <div class="export-option">
-                                <span>Background</span>
-                                <div class="background-switch" aria-label="Export background">
+                                <span data-zh="背景">Background</span>
+                                <div class="background-switch" aria-label="Export background" data-zh-aria-label="导出背景">
                                     <button type="button" class="active" data-export-background="white"
-                                        aria-pressed="true">White</button>
+                                        aria-pressed="true" data-zh="白色">White</button>
                                     <button type="button" data-export-background="transparent"
-                                        aria-pressed="false">Transparent</button>
+                                        aria-pressed="false" data-zh="透明">Transparent</button>
                                 </div>
                             </div>
                         </div>
@@ -433,11 +433,11 @@
                     <div class="secondary-actions">
                         <button type="button" id="copy-qr-button" disabled>
                             <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
-                            <span>Copy PNG</span>
+                            <span data-zh="复制 PNG">Copy PNG</span>
                         </button>
                         <button type="button" id="copy-link-button" disabled>
                             <span data-icon="Link" data-copy-feedback aria-hidden="true"></span>
-                            <span>Copy link</span>
+                            <span data-zh="复制链接">Copy link</span>
                         </button>
                         <button type="button" id="share-button" disabled>
                             <!-- Lucide: share-2 -->
@@ -448,23 +448,23 @@
                                 <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/>
                                 <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>
                             </svg>
-                            <span>Share</span>
+                            <span data-zh="分享">Share</span>
                         </button>
                     </div>
                     <p class="download-meta" id="download-meta">2048 × 2048 px · Good for web and social</p>
                 </div>
 
                 <div class="scan-tip">
-                    <span>TIP</span>
-                    <p><b>Scan it once before printing.</b><br>Material, size, and lighting can affect recognition.</p>
+                    <span data-zh="提示">TIP</span>
+                    <p><b data-zh="打印前请先扫码测试。">Scan it once before printing.</b><br><span data-zh="材质、尺寸和光线都可能影响识别。">Material, size, and lighting can affect recognition.</span></p>
                 </div>
             </aside>
         </div>
     </main>
 
     <footer class="site-footer">
-        <p class="footer-brand"><img src="assets/qrstamp-logo.png" alt="">QRStamp made by <a href="/">Daoyu Wang</a></p>
-        <p>All processing happens locally in your browser. Your links and images never leave your device.</p>
+        <p class="footer-brand"><img src="assets/qrstamp-logo.png" alt=""><span data-zh="QRStamp 开发者">QRStamp made by</span> <a href="/" data-zh="王道宇">Daoyu Wang</a></p>
+        <p data-zh="所有处理都在浏览器本地完成，你的链接和图片不会离开此设备。">All processing happens locally in your browser. Your links and images never leave your device.</p>
         <div id="tool-colophon"></div>
     </footer>
 

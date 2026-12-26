@@ -99,13 +99,13 @@
   .site-navigation { top: 12px; }
   .navigation-glass > .liqui-glass__content { min-height: 50px; padding: 6px 8px 6px 18px; }
   .site-navigation .navigation-brand { font-size: 14px; }
-  .main-navigation .nav-controls .source-control { display: none; }
+  .site-navigation .nav-controls .source-control { display: none; }
 }
 @media (max-width: 460px) {
-  .main-navigation .navigation-glass > .liqui-glass__content { gap: 5px; padding-inline: 11px 7px; }
-  .main-navigation .nav-controls { gap: 2px; }
-  .main-navigation .labeled-icon-button { padding-inline: 7px; }
-  .main-navigation .labeled-icon-button > svg { display: none; }
+  .site-navigation .navigation-glass > .liqui-glass__content { gap: 5px; padding-inline: 11px 7px; }
+  .site-navigation .nav-controls { gap: 2px; }
+  .site-navigation .labeled-icon-button { padding-inline: 7px; }
+  .site-navigation .labeled-icon-button > svg { display: none; }
 }
 @media (max-width: 370px) {
   :root { --site-content-gutter: 20px; }

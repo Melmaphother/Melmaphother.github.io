@@ -1,8 +1,9 @@
 import React from 'react';
 import { LiquiGlass } from '@liqui-design/glass';
-import { BookOpen, BriefcaseBusiness, Compass, Github, Languages, Layers, Moon, Sparkles, Sun } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, Compass, Github, Layers, Moon, Sparkles, Sun } from 'lucide-react';
 import { getNavigationGlass } from '../glass-theme.js';
 import { toggleTheme } from '../theme.js';
+import { LanguageSwitch } from './language-switch.jsx';
 
 export const sections = [
   ['about', 'Research', '研究', Compass],
@@ -13,8 +14,6 @@ export const sections = [
 
 export function SiteHeader({ t, setLang, dark, activeSection, activePage, onSectionClick }) {
   const onHome = activePage === undefined;
-  const nextLanguage = t('zh', 'en');
-  const languageAction = t('Switch to Chinese', '切换至英文');
   const themeAction = dark
     ? t('Switch to light theme', '切换浅色主题')
     : t('Switch to dark theme', '切换深色主题');
@@ -34,10 +33,7 @@ export function SiteHeader({ t, setLang, dark, activeSection, activePage, onSect
         </a>
       </nav>
       <div className="nav-controls">
-        <button type="button" className="icon-button labeled-icon-button" onClick={() => setLang(nextLanguage)} aria-label={languageAction} title={languageAction}>
-          <Languages size={18} aria-hidden="true" />
-          <span lang={nextLanguage}>{t('中文', 'EN')}</span>
-        </button>
+        <LanguageSwitch t={t} setLang={setLang} />
         <a className="icon-button source-control" href="https://github.com/Melmaphother/Melmaphother.github.io" target="_blank" rel="noreferrer" aria-label={t('View source on GitHub', '在 GitHub 查看源码')} title={t('View source', '查看源码')}>
           <Github size={18} aria-hidden="true" />
         </a>

@@ -15,14 +15,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Nanobanana Peel - Remove backgrounds from AI-generated images instantly in your browser">
+        content="Nanobanana Peel - Remove backgrounds from AI-generated images instantly in your browser" data-zh-content="Nanobanana Peel — 在浏览器中移除 AI 生成图像的背景">
     <meta name="keywords" content="background removal, AI images, transparent PNG, image processing">
-    <meta name="author" content="Daoyu Wang">
-    <meta property="og:title" content="🍌 Nanobanana Peel - Background Remover">
-    <meta property="og:description" content="Remove backgrounds from AI-generated images instantly in your browser">
+    <meta name="author" content="Daoyu Wang" data-zh-content="王道宇">
+    <meta property="og:title" content="🍌 Nanobanana Peel - Background Remover" data-zh-content="🍌 Nanobanana Peel — 图片去背景">
+    <meta property="og:description" content="Remove backgrounds from AI-generated images instantly in your browser" data-zh-content="在浏览器中移除 AI 生成图像的背景。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melmaphother.com/works/nanobanana-peel/">
-    <title>Nanobanana Peel - Background Remover</title>
+    <title data-zh="Nanobanana Peel — 图片去背景">Nanobanana Peel - Background Remover</title>
     <link rel="canonical" href="https://melmaphother.com/works/nanobanana-peel/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="/src/tools/tools.css">
@@ -35,47 +35,48 @@
     <div class="container">
         <header class="tool-hero">
             <h1>Nanobanana Peel</h1>
-            <p>Remove image backgrounds, right in your browser.</p>
+            <p data-zh="在浏览器中移除图片背景。">Remove image backgrounds, right in your browser.</p>
         </header>
 
         <main>
             <!-- Upload Zone -->
-            <div class="upload-zone" id="upload-zone">
+            <div class="upload-zone" id="upload-zone" tabindex="0" role="button"
+                aria-label="Upload an image" data-zh-aria-label="上传图片">
                 <span class="upload-icon" data-icon="Upload" aria-hidden="true"></span>
-                <p class="upload-text">Drop your image here</p>
-                <p class="upload-hint">or click to browse • paste with <kbd>Ctrl</kbd>+<kbd>V</kbd></p>
+                <p class="upload-text" data-zh="将图片拖到这里">Drop your image here</p>
+                <p class="upload-hint"><span data-zh="也可点击选择，或通过">or click to browse • paste with</span> <kbd>Ctrl</kbd>+<kbd>V</kbd><span data-zh=" 粘贴"></span></p>
                 <input type="file" id="file-input" accept="image/*">
             </div>
 
             <!-- Settings Panel -->
             <div class="settings-panel visible">
                 <div class="settings-header">
-                    <span class="settings-title"><span data-icon="SlidersHorizontal" aria-hidden="true"></span>Settings</span>
-                    <button type="button" class="action-btn" id="reset-settings" aria-label="Reset settings">
+                    <span class="settings-title"><span data-icon="SlidersHorizontal" aria-hidden="true"></span><span data-zh="设置">Settings</span></span>
+                    <button type="button" class="action-btn" id="reset-settings" aria-label="Reset settings" data-zh-aria-label="重置设置">
                         <span data-icon="RotateCcw" aria-hidden="true"></span>
-                        <span>Reset</span>
+                        <span data-zh="重置">Reset</span>
                     </button>
                 </div>
                 <div class="settings-grid">
                     <div class="setting-item">
                         <div class="setting-label">
-                            <label for="threshold-slider">Transparency Threshold</label>
+                            <label for="threshold-slider" data-zh="透明度阈值">Transparency Threshold</label>
                             <span class="setting-value" id="threshold-value">0.10</span>
                         </div>
                         <input type="range" id="threshold-slider" min="0" max="0.5" step="0.01" value="0.1">
-                        <p class="setting-description">Pixels within this distance from background become transparent
+                        <p class="setting-description" data-zh="与背景色的色差在此阈值内的像素将变为透明">Pixels within this distance from background become transparent
                         </p>
                     </div>
                     <div class="setting-item">
                         <div class="setting-label">
-                            <label for="bg-color-input">Background Color</label>
+                            <label for="bg-color-input" data-zh="背景颜色">Background Color</label>
                         </div>
                         <div class="color-picker-wrapper">
-                            <input type="color" id="bg-color-picker" value="#ffffff" aria-label="Background Color Picker">
+                            <input type="color" id="bg-color-picker" value="#ffffff" aria-label="Background Color Picker" data-zh-aria-label="选择背景颜色">
                             <input type="text" class="color-input" id="bg-color-input" value="#ffffff"
-                                placeholder="#hex or r, g, b">
+                                placeholder="#hex or r, g, b" data-zh-placeholder="#hex 或 r, g, b">
                         </div>
-                        <p class="setting-description">Enter color as <code>#hex</code> or <code>r, g, b</code></p>
+                        <p class="setting-description"><span data-zh="颜色格式：">Enter color as</span> <code>#hex</code><span data-zh=" 或 "> or </span><code>r, g, b</code></p>
                     </div>
                 </div>
             </div>
@@ -85,7 +86,7 @@
                 <div class="preview-grid">
                     <div class="preview-card">
                         <div class="preview-card-header">
-                            <span class="preview-card-title">Original</span>
+                            <span class="preview-card-title" data-zh="原图">Original</span>
                         </div>
                         <div class="preview-card-body">
                             <img id="original-preview" src="favicon.svg" alt="Nanobanana Peel icon on a white background">
@@ -93,21 +94,21 @@
                     </div>
                     <div class="preview-card" id="processed-card">
                         <div class="preview-card-header">
-                            <span class="preview-card-title">Processed</span>
+                            <span class="preview-card-title" data-zh="处理后">Processed</span>
                             <div class="preview-card-actions">
-                                <button class="action-btn" id="btn-copy" disabled title="Copy PNG to clipboard">
+                                <button class="action-btn" id="btn-copy" disabled title="Copy PNG to clipboard" data-zh-title="将 PNG 复制到剪贴板">
                                     <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
-                                    <span>Copy</span>
+                                    <span data-zh="复制">Copy</span>
                                 </button>
                                 <button class="action-btn action-btn-primary" id="btn-download" disabled
-                                    title="Download PNG">
+                                    title="Download PNG" data-zh-title="下载 PNG">
                                     <span data-icon="Download" aria-hidden="true"></span>
-                                    <span>Download</span>
+                                    <span data-zh="下载">Download</span>
                                 </button>
                             </div>
                         </div>
                         <div class="preview-card-body">
-                            <img id="processed-preview" alt="Processed image">
+                            <img id="processed-preview" alt="Processed image" data-zh-alt="处理后的图片">
                         </div>
                     </div>
                 </div>
@@ -115,8 +116,8 @@
         </main>
 
         <footer class="site-footer">
-            <p>Nanobanana Peel made by <a href="/" target="_blank">Daoyu Wang</a></p>
-            <p>All processing happens locally in your browser. Your images never leave your
+            <p><span data-zh="Nanobanana Peel 开发者">Nanobanana Peel made by</span> <a href="/" target="_blank" data-zh="王道宇">Daoyu Wang</a></p>
+            <p data-zh="所有处理都在浏览器本地完成，你的图片不会离开此设备。">All processing happens locally in your browser. Your images never leave your
                 device.</p>
             <div id="tool-colophon"></div>
         </footer>
@@ -124,7 +125,9 @@
 
     <div id="tool-actions"></div>
 
-    <script>
+    <script type="module">
+        import { setToolText, showToolToast } from '/src/tools/language.js';
+
         // DOM Elements
         const uploadZone = document.getElementById('upload-zone');
         const fileInput = document.getElementById('file-input');
@@ -139,6 +142,7 @@
         const btnCopy = document.getElementById('btn-copy');
         const btnDownload = document.getElementById('btn-download');
         const canvas = document.createElement('canvas');
+        setToolText(originalPreview, originalPreview.alt, '白色背景上的 Nanobanana Peel 图标', 'alt');
 
         // State
         let originalImage = null;
@@ -149,8 +153,14 @@
 
         // === Event Listeners ===
 
-        // Click to upload
+        // Open the file picker by click or keyboard.
         uploadZone.addEventListener('click', () => fileInput.click());
+        uploadZone.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                fileInput.click();
+            }
+        });
 
         // File input change
         fileInput.addEventListener('change', (e) => {
@@ -213,7 +223,7 @@
                 bgColorPicker.value = color.hex;
                 scheduleProcessing();
             } else {
-                showToast('Enter a valid hex or RGB color', '⚠️');
+                showToolToast('Enter a valid hex or RGB color', '请输入有效的十六进制或 RGB 颜色值', '⚠️');
             }
             bgColorInput.value = bgColorPicker.value;
         });
@@ -239,7 +249,7 @@
 
         function handleFile(file) {
             if (!file?.type.startsWith('image/')) {
-                showToast('Please upload an image file', '⚠️');
+                showToolToast('Please upload an image file', '请上传图片文件', '⚠️');
                 return;
             }
 
@@ -251,7 +261,7 @@
         }
 
         function reportImageError(request) {
-            if (request === imageRequest) showToast('Could not open the image', '❌');
+            if (request === imageRequest) showToolToast('Could not open the image', '无法打开这张图片', '❌');
         }
 
         async function loadImage(src, name, request, example = false) {
@@ -266,7 +276,7 @@
                 originalImage = image;
                 fileName = name;
                 previewSection.toggleAttribute('data-example', example);
-                originalPreview.alt = example ? 'Nanobanana Peel icon on a white background' : 'Original image';
+                if (!example) setToolText(originalPreview, 'Original image', '原始图片', 'alt');
                 originalPreview.src = src;
                 processedPreview.removeAttribute('src');
                 scheduleProcessing(0, !example);
@@ -312,11 +322,11 @@
                 processedPreview.src = processedDataURL;
                 btnCopy.disabled = false;
                 btnDownload.disabled = false;
-                if (announce) showToast('Processed!', '✅');
+                if (announce) showToolToast('Processed!', '图片处理完成');
             } catch (error) {
                 console.error('Processing error:', error);
                 processedPreview.removeAttribute('src');
-                showToast('Error processing image', '❌');
+                showToolToast('Error processing image', '图片处理失败', '❌');
             } finally {
                 processedCard.removeAttribute('aria-busy');
             }
@@ -330,14 +340,14 @@
             link.href = processedDataURL;
             link.click();
 
-            showToast('Image downloaded!', '⬇️');
+            showToolToast('Image downloaded!', '图片已下载', '⬇️');
         }
 
         async function copyImage() {
             if (!processedDataURL) return;
 
             if (!navigator.clipboard || !window.ClipboardItem) {
-                showToast('Image copy is not supported in this browser', '⚠️');
+                showToolToast('Image copy is not supported in this browser', '当前浏览器不支持复制图片', '⚠️');
                 return;
             }
 
@@ -352,15 +362,11 @@
                 ]);
 
                 btnCopy.dispatchEvent(new Event('tool-copy-success'));
-                showToast('Image copied!');
+                showToolToast('Image copied!', '已复制图片');
             } catch (error) {
                 console.error('Copy error:', error);
-                showToast('Could not copy image', '❌');
+                showToolToast('Could not copy image', '无法复制图片', '❌');
             }
-        }
-
-        function showToast(message, icon = '✅') {
-            document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
         }
 
         // === Utility Functions ===

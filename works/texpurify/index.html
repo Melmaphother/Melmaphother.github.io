@@ -15,14 +15,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="TexPurify - Clean LaTeX text by removing formatting commands like textbf, textit for academic writing">
+        content="TexPurify - Clean LaTeX text by removing formatting commands like textbf, textit for academic writing" data-zh-content="TexPurify — 移除 textbf、textit 等 LaTeX 格式命令，清理学术文本">
     <meta name="keywords" content="LaTeX, text cleaning, academic writing, textbf, textit, text formatting">
-    <meta name="author" content="Daoyu Wang">
-    <meta property="og:title" content="🔬 TexPurify - LaTeX Text Cleaner">
-    <meta property="og:description" content="Clean LaTeX text by removing formatting commands for academic writing">
+    <meta name="author" content="Daoyu Wang" data-zh-content="王道宇">
+    <meta property="og:title" content="🔬 TexPurify - LaTeX Text Cleaner" data-zh-content="🔬 TexPurify — LaTeX 文本清理">
+    <meta property="og:description" content="Clean LaTeX text by removing formatting commands for academic writing" data-zh-content="移除 LaTeX 格式命令，清理学术文本。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melmaphother.com/works/texpurify/">
-    <title>TexPurify - LaTeX Text Cleaner</title>
+    <title data-zh="TexPurify — LaTeX 文本清理">TexPurify - LaTeX Text Cleaner</title>
     <link rel="canonical" href="https://melmaphother.com/works/texpurify/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="/src/tools/tools.css">
@@ -35,7 +35,7 @@
     <div class="container">
         <header class="tool-hero">
             <h1>TexPurify</h1>
-            <p>Clean LaTeX formatting for your academic writing.</p>
+            <p data-zh="清除学术文本中的 LaTeX 格式命令。">Clean LaTeX formatting for your academic writing.</p>
         </header>
 
         <main>
@@ -43,17 +43,18 @@
             <div class="input-zone">
                 <div class="input-label">
                     <span data-icon="FileText" aria-hidden="true"></span>
-                    <span>LaTeX Text Input</span>
+                    <span data-zh="输入 LaTeX 文本">LaTeX Text Input</span>
                 </div>
                 <textarea id="input-text"
-                    placeholder="Paste your LaTeX text here...&#10;&#10;Example:&#10;This is \textbf{bold text} and this is \textit{italic text}.&#10;We also have \textsc{small caps} and \texttt{monospace}."></textarea>
+                    placeholder="Paste your LaTeX text here...&#10;&#10;Example:&#10;This is \textbf{bold text} and this is \textit{italic text}.&#10;We also have \textsc{small caps} and \texttt{monospace}." data-zh-placeholder="在这里粘贴 LaTeX 文本……&#10;&#10;例如：&#10;这里有 \textbf{粗体} 和 \textit{斜体}，&#10;还有 \textsc{小型大写字母} 和 \texttt{等宽文本}。"></textarea>
             </div>
 
             <!-- Settings Panel -->
             <div class="settings-panel collapsed visible" id="settings-panel">
                 <div class="settings-header">
-                    <span class="settings-title"><span data-icon="SlidersHorizontal" aria-hidden="true"></span>Settings</span>
-                    <button type="button" class="settings-toggle" id="settings-toggle" aria-label="Toggle settings">
+                    <span class="settings-title"><span data-icon="SlidersHorizontal" aria-hidden="true"></span><span data-zh="设置">Settings</span></span>
+                    <button type="button" class="settings-toggle" id="settings-toggle" aria-controls="settings-grid" aria-expanded="false"
+                        aria-label="Toggle settings" data-zh-aria-label="展开或收起设置">
                         <span data-icon="ChevronDown" aria-hidden="true"></span>
                     </button>
                 </div>
@@ -67,11 +68,11 @@
                 <div class="preview-grid">
                     <div class="preview-card">
                         <div class="preview-card-header">
-                            <span class="preview-card-title">Original</span>
+                            <span class="preview-card-title" data-zh="原文">Original</span>
                             <div class="preview-card-actions">
-                                <button class="action-btn" id="btn-purify" title="Purify text">
+                                <button class="action-btn" id="btn-purify" title="Purify text" data-zh-title="清理文本">
                                     <span data-icon="WandSparkles" aria-hidden="true"></span>
-                                    <span>Purify</span>
+                                    <span data-zh="清理">Purify</span>
                                 </button>
                             </div>
                         </div>
@@ -81,11 +82,11 @@
                     </div>
                     <div class="preview-card">
                         <div class="preview-card-header">
-                            <span class="preview-card-title">Purified</span>
+                            <span class="preview-card-title" data-zh="清理后">Purified</span>
                             <div class="preview-card-actions">
-                                <button class="action-btn action-btn-primary" id="btn-copy" title="Copy to clipboard">
+                                <button class="action-btn action-btn-primary" id="btn-copy" title="Copy to clipboard" data-zh-title="复制到剪贴板">
                                     <span data-icon="Copy" data-copy-feedback aria-hidden="true"></span>
-                                    <span>Copy</span>
+                                    <span data-zh="复制">Copy</span>
                                 </button>
                             </div>
                         </div>
@@ -93,11 +94,11 @@
                             <div class="preview-text" id="purified-text"></div>
                             <div class="stats">
                                 <div class="stat-item">
-                                    <span class="stat-label">Removed Commands</span>
+                                    <span class="stat-label" data-zh="移除的命令数">Removed Commands</span>
                                     <span class="stat-value" id="removed-count">0</span>
                                 </div>
                                 <div class="stat-item">
-                                    <span class="stat-label">Characters Saved</span>
+                                    <span class="stat-label" data-zh="减少的字符数">Characters Saved</span>
                                     <span class="stat-value" id="saved-count">0</span>
                                 </div>
                             </div>
@@ -108,8 +109,8 @@
         </main>
 
         <footer class="site-footer">
-            <p>TexPurify made by <a href="/" target="_blank">Daoyu Wang</a></p>
-            <p>All processing happens locally in your browser. Your text never leaves your
+            <p><span data-zh="TexPurify 开发者">TexPurify made by</span> <a href="/" target="_blank" data-zh="王道宇">Daoyu Wang</a></p>
+            <p data-zh="所有处理都在浏览器本地完成，你的文本不会离开此设备。">All processing happens locally in your browser. Your text never leaves your
                 device.</p>
             <div id="tool-colophon"></div>
         </footer>
@@ -117,7 +118,9 @@
 
     <div id="tool-actions"></div>
 
-    <script>
+    <script type="module">
+        import { setToolText, showToolToast } from '/src/tools/language.js';
+
         // Formatting commands configuration
         const formattingCommands = {
             'textbf': { label: 'Bold', desc: '\\textbf' },
@@ -138,6 +141,7 @@
         const btnPurify = document.getElementById('btn-purify');
         const btnCopy = document.getElementById('btn-copy');
         const settingsPanel = document.getElementById('settings-panel');
+        const settingsToggle = document.getElementById('settings-toggle');
         const settingsGrid = document.getElementById('settings-grid');
         const previewSection = document.getElementById('preview-section');
         const originalText = document.getElementById('original-text');
@@ -157,6 +161,7 @@
                 <input type="checkbox" id="setting-all" checked>
                 <label for="setting-all"><strong>All</strong></label>
             `;
+            setToolText(allItem.querySelector('strong'), 'All', '全选');
             settingsGrid.appendChild(allItem);
 
             const allCheckbox = document.getElementById('setting-all');
@@ -202,8 +207,9 @@
         }
 
         // Settings panel toggle (collapse/expand)
-        document.getElementById('settings-toggle').addEventListener('click', () => {
-            settingsPanel.classList.toggle('collapsed');
+        settingsToggle.addEventListener('click', () => {
+            const collapsed = settingsPanel.classList.toggle('collapsed');
+            settingsToggle.setAttribute('aria-expanded', String(!collapsed));
         });
 
         // Initialize on load
@@ -355,12 +361,12 @@
             const text = inputText.value.trim();
 
             if (!text) {
-                showToast('Please enter some text', '⚠️');
+                showToolToast('Please enter some text', '请输入文本', '⚠️');
                 return;
             }
 
             if (selectedCommands.size === 0) {
-                showToast('Please select at least one command type to remove', '⚠️');
+                showToolToast('Please select at least one command type to remove', '请至少选择一种要移除的命令', '⚠️');
                 return;
             }
 
@@ -378,14 +384,14 @@
             // Scroll to preview
             previewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-            showToast('Text purified successfully!', '✅');
+            showToolToast('Text purified successfully!', '文本清理完成');
         }
 
         async function copyToClipboard() {
             const text = purifiedText.textContent;
 
             if (!text) {
-                showToast('No text to copy', '⚠️');
+                showToolToast('No text to copy', '没有可复制的文本', '⚠️');
                 return;
             }
 
@@ -402,18 +408,14 @@
                 try {
                     if (!document.execCommand('copy')) throw new Error('Clipboard access is unavailable.');
                 } catch {
-                    showToast('Failed to copy', '❌');
+                    showToolToast('Failed to copy', '复制失败', '❌');
                     return;
                 } finally {
                     textArea.remove();
                 }
             }
             btnCopy.dispatchEvent(new Event('tool-copy-success'));
-            showToast('Copied to clipboard!');
-        }
-
-        function showToast(message, icon = '✅') {
-            document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
+            showToolToast('Copied to clipboard!', '已复制到剪贴板');
         }
     </script>
     <script type="module" src="/src/tools/material.jsx"></script>

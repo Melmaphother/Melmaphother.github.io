@@ -1,4 +1,5 @@
 import qrcode from './vendor/qrcode-generator.min.js';
+import { setToolText, showToolToast, toolText } from '../../src/tools/language.js';
 
 (() => {
     'use strict';
@@ -191,7 +192,7 @@ import qrcode from './vendor/qrcode-generator.min.js';
             button.disabled = !valid;
         });
         if (!valid) {
-            showToast('');
+            showToolToast();
             el.targetLink.removeAttribute('href');
             el.targetLink.removeAttribute('target');
             el.targetLink.removeAttribute('title');
@@ -219,8 +220,9 @@ import qrcode from './vendor/qrcode-generator.min.js';
 
     function updateFilenameMessage() {
         const base = sanitizeFilename(state.name);
-        el.filenameMessage.textContent =
-            `Your file will be saved as ${base}.png or ${base}.svg.`;
+        setToolText(el.filenameMessage,
+            `Your file will be saved as ${base}.png or ${base}.svg.`,
+            `文件将保存为 ${base}.png 或 ${base}.svg。`);
     }
 
     function hexToRgb(hex) {
@@ -328,16 +330,22 @@ import qrcode from './vendor/qrcode-generator.min.js';
         el.urlField.classList.toggle('invalid', (!empty || showEmptyError) && !valid);
         el.urlMessage.classList.toggle('error', (!empty || showEmptyError) && !valid);
 
-        if (empty) {
-            el.urlMessage.textContent = showEmptyError
-                ? 'A URL or email is required.'
-                : 'Enter a complete link, URI, or email address.';
+        if (empty && showEmptyError) {
+            setToolText(el.urlMessage, 'A URL or email is required.', '请输入链接或邮箱地址。');
+        } else if (empty) {
+            setToolText(el.urlMessage, 'Enter a complete link, URI, or email address.', '请输入完整链接、URI 或邮箱地址。');
         } else if (!valid) {
-            el.urlMessage.textContent = 'This URL or email is not valid. Check the address and try again.';
+            setToolText(el.urlMessage,
+                'This URL or email is not valid. Check the address and try again.',
+                '链接或邮箱地址无效，请检查后重试。');
         } else if (email) {
-            el.urlMessage.textContent = `Email recognized. The QR code will encode ${content}.`;
+            setToolText(el.urlMessage,
+                `Email recognized. The QR code will encode ${content}.`,
+                `已识别邮箱，二维码指向 ${content}。`);
         } else {
-            el.urlMessage.textContent = 'Looks good. The QR code is updating in real time.';
+            setToolText(el.urlMessage,
+                'Looks good. The QR code is updating in real time.',
+                '地址有效，二维码实时更新。');
         }
 
         el.download.disabled = !valid;
@@ -363,7 +371,9 @@ import qrcode from './vendor/qrcode-generator.min.js';
             el.placeholder.classList.remove('hidden');
             el.urlField.classList.add('invalid');
             el.urlMessage.classList.add('error');
-            el.urlMessage.textContent = 'This content is too long for a QR code. Shorten it and try again.';
+            setToolText(el.urlMessage,
+                'This content is too long for a QR code. Shorten it and try again.',
+                '内容太长，无法生成二维码，请缩短后重试。');
             console.error(error);
         }
     }
@@ -768,7 +778,7 @@ import qrcode from './vendor/qrcode-generator.min.js';
     function setLogo(name, customSource = '', customName = '') {
         state.logo = name;
         state.customLogo = customSource;
-        state.customLogoName = customSource ? customName || 'Custom image' : '';
+        state.customLogoName = customSource ? customName : '';
         if (name && !customSource) preloadBrandLogo(name);
         $$('.logo-option').forEach((button) => {
             const active = !customSource && button.dataset.logo === name;
@@ -782,25 +792,28 @@ import qrcode from './vendor/qrcode-generator.min.js';
         el.uploadSelectedState.classList.toggle('hidden', !customSource);
         if (customSource) {
             el.customLogoThumbnail.src = customSource;
-            el.customLogoDetail.textContent =
-                `${state.customLogoName} · Click or drop to replace`;
-            el.uploadZone.setAttribute(
-                'aria-label',
-                `Custom logo selected: ${state.customLogoName}. Click, paste, or drop to replace.`
-            );
+            const enName = state.customLogoName || 'Pasted image';
+            const zhName = state.customLogoName || '粘贴的图片';
+            setToolText(el.customLogoDetail,
+                `${enName} · Click or drop to replace`, `${zhName} · 点击或拖入图片以替换`);
+            setToolText(el.uploadZone,
+                `Custom logo selected: ${enName}. Click, paste, or drop to replace.`,
+                `已选择自定义标志 ${zhName}，可点击、粘贴或拖入图片以替换。`,
+                'aria-label');
         } else {
             el.customLogoThumbnail.removeAttribute('src');
-            el.customLogoDetail.textContent = 'Click or drop to replace';
-            el.uploadZone.setAttribute(
-                'aria-label',
-                'Paste, click, or drop a custom logo'
-            );
+            setToolText(el.customLogoDetail, 'Click or drop to replace', '点击或拖入图片以替换');
+            setToolText(el.uploadZone,
+                'Paste, click, or drop a custom logo', '粘贴、点击上传或拖入自定义标志', 'aria-label');
         }
         if (name && !customSource) {
             const color = brandColors[name] || defaults.logoColor;
             if (state.logoColorMode === 'brand') el.logoColorPicker.value = color;
         }
-        el.uploadMessage.textContent = customSource ? 'Custom logo loaded. It stays local in your browser.' : '';
+        const message = customSource
+            ? ['Custom logo loaded. It stays local in your browser.', '已加载自定义标志，图片仅保留在浏览器本地。']
+            : ['', ''];
+        setToolText(el.uploadMessage, ...message);
         el.uploadMessage.classList.remove('error');
         queueRender();
     }
@@ -825,19 +838,23 @@ import qrcode from './vendor/qrcode-generator.min.js';
         if (!file) return;
         const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
         if (!validTypes.includes(file.type)) {
-            el.uploadMessage.textContent = 'Unsupported format. Choose PNG, JPG, JPEG, or WebP.';
+            setToolText(el.uploadMessage,
+                'Unsupported format. Choose PNG, JPG, JPEG, or WebP.',
+                '不支持此格式，请选择 PNG、JPG、JPEG 或 WebP 图片。');
             el.uploadMessage.classList.add('error');
             return;
         }
         if (file.size > 5 * 1024 * 1024) {
-            el.uploadMessage.textContent = 'This image is too large. Choose a logo under 5 MB.';
+            setToolText(el.uploadMessage,
+                'This image is too large. Choose a logo under 5 MB.', '图片太大，请选择小于 5 MB 的图片。');
             el.uploadMessage.classList.add('error');
             return;
         }
         const reader = new FileReader();
-        reader.onload = () => setLogo('custom', reader.result, file.name || 'Pasted image');
+        reader.onload = () => setLogo('custom', reader.result, file.name);
         reader.onerror = () => {
-            el.uploadMessage.textContent = 'Could not read this image. Please try again.';
+            setToolText(el.uploadMessage,
+                'Could not read this image. Please try again.', '无法读取这张图片，请重试。');
             el.uploadMessage.classList.add('error');
         };
         reader.readAsDataURL(file);
@@ -863,11 +880,8 @@ import qrcode from './vendor/qrcode-generator.min.js';
             button.classList.toggle('active', button.dataset.format === format);
         });
         el.pngSizeRow.classList.toggle('hidden', format !== 'png');
-        if (format === 'png') {
-            el.downloadText.textContent = 'Download PNG';
-        } else {
-            el.downloadText.textContent = 'Download SVG';
-        }
+        const label = format.toUpperCase();
+        setToolText(el.downloadText, `Download ${label}`, `下载 ${label}`);
         updateDownloadMeta();
         updateFilenameMessage();
     }
@@ -894,12 +908,12 @@ import qrcode from './vendor/qrcode-generator.min.js';
     }
 
     function updateDownloadMeta() {
-        const background = state.transparentBackground
-            ? 'Transparent background'
-            : 'White background';
-        el.downloadMeta.textContent = state.format === 'png'
-            ? `${state.pngSize} × ${state.pngSize} px · ${background}`
-            : `Vector format · ${background}`;
+        const [enBackground, zhBackground] = state.transparentBackground
+            ? ['Transparent background', '透明背景']
+            : ['White background', '白色背景'];
+        const size = `${state.pngSize} × ${state.pngSize} px`;
+        const [enFormat, zhFormat] = state.format === 'png' ? [size, size] : ['Vector format', '矢量格式'];
+        setToolText(el.downloadMeta, `${enFormat} · ${enBackground}`, `${zhFormat} · ${zhBackground}`);
     }
 
     function svgForExport() {
@@ -960,12 +974,8 @@ import qrcode from './vendor/qrcode-generator.min.js';
             triggerDownload(await createPngBlob(), 'png');
         } catch (error) {
             console.error(error);
-            alert('PNG export failed. Try SVG or export again.');
+            alert(toolText('PNG export failed. Try SVG or export again.', 'PNG 导出失败，请重试或改用 SVG。'));
         }
-    }
-
-    function showToast(message, icon = '✅') {
-        document.dispatchEvent(new CustomEvent('tool-toast', { detail: { message, icon } }));
     }
 
     async function copyText(text) {
@@ -986,7 +996,7 @@ import qrcode from './vendor/qrcode-generator.min.js';
 
     async function copyQrCode() {
         if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
-            showToast('Image copying is not supported in this browser.', '⚠️');
+            showToolToast('Image copying is not supported in this browser.', '当前浏览器不支持复制图片。', '⚠️');
             return;
         }
         try {
@@ -995,10 +1005,10 @@ import qrcode from './vendor/qrcode-generator.min.js';
                 new ClipboardItem({ 'image/png': pngBlob })
             ]);
             el.copyQr.dispatchEvent(new Event('tool-copy-success'));
-            showToast('QR code copied.');
+            showToolToast('QR code copied.', '已复制二维码。');
         } catch (error) {
             console.error(error);
-            showToast('Could not copy the QR code.', '❌');
+            showToolToast('Could not copy the QR code.', '无法复制二维码。', '❌');
         }
     }
 
@@ -1007,11 +1017,11 @@ import qrcode from './vendor/qrcode-generator.min.js';
         if (!isValidUri(content)) return false;
         try {
             await copyText(content);
-            showToast('Link copied.');
+            showToolToast('Link copied.', '已复制链接。');
             return true;
         } catch (error) {
             console.error(error);
-            showToast('Could not copy the link.', '❌');
+            showToolToast('Could not copy the link.', '无法复制链接。', '❌');
             return false;
         }
     }
@@ -1021,14 +1031,14 @@ import qrcode from './vendor/qrcode-generator.min.js';
         if (!isValidUri(content)) return;
         if (!navigator.share) {
             if (await copyTargetLink()) {
-                showToast('Sharing is unavailable, so the link was copied.');
+                showToolToast('Sharing is unavailable, so the link was copied.', '当前浏览器不支持分享，已为你复制链接。');
             }
             return;
         }
         try {
             const shareData = {
-                title: 'QRStamp QR Code',
-                text: `QR code points to ${content}`
+                title: toolText('QRStamp QR Code', 'QRStamp 二维码'),
+                text: toolText(`QR code points to ${content}`, `二维码指向 ${content}`)
             };
             if (navigator.canShare && typeof File !== 'undefined') {
                 try {
@@ -1052,11 +1062,11 @@ import qrcode from './vendor/qrcode-generator.min.js';
                 shareData.url = content;
             }
             await navigator.share(shareData);
-            showToast('Shared.');
+            showToolToast('Shared.', '已分享。');
         } catch (error) {
             if (error.name !== 'AbortError') {
                 console.error(error);
-                showToast('Could not share this link.', '❌');
+                showToolToast('Could not share this link.', '无法分享此链接。', '❌');
             }
         }
     }

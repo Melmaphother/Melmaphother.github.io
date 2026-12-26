@@ -276,7 +276,7 @@ button {
     font-weight: 600;
 }
 
-.field-label span {
+.field-label .field-hint {
     color: #99959d;
     font-size: .68rem;
     font-weight: 500;
