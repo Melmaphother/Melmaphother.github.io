@@ -13,7 +13,7 @@ export function FloatingControlSurface({ children, className = '' }) {
   </LiquiGlass>;
 }
 
-export function FloatingMoreWorks({ t = en => en, currentTool, additionalOffset = 0 }) {
+export function FloatingMoreWorks({ t = en => en, currentTool, anchor }) {
   const label = t('More works', '更多作品');
 
   return <Popover.Root>
@@ -26,20 +26,21 @@ export function FloatingMoreWorks({ t = en => en, currentTool, additionalOffset 
         <span className="tools-trigger-label" aria-hidden="true"><span>{label}</span></span>
       </Popover.Trigger>
     </FloatingControlSurface>
-    <MoreWorksPanel t={t} currentTool={currentTool} additionalOffset={additionalOffset} />
+    <MoreWorksPanel t={t} currentTool={currentTool} anchor={anchor} />
   </Popover.Root>;
 }
 
-function MoreWorksPanel({ t, currentTool, additionalOffset }) {
+function MoreWorksPanel({ t, currentTool, anchor }) {
   const dark = useDarkTheme();
   const panelGlass = dark ? { material: 'frost', saturation: 0 } : {};
   return <Popover.Portal>
     <Popover.Positioner
+      anchor={anchor}
       positionMethod="fixed"
       side="top"
       align="end"
-      sideOffset={14 + additionalOffset}
-      collisionAvoidance={additionalOffset > 0 ? { side: 'none', align: 'shift' } : undefined}
+      sideOffset={14}
+      collisionAvoidance={anchor ? { side: 'none', align: 'shift' } : undefined}
       collisionPadding={18}
       className="tools-positioner"
     >

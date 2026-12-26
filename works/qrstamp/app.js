@@ -59,7 +59,6 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
         targetLink: $('#target-link'),
         download: $('#download-button'),
         downloadText: $('#download-button span'),
-        downloadMeta: $('#download-meta'),
         copyQr: $('#copy-qr-button'),
         copyLink: $('#copy-link-button'),
         share: $('#share-button'),
@@ -333,7 +332,7 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
         if (empty && showEmptyError) {
             setToolText(el.urlMessage, 'A URL or email is required.', '请输入链接或邮箱地址。');
         } else if (empty) {
-            setToolText(el.urlMessage, 'Enter a complete link, URI, or email address.', '请输入完整链接、URI 或邮箱地址。');
+            setToolText(el.urlMessage, 'Enter a complete link, URI, or email address.', '请输入完整链接或邮箱地址。');
         } else if (!valid) {
             setToolText(el.urlMessage,
                 'This URL or email is not valid. Check the address and try again.',
@@ -341,7 +340,7 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
         } else if (email) {
             setToolText(el.urlMessage,
                 `Email recognized. The QR code will encode ${content}.`,
-                `已识别邮箱，二维码指向 ${content}。`);
+                `已识别邮箱地址，二维码内容为 ${content}。`);
         } else {
             setToolText(el.urlMessage,
                 'Looks good. The QR code is updating in real time.',
@@ -795,23 +794,23 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
             const enName = state.customLogoName || 'Pasted image';
             const zhName = state.customLogoName || '粘贴的图片';
             setToolText(el.customLogoDetail,
-                `${enName} · Click or drop to replace`, `${zhName} · 点击或拖入图片以替换`);
+                `${enName} · Click or drop to replace`, `${zhName} · 点击或拖入新图片替换`);
             setToolText(el.uploadZone,
                 `Custom logo selected: ${enName}. Click, paste, or drop to replace.`,
-                `已选择自定义标志 ${zhName}，可点击、粘贴或拖入图片以替换。`,
+                `已选择自定义标志 ${zhName}。可点击选择、粘贴或拖入新图片来替换。`,
                 'aria-label');
         } else {
             el.customLogoThumbnail.removeAttribute('src');
-            setToolText(el.customLogoDetail, 'Click or drop to replace', '点击或拖入图片以替换');
+            setToolText(el.customLogoDetail, 'Click or drop to replace', '点击或拖入新图片替换');
             setToolText(el.uploadZone,
-                'Paste, click, or drop a custom logo', '粘贴、点击上传或拖入自定义标志', 'aria-label');
+                'Choose, paste, or drop a custom logo', '选择、粘贴或拖入自定义标志', 'aria-label');
         }
         if (name && !customSource) {
             const color = brandColors[name] || defaults.logoColor;
             if (state.logoColorMode === 'brand') el.logoColorPicker.value = color;
         }
         const message = customSource
-            ? ['Custom logo loaded. It stays local in your browser.', '已加载自定义标志，图片仅保留在浏览器本地。']
+            ? ['Custom logo loaded. Your image stays on your device.', '已加载标志，图片仅在本地处理。']
             : ['', ''];
         setToolText(el.uploadMessage, ...message);
         el.uploadMessage.classList.remove('error');
@@ -846,7 +845,7 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
         }
         if (file.size > 5 * 1024 * 1024) {
             setToolText(el.uploadMessage,
-                'This image is too large. Choose a logo under 5 MB.', '图片太大，请选择小于 5 MB 的图片。');
+                'This image is too large. Choose a logo up to 5 MB.', '图片超过 5 MB，请换一张更小的图片。');
             el.uploadMessage.classList.add('error');
             return;
         }
@@ -882,7 +881,6 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
         el.pngSizeRow.classList.toggle('hidden', format !== 'png');
         const label = format.toUpperCase();
         setToolText(el.downloadText, `Download ${label}`, `下载 ${label}`);
-        updateDownloadMeta();
         updateFilenameMessage();
     }
 
@@ -893,7 +891,6 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
             button.classList.toggle('active', active);
             button.setAttribute('aria-pressed', String(active));
         });
-        updateDownloadMeta();
     }
 
     function setExportBackground(background) {
@@ -903,17 +900,7 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
             button.classList.toggle('active', active);
             button.setAttribute('aria-pressed', String(active));
         });
-        updateDownloadMeta();
         queueRender();
-    }
-
-    function updateDownloadMeta() {
-        const [enBackground, zhBackground] = state.transparentBackground
-            ? ['Transparent background', '透明背景']
-            : ['White background', '白色背景'];
-        const size = `${state.pngSize} × ${state.pngSize} px`;
-        const [enFormat, zhFormat] = state.format === 'png' ? [size, size] : ['Vector format', '矢量格式'];
-        setToolText(el.downloadMeta, `${enFormat} · ${enBackground}`, `${zhFormat} · ${zhBackground}`);
     }
 
     function svgForExport() {
@@ -1232,13 +1219,13 @@ import { setToolText, showToolToast, toolText } from '../../src/tools/language.j
     ['dragenter', 'dragover'].forEach((eventName) => {
         el.uploadZone.addEventListener(eventName, (event) => {
             event.preventDefault();
-            el.uploadZone.classList.add('dragging');
+            el.uploadZone.classList.add('drag-over');
         });
     });
     ['dragleave', 'drop'].forEach((eventName) => {
         el.uploadZone.addEventListener(eventName, (event) => {
             event.preventDefault();
-            el.uploadZone.classList.remove('dragging');
+            el.uploadZone.classList.remove('drag-over');
         });
     });
     el.uploadZone.addEventListener('drop', (event) => handleLogoFile(event.dataTransfer.files[0]));

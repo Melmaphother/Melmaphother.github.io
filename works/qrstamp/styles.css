@@ -836,14 +836,6 @@ select {
     background: rgba(237, 233, 255, .58);
 }
 
-.upload-zone:hover,
-.upload-zone.dragging,
-.upload-zone:focus-visible {
-    border-color: var(--purple);
-    background: var(--purple-soft);
-    outline: 0;
-}
-
 .upload-zone input {
     display: none;
 }
@@ -1218,13 +1210,6 @@ select {
     opacity: .4;
     cursor: not-allowed;
     box-shadow: none;
-}
-
-.download-meta {
-    margin: 9px 0 0;
-    color: #9c98a0;
-    text-align: center;
-    font-size: .7rem;
 }
 
 .secondary-actions {

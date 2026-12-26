@@ -1,12 +1,13 @@
 import { getGlassTheme, getNavigationGlass } from '../glass-theme.js';
 import { toggleTheme, useDarkTheme } from '../theme.js';
 import { useSmoothScroll } from '../use-smooth-scroll.js';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LiquiGlass, LiquiThemeProvider } from '@liqui-design/glass';
 import { Sun, Moon, House, Github, ChevronDown, ImageMinus, FileText, QrCode, Ban, Upload, SlidersHorizontal, RotateCcw, Copy, Link, Download, WandSparkles, Check, TriangleAlert, X, ShieldCheck } from 'lucide-react';
 import { FloatingMoreWorks } from '../components/more-works.jsx';
 import { LanguageSwitch } from '../components/language-switch.jsx';
+import { ReadingPosition } from '../components/reading-position.jsx';
 import { SiteColophon } from '../components/site-colophon.jsx';
 import { useLanguage, useSiteLanguage } from '../language.js';
 import { tools, toolUrl } from './catalog.js';
@@ -43,8 +44,7 @@ function Header() {
 function ToolActions() {
   const { t } = useLanguage();
   const [toast, setToast] = useState(null);
-  const [toastHeight, setToastHeight] = useState(0);
-  const toastRef = useRef(null);
+  const stackRef = useRef(null);
 
   useEffect(() => {
     let timer;
@@ -60,24 +60,17 @@ function ToolActions() {
     };
   }, []);
 
-  useLayoutEffect(() => {
-    if (!toast) return;
-    const element = toastRef.current;
-    const measure = () => setToastHeight(element.offsetHeight);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [toast]);
-
   const Icon = toastIcons[toast?.icon] ?? Check;
   return <Theme>
-    <FloatingMoreWorks t={t} currentTool={current.slug} additionalOffset={toast ? toastHeight + 12 : 0} />
-    <div ref={toastRef} className={toast ? 'toast visible' : 'toast'} role="status">
-      <Glass className="toast-glass" radius={18}>
-        <Icon className="toast-icon" size={18} aria-hidden="true" />
-        <span className="toast-message">{toast && t(...toast.message)}</span>
-      </Glass>
+    <div className="tool-action-stack" ref={stackRef}>
+      <div className={toast ? 'toast visible' : 'toast'} role="status">
+        <Glass className="toast-glass" radius={18}>
+          <Icon className="toast-icon" size={18} aria-hidden="true" />
+          <span className="toast-message">{toast && t(...toast.message)}</span>
+        </Glass>
+      </div>
+      <ReadingPosition t={t} />
+      <FloatingMoreWorks t={t} currentTool={current.slug} anchor={stackRef} />
     </div>
   </Theme>;
 }

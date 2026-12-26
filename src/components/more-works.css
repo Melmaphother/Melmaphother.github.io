@@ -2,6 +2,7 @@
   --floating-bottom: 22px;
   --floating-right: 24px;
   --floating-icon-size: 44px;
+  --floating-gap: 10px;
 }
 .tools-trigger-surface {
   position: fixed;
@@ -9,7 +10,7 @@
   right: var(--floating-right);
   z-index: 35;
 }
-.reading-position-surface { bottom: calc(var(--floating-bottom) + var(--floating-icon-size) + 10px); }
+.reading-position-surface { bottom: calc(var(--floating-bottom) + var(--floating-icon-size) + var(--floating-gap)); }
 @media (max-width: 680px) {
   :root { --floating-bottom: 17px; --floating-right: 17px; }
 }
@@ -37,10 +38,33 @@
 }
 .tools-trigger-label > span { overflow: hidden; white-space: nowrap; }
 
+.reading-position-surface .tools-trigger > svg { transition: transform 220ms ease; }
+.reading-position-surface .tools-trigger[data-return] > svg { transform: rotate(180deg); }
+.reading-position-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: inline-size var(--trigger-expansion), opacity 260ms ease;
+}
+.reading-position-label > span {
+  grid-area: 1 / 1;
+  inline-size: max-content;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.reading-position-label > [data-active] { opacity: 1; transition: opacity 160ms ease 60ms; }
+
 @media (hover: hover) and (pointer: fine) {
   .tools-trigger:is(:hover, :focus-visible) { gap: 8px; padding-inline: 20px; }
   .tools-trigger:is(:hover, :focus-visible) > .tools-trigger-label {
     grid-template-columns: minmax(0, 1fr);
+    opacity: 1;
+  }
+  .tools-trigger:is(:hover, :focus-visible) > .reading-position-label {
+    inline-size: var(--reading-label-width, 0px);
     opacity: 1;
   }
 }

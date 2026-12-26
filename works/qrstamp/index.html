@@ -14,10 +14,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="QRStamp — Create custom QR codes locally in your browser" data-zh-content="QRStamp — 在浏览器中创建自定义二维码">
+    <meta name="description" content="QRStamp — Create custom QR codes locally in your browser" data-zh-content="QRStamp — 在浏览器本地创建自定义二维码">
     <meta name="author" content="Daoyu Wang" data-zh-content="王道宇">
     <meta property="og:title" content="QRStamp — Link to QR Code" data-zh-content="QRStamp — 链接转二维码">
-    <meta property="og:description" content="Stamp your Link to QR Code." data-zh-content="将链接转换为专属二维码。">
+    <meta property="og:description" content="Turn a link into a custom QR code." data-zh-content="将链接转换为专属二维码。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://melmaphother.com/works/qrstamp/">
     <meta property="og:image" content="https://melmaphother.com/works/qrstamp/assets/qrstamp-logo.png">
@@ -39,8 +39,8 @@
 
     <main class="shell">
         <header class="tool-hero">
-            <h1 data-zh="创建专属二维码">Create your QR code.</h1>
-            <p data-zh="将链接或邮箱地址转为二维码，自定义样式并导出。">Style a link or email, then export a crisp QR code.</p>
+            <h1>QRStamp</h1>
+            <p data-zh="为链接或邮箱地址生成二维码，自定义样式后导出清晰图片。">Customize a link or email QR code, then export a crisp image.</p>
         </header>
 
         <div class="workspace">
@@ -50,7 +50,7 @@
                         <span class="step">01</span>
                         <div>
                             <h2 data-zh="内容">Content</h2>
-                            <p data-zh="输入链接或邮箱地址，并设置文件名">Your link or email and file name</p>
+                            <p data-zh="输入链接或邮箱地址，文件名可选">A link or email address and an optional file name</p>
                         </div>
                     </div>
 
@@ -62,11 +62,11 @@
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
                         <input id="url-input" name="url" type="text" autocomplete="off"
-                            placeholder="https://example.com or hello@example.com" data-zh-placeholder="输入链接或邮箱地址" aria-describedby="url-message">
+                            placeholder="https://example.com or hello@example.com" data-zh-placeholder="https://example.com 或 hello@example.com" aria-describedby="url-message">
                     </div>
                     <p class="field-message" id="url-message">Enter a complete link, URI, or email address.</p>
 
-                    <label class="field-label" for="name-input"><span data-zh="名称">Name</span> <span class="field-hint" data-zh="选填，用作文件名">optional, used for the file name</span></label>
+                    <label class="field-label" for="name-input"><span data-zh="文件名">File name</span> <span class="field-hint" data-zh="选填">optional</span></label>
                     <div class="text-field">
                         <input id="name-input" name="name" type="text" maxlength="80" placeholder="qrcode">
                         <span class="file-suffix">.png / .svg</span>
@@ -304,7 +304,7 @@
                         </div>
                     </div>
 
-                    <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Paste, click, or drop a custom logo" data-zh-aria-label="粘贴、点击上传或拖入自定义标志">
+                    <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Choose, paste, or drop a custom logo" data-zh-aria-label="选择、粘贴或拖入自定义标志">
                         <input id="logo-upload" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
                         <div class="upload-empty-state" id="upload-empty-state">
                             <!-- Lucide: upload -->
@@ -314,15 +314,15 @@
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             </svg>
                             <div class="upload-copy">
-                                <b data-zh="上传自定义标志">Upload a custom logo</b>
-                                <span data-zh="粘贴、点击上传或拖入 PNG / JPG / WebP">Paste, click, or drop PNG / JPG / WebP</span>
+                                <b data-zh="选择自定义标志">Choose a custom logo</b>
+                                <span data-zh="可选择、粘贴或拖入 PNG、JPG、WebP 图片">Choose, paste, or drop a PNG, JPG, or WebP image</span>
                             </div>
                         </div>
                         <div class="upload-selected-state hidden" id="upload-selected-state">
                             <span class="custom-logo-thumbnail"><img id="custom-logo-thumbnail" alt=""></span>
                             <div class="upload-copy">
                                 <b data-zh="已选择自定义标志">Custom logo selected</b>
-                                <span id="custom-logo-detail" data-zh="点击或拖入图片以替换">Click or drop to replace</span>
+                                <span id="custom-logo-detail" data-zh="点击或拖入新图片替换">Click or drop to replace</span>
                             </div>
                             <!-- Lucide: refresh-cw -->
                             <svg class="ui-icon upload-replace-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -370,8 +370,8 @@
                             <span class="placeholder-qr" aria-hidden="true">
                                 <img src="assets/qrstamp-logo.png" alt="">
                             </span>
-                            <b data-zh="输入链接或邮箱地址以开始">Enter a URL or email to start</b>
-                            <p data-zh="二维码将在这里实时预览">Your preview appears here in real time</p>
+                            <b data-zh="请先输入链接或邮箱地址">Enter a URL or email to start</b>
+                            <p data-zh="生成的二维码会实时显示在这里">Your preview appears here in real time</p>
                         </div>
                         <div id="qr-preview" role="img" aria-label="QR code preview" data-zh-aria-label="二维码预览"></div>
                     </div>
@@ -382,12 +382,12 @@
                             <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
                             <path d="m9 12 2 2 4-4"/>
                         </svg>
-                        <span data-zh="链接、邮箱地址和标志均保留在浏览器本地">Your URL, email, and logo stay in your browser</span>
+                        <span data-zh="链接、邮箱地址和标志都在浏览器本地处理">Your URL, email, and logo are processed locally in your browser</span>
                     </p>
 
                     <div class="export-settings">
                         <div class="export-option target-link-row" id="target-link-card">
-                            <span data-zh="指向">Points to</span>
+                            <span data-zh="指向地址">Points to</span>
                             <a id="target-link" rel="noopener noreferrer">—</a>
                         </div>
 
@@ -451,7 +451,6 @@
                             <span data-zh="分享">Share</span>
                         </button>
                     </div>
-                    <p class="download-meta" id="download-meta">2048 × 2048 px · Good for web and social</p>
                 </div>
 
                 <div class="scan-tip">
@@ -464,7 +463,7 @@
 
     <footer class="site-footer">
         <p class="footer-brand"><img src="assets/qrstamp-logo.png" alt=""><span data-zh="QRStamp 开发者">QRStamp made by</span> <a href="/" data-zh="王道宇">Daoyu Wang</a></p>
-        <p data-zh="所有处理都在浏览器本地完成，你的链接和图片不会离开此设备。">All processing happens locally in your browser. Your links and images never leave your device.</p>
+        <p data-zh="二维码在浏览器本地生成，无需上传链接或图片。">Your browser generates the QR code locally. No links or images are uploaded.</p>
         <div id="tool-colophon"></div>
     </footer>
 
