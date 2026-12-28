@@ -95,14 +95,8 @@ export function ReadingPosition({ t }) {
     <button type="button" className="tools-trigger" aria-label={canReturn ? returnLabel : topLabel} data-return={canReturn ? '' : undefined} onClick={togglePosition}>
       <ArrowUp size={20} aria-hidden="true" />
       <span className="reading-position-label" aria-hidden="true">
-        <span ref={canReturn ? null : activeLabel} data-active={canReturn ? undefined : ''}>
-          <span className="reading-position-full-label">{topLabel}</span>
-          <span className="reading-position-touch-label">{t('Top', '回顶')}</span>
-        </span>
-        <span ref={canReturn ? activeLabel : null} data-active={canReturn ? '' : undefined}>
-          <span className="reading-position-full-label">{returnLabel}</span>
-          <span className="reading-position-touch-label">{t('Return', '返回原处')}</span>
-        </span>
+        <span ref={canReturn ? null : activeLabel} data-active={canReturn ? undefined : ''}>{topLabel}</span>
+        <span ref={canReturn ? activeLabel : null} data-active={canReturn ? '' : undefined}>{returnLabel}</span>
       </span>
     </button>
   </FloatingControlSurface>;

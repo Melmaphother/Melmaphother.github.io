@@ -56,17 +56,6 @@
   transition: opacity 100ms ease;
 }
 .reading-position-label > [data-active] { opacity: 1; transition: opacity 160ms ease 60ms; }
-.reading-position-touch-label { display: none; }
-
-@media (hover: none), (pointer: coarse) {
-  #root[data-page='blog'] .reading-position-surface .tools-trigger { gap: 5px; }
-  #root[data-page='blog'] .reading-position-label {
-    inline-size: var(--reading-label-width, 0px);
-    opacity: 1;
-  }
-  #root[data-page='blog'] .reading-position-full-label { display: none; }
-  #root[data-page='blog'] .reading-position-touch-label { display: inline; }
-}
 
 @media (hover: hover) and (pointer: fine) {
   .tools-trigger:is(:hover, :focus-visible) { gap: 8px; padding-inline: 20px; }
