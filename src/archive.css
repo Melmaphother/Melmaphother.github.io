@@ -172,9 +172,7 @@
 }
 .archive-footer .footer-colophon { padding-top: 0; }
 @media (max-width: 1120px) {
-  #root[data-page='blog'] .archive-footer { padding-bottom: 72px; }
-  #root[data-page='blog'] .article-page .archive-footer,
-  #root:is([data-page='news'], [data-page='publications'], [data-page='projects']) .archive-footer { padding-bottom: 126px; }
+  #root:is([data-page='blog'], [data-page='news'], [data-page='publications'], [data-page='projects']) .archive-footer { padding-bottom: 126px; }
 }
 @media (min-width: 1024px) {
   .archive-page {
