@@ -171,8 +171,10 @@
   font-size: 12px;
 }
 .archive-footer .footer-colophon { padding-top: 0; }
+#root[data-page='works'] .reading-position-surface { bottom: var(--floating-bottom); }
 @media (max-width: 1120px) {
   #root:is([data-page='blog'], [data-page='news'], [data-page='publications'], [data-page='projects']) .archive-footer { padding-bottom: 126px; }
+  #root[data-page='works'] .archive-footer { padding-bottom: calc(var(--floating-bottom) + var(--floating-icon-size) + 16px); }
 }
 @media (min-width: 1024px) {
   .archive-page {

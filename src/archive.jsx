@@ -49,8 +49,8 @@ function Archive() {
         <ToolGrid t={t} />
       </> : post ? <Article post={post} t={t} lang={lang} /> : <BlogIndex posts={posts} t={t} lang={lang} onPreview={openPreview} />}
     </ArchivePage>
+    <ReadingPosition t={t} />
     {!isWorks && <>
-      <ReadingPosition t={t} />
       <FloatingMoreWorks t={t} />
       {!post && <ImagePreview image={preview} onClose={closePreview} t={t} />}
     </>}
