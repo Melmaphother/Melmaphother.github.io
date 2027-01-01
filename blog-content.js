@@ -4,7 +4,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import GithubSlugger from 'github-slugger';
 import matter from 'gray-matter';
-import { imageSize } from 'image-size';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
@@ -16,6 +15,7 @@ import rehypeStringify from 'rehype-stringify';
 import { SKIP, visit } from 'unist-util-visit';
 import { Article, BlogIndex, postTranslation } from './src/blog.jsx';
 import { ArchivePage } from './src/components/archive-layout.jsx';
+import { imageDimensions } from './image-dimensions.js';
 
 const contentDir = resolve('blog');
 const blogEntry = 'blog/index.html';
@@ -88,18 +88,6 @@ function registerImage({ directory, slug, assets }, src) {
   const url = '/blog/' + slug + '/' + assetPath.split(sep).map(encodeURIComponent).join('/');
   assets.set(url, filename);
   return url;
-}
-
-function imageDimensions(filename) {
-  try {
-    const { width, height, orientation } = imageSize(readFileSync(filename));
-    if (width && height) {
-      return orientation >= 5 && orientation <= 8 ? { width: height, height: width } : { width, height };
-    }
-  } catch {
-    // Images without intrinsic dimensions can still be rendered.
-  }
-  return {};
 }
 
 function countWords(stats) {
@@ -215,6 +203,8 @@ function pageHtml(template, posts, post) {
     .replace('<!-- blog-data -->', () => '<script id="blog-data" type="application/json">' + data + '</script>');
 
   if (post) {
+    const landing = readFileSync(resolve('src/blog-landing.js'), 'utf8');
+    html = html.replace('<!-- blog-landing -->', () => '<script>\n' + landing + '</script>');
     const title = renderToStaticMarkup(React.createElement('title', null, translation.title + ' · ' + t('Daoyu Wang', '王道宇')));
     const description = renderToStaticMarkup(React.createElement('meta', { name: 'description', content: translation.summary }));
     const canonical = blogOrigin + '/blog/' + post.slug + '/';

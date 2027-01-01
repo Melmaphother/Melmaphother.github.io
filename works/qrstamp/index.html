@@ -3,17 +3,9 @@
 
 <head>
     <meta name="color-scheme" content="light">
-    <script>
-        try {
-            if (localStorage.getItem('site-theme') === 'dark') {
-                document.documentElement.dataset.theme = 'dark';
-            }
-        } catch {
-            // Keep the default light theme when storage is unavailable.
-        }
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tool-bootstrap -->
     <meta name="description" content="QRStamp — Create custom QR codes locally in your browser" data-zh-content="QRStamp — 在浏览器本地创建自定义二维码">
     <meta name="author" content="Daoyu Wang" data-zh-content="王道宇">
     <meta property="og:title" content="QRStamp — Link to QR Code" data-zh-content="QRStamp — 链接转二维码">
@@ -64,14 +56,14 @@
                         <input id="url-input" name="url" type="text" autocomplete="off"
                             placeholder="https://example.com or hello@example.com" data-zh-placeholder="https://example.com 或 hello@example.com" aria-describedby="url-message">
                     </div>
-                    <p class="field-message" id="url-message">Enter a complete link, URI, or email address.</p>
+                    <p class="field-message" id="url-message" data-zh="请输入完整链接或邮箱地址。">Enter a complete link, URI, or email address.</p>
 
                     <label class="field-label" for="name-input"><span data-zh="文件名">File name</span> <span class="field-hint" data-zh="选填">optional</span></label>
                     <div class="text-field">
                         <input id="name-input" name="name" type="text" maxlength="80" placeholder="qrcode">
                         <span class="file-suffix">.png / .svg</span>
                     </div>
-                    <p class="field-message" id="filename-message">Your file will be saved as qrcode.png or qrcode.svg.</p>
+                    <p class="field-message" id="filename-message" data-zh="文件将保存为 qrcode.png 或 qrcode.svg。">Your file will be saved as qrcode.png or qrcode.svg.</p>
                 </section>
 
                 <section class="config-section">
@@ -427,7 +419,7 @@
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             <path d="m7 10 5 5 5-5"/>
                         </svg>
-                        <span>Download PNG</span>
+                        <span data-zh="下载 PNG">Download PNG</span>
                     </button>
 
                     <div class="secondary-actions">

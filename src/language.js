@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 const storageKey = 'homepage-language';
 const languageEvents = ['site-language-change', 'storage', 'pageshow'];
@@ -41,7 +41,7 @@ export function useSiteLanguage(title) {
   const { lang, t } = language;
   const pageTitle = title && t(...title);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.body.classList.toggle('lang-zh', lang === 'zh');
     document.body.classList.toggle('lang-en', lang === 'en');

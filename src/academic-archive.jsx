@@ -8,6 +8,7 @@ import { FloatingMoreWorks } from './components/more-works.jsx';
 import { ReadingPosition } from './components/reading-position.jsx';
 import { SiteFrame } from './components/site-frame.jsx';
 import { useSiteLanguage } from './language.js';
+import { useArchiveScroll } from './use-archive-scroll.js';
 import { useSmoothScroll } from './use-smooth-scroll.js';
 
 const root = document.getElementById('root');
@@ -18,6 +19,7 @@ const isNews = section === 'news';
 function AcademicArchive() {
   const { t, setLang } = useSiteLanguage([`${title} · Daoyu Wang`, `${zh} · 王道宇`]);
   const { preview, openPreview, closePreview } = useImagePreview();
+  useArchiveScroll();
   useSmoothScroll();
 
   return <SiteFrame t={t} setLang={setLang} activePage={href} activeSection={isNews ? 'about' : section}>

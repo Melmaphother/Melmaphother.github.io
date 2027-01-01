@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { ImagePlus } from 'lucide-react';
 import { ArchiveHeading } from './components/archive-layout.jsx';
@@ -72,7 +72,7 @@ function ArticleDetails({ post, entry, t }) {
   </aside>;
 }
 
-function articleFragment() {
+export function articleFragment() {
   try {
     return decodeURIComponent(window.location.hash.slice(1));
   } catch {
@@ -107,13 +107,6 @@ function ArticleContents({ entry, t }) {
 
 export function Article({ post, t, lang }) {
   const entry = postTranslation(post, lang);
-
-  useLayoutEffect(() => {
-    const id = articleFragment();
-    if (id === 'article-body' || entry.toc.some(section => section.id === id)) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-    }
-  }, [entry]);
 
   return <article className="article">
     <header className="archive-heading article-heading" lang={entry.language}>

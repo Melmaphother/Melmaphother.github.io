@@ -103,7 +103,18 @@ html[data-theme='dark'] .tool-page :is(.action-btn-primary,.download-button) { -
 .tool-page .action-btn svg { width: 15px; height: 15px; }
 .tool-page[data-tool='nanobanana-peel'] .preview-card-body { min-height: 220px; padding: 16px; display: grid; place-items: center; background: repeating-conic-gradient(#f0f2f5 0% 25%,#fff 0% 50%) 0 0/16px 16px; }
 .tool-page[data-tool='nanobanana-peel'] .preview-card-body img { max-width: 100%; max-height: 420px; object-fit: contain; }
-.tool-page[data-tool='nanobanana-peel'] .preview-section[data-example] .preview-card-body img { max-width: min(100%, 480px); }
+.tool-page[data-tool='nanobanana-peel'] .preview-section[data-example] .preview-card-body { grid-template-columns: minmax(0, 1fr); }
+.tool-page[data-tool='nanobanana-peel'] .preview-section[data-example] .preview-card-body::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: min(100%, 480px);
+  aspect-ratio: 8 / 5;
+}
+.tool-page[data-tool='nanobanana-peel'] .preview-section[data-example] .preview-card-body img {
+  grid-area: 1 / 1;
+  max-width: min(100%, 480px);
+}
+.tool-page[data-tool='nanobanana-peel'] .preview-card-body img:not([src]) { visibility: hidden; }
 .tool-page .input-zone { padding: 22px; }
 .tool-page .input-label { display: flex; gap: 9px; align-items: center; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
 .tool-page .input-label svg { color: var(--tool-accent); }

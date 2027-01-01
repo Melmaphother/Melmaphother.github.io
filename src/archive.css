@@ -1,6 +1,7 @@
 :root[data-site-language='en'] [data-blog-fallback='zh'],
 :root[data-site-language='zh'] [data-blog-fallback='en'] { display: none; }
 [data-blog-fallback='zh'] { --reading-size-adjustment: 1px; }
+:root[data-blog-landing] #root { visibility: hidden; }
 
 .archive-page {
   --article-reading-width: 712px;

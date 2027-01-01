@@ -3,17 +3,9 @@
 
 <head>
     <meta name="color-scheme" content="light">
-    <script>
-        try {
-            if (localStorage.getItem('site-theme') === 'dark') {
-                document.documentElement.dataset.theme = 'dark';
-            }
-        } catch {
-            // Keep the default light theme when storage is unavailable.
-        }
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tool-bootstrap -->
     <meta name="description"
         content="TexPurify - Clean LaTeX text by removing formatting commands like textbf, textit for academic writing" data-zh-content="TexPurify — 移除 textbf、textit 等 LaTeX 格式命令，清理学术文本">
     <meta name="keywords" content="LaTeX, text cleaning, academic writing, textbf, textit, text formatting">

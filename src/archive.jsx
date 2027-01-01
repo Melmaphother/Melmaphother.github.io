@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LiquiGlass } from '@liqui-design/glass';
 import { ArrowRight } from 'lucide-react';
-import { Article, BlogIndex, postTranslation } from './blog.jsx';
+import { Article, BlogIndex, articleFragment, postTranslation } from './blog.jsx';
 import { ArchiveHeading, ArchivePage } from './components/archive-layout.jsx';
 import { FloatingMoreWorks } from './components/more-works.jsx';
 import { ImagePreview, useImagePreview } from './components/image-preview.jsx';
@@ -10,11 +10,15 @@ import { ReadingPosition } from './components/reading-position.jsx';
 import { SiteFrame } from './components/site-frame.jsx';
 import { useSiteLanguage } from './language.js';
 import { tools, toolUrl } from './tools/catalog.js';
+import { useArchiveScroll } from './use-archive-scroll.js';
 import { useSmoothScroll } from './use-smooth-scroll.js';
 
 const root = document.getElementById('root');
 const { posts = [], post } = JSON.parse(document.getElementById('blog-data')?.textContent ?? '{}');
 const isWorks = root.dataset.page === 'works';
+const landingScroll = post && articleFragment() && !document.documentElement.hasAttribute('data-blog-landing')
+  && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+  ? window.scrollY : null;
 const title = post
   ? [postTranslation(post, 'en').title + ' · Daoyu Wang', postTranslation(post, 'zh').title + ' · 王道宇']
   : isWorks ? ['More Works · Daoyu Wang', '更多作品 · 王道宇'] : ['Blog · Daoyu Wang', '博客 · 王道宇'];
@@ -40,6 +44,22 @@ function ToolGrid({ t }) {
 function Archive() {
   const { lang, t, setLang } = useSiteLanguage(title);
   const { preview, openPreview, closePreview } = useImagePreview();
+  const entry = post && postTranslation(post, lang);
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    if (!entry) return;
+    if (!mounted.current) {
+      mounted.current = true;
+      // Keep the position reached in the static article before React replaces it.
+      if (landingScroll !== null) window.scrollTo({ top: landingScroll, behavior: 'instant' });
+      return;
+    }
+    const id = articleFragment();
+    if (id === 'article-body' || entry.toc.some(section => section.id === id)) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [entry]);
+  useArchiveScroll();
   useSmoothScroll();
 
   return <SiteFrame t={t} setLang={setLang} activePage={isWorks ? '/works/' : '/blog/'}>

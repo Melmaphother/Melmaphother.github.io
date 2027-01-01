@@ -3,17 +3,9 @@
 
 <head>
     <meta name="color-scheme" content="light">
-    <script>
-        try {
-            if (localStorage.getItem('site-theme') === 'dark') {
-                document.documentElement.dataset.theme = 'dark';
-            }
-        } catch {
-            // Keep the default light theme when storage is unavailable.
-        }
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tool-bootstrap -->
     <meta name="description"
         content="Nanobanana Peel - Remove backgrounds from AI-generated images instantly in your browser" data-zh-content="Nanobanana Peel — 在浏览器本地移除 AI 生成图片的背景">
     <meta name="keywords" content="background removal, AI images, transparent PNG, image processing">
@@ -81,14 +73,14 @@
             </div>
 
             <!-- Preview Section -->
-            <div class="preview-section visible">
+            <div class="preview-section visible" data-example>
                 <div class="preview-grid">
                     <div class="preview-card">
                         <div class="preview-card-header">
                             <span class="preview-card-title" data-zh="原图">Original</span>
                         </div>
                         <div class="preview-card-body">
-                            <img id="original-preview" src="favicon.svg" alt="Nanobanana Peel icon on a white background">
+                            <img id="original-preview" alt="Nanobanana Peel icon on a white background" data-zh-alt="白色背景上的 Nanobanana Peel 图标">
                         </div>
                     </div>
                     <div class="preview-card" id="processed-card">
@@ -124,6 +116,7 @@
     <div id="tool-actions"></div>
 
     <script type="module">
+        import exampleIcon from './favicon.svg?url';
         import { setToolText, showToolToast } from '/src/tools/language.js';
 
         // DOM Elements
@@ -140,7 +133,6 @@
         const btnCopy = document.getElementById('btn-copy');
         const btnDownload = document.getElementById('btn-download');
         const canvas = document.createElement('canvas');
-        setToolText(originalPreview, originalPreview.alt, '白色背景上的 Nanobanana Peel 图标', 'alt');
 
         // State
         let originalImage = null;
@@ -420,7 +412,7 @@
             const request = imageRequest;
             let iconUrl;
             try {
-                const response = await fetch(originalPreview.src);
+                const response = await fetch(exampleIcon);
                 const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
                 const size = 432;
                 svg.setAttribute('width', size);

@@ -8,8 +8,11 @@ export function toolText(en, zh) {
 }
 
 function applyCopy(node, attribute, text) {
-  if (attribute) node.setAttribute(attribute, text);
-  else node.textContent = text;
+  if (attribute) {
+    if (node.getAttribute(attribute) !== text) node.setAttribute(attribute, text);
+  } else if (node.textContent !== text) {
+    node.textContent = text;
+  }
 }
 
 export function setToolText(node, en, zh, attribute = '') {
@@ -19,13 +22,18 @@ export function setToolText(node, en, zh, attribute = '') {
 }
 
 export function localizeTool() {
+  // The inline bootstrap saves English in data-en* on Chinese loads.
+  // A tool may have already replaced a static value with a live one.
   for (const node of document.querySelectorAll('[data-zh]')) {
-    setToolText(node, node.textContent, node.getAttribute('data-zh'));
+    if (localizedNodes.get(node)?.has('')) continue;
+    setToolText(node, node.dataset.en ?? node.textContent, node.dataset.zh);
   }
   for (const attribute of localizedAttributes) {
     const chinese = `data-zh-${attribute}`;
     for (const node of document.querySelectorAll(`[${chinese}]`)) {
-      setToolText(node, node.getAttribute(attribute), node.getAttribute(chinese), attribute);
+      if (localizedNodes.get(node)?.has(attribute)) continue;
+      const en = node.getAttribute(`data-en-${attribute}`) ?? node.getAttribute(attribute);
+      setToolText(node, en, node.getAttribute(chinese), attribute);
     }
   }
 

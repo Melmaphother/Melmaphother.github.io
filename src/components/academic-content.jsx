@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Code2, Database, FileText, Globe, ImagePlus, Presentation, Trophy } from 'lucide-react';
+import thumbnailDimensions from 'virtual:thumbnail-dimensions';
 import { BibtexButton } from './bibtex-button.jsx';
 
 const chineseAuthorNames = {
@@ -99,7 +100,7 @@ function WorkCard({ item, type, t, onPreview, Title }) {
         aria-haspopup="dialog"
         onClick={() => onPreview({ title: item.title, src })}
       >
-        <img src={src} alt={item.title} loading="lazy" />
+        <img src={src} alt={item.title} loading="lazy" {...thumbnailDimensions[src]} />
         <span className="image-hint"><ImagePlus size={16} /></span>
       </button>
     </div>
