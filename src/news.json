@@ -46,7 +46,7 @@
   {
     "month": "2026-09",
     "en": "I receive the National Scholarship.",
-    "zh": "我获得国家奖学金。",
+    "zh": "我荣获国家奖学金。",
     "highlight": "National Scholarship",
     "highlightZh": "国家奖学金",
     "url": "https://cs.ustc.edu.cn/2026/0928/c22510a754697/page.htm"
@@ -54,7 +54,7 @@
   {
     "month": "2026-09",
     "en": "I receive the First-Class Graduate Academic Scholarship at USTC.",
-    "zh": "我获得中国科学技术大学研究生学业奖学金一等奖。",
+    "zh": "我荣获中国科学技术大学研究生学业奖学金一等奖。",
     "highlight": "First-Class Graduate Academic Scholarship at USTC",
     "highlightZh": "中国科学技术大学研究生学业奖学金一等奖",
     "url": "https://cs.ustc.edu.cn/2026/0910/c22510a752880/page.htm"
@@ -116,9 +116,8 @@
   {
     "month": "2026-04",
     "en": "Our Routing-based RAG paper is published online in Frontiers of Computer Science.",
-    "zh": "我们的基于路由的 RAG 论文在 Frontiers of Computer Science 在线发表。",
+    "zh": "我们的 Routing-based RAG 论文在 Frontiers of Computer Science 在线发表。",
     "highlight": "Routing-based RAG",
-    "highlightZh": "基于路由的 RAG",
     "url": "https://journal.hep.com.cn/fcs/EN/10.1007/s11704-026-51987-z"
   },
   {
