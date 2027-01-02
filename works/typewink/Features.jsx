@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowDownLeft, ArrowDownRight, ArrowUp, ArrowUpLeft, ArrowUpRight,
   Play, RotateCcw, X,
 } from 'lucide-react';
-import { useInputPreview } from './useInputPreview.js';
+import { pauseDelayMs, useInputPreview } from './useInputPreview.js';
 
 // The panels stay in the page's normal scroll flow. Only the index sticks.
 function useFeatureIndex() {
@@ -72,10 +72,10 @@ function PauseView({ t }) {
   useEffect(() => {
     if (!playing) return;
     const id = setTimeout(() => setStep(step === 'typing' ? 'waiting' : 'hint'),
-      step === 'typing' ? 600 : 1500);
+      step === 'typing' ? 600 : pauseDelayMs);
     return () => clearTimeout(id);
   }, [step, playing]);
-  const steps = [t('Typing', '正在输入'), t('Pause for 1.5 s', '暂停 1.5 秒'), t('Hint appears', '显示提示')];
+  const steps = [t('Typing', '正在输入'), t('Pause for 1.2 s', '暂停 1.2 秒'), t('Hint appears', '显示提示')];
   const active = ['typing', 'waiting', 'hint'].indexOf(step);
   return <div className="illustration pause">
     <div className="mini-note sketch-glass">
@@ -122,7 +122,7 @@ function SwitchView({ t, lang }) {
     if (phase === 'idle') return;
     const start = phase === 'switch';
     // Show the new source first, type at a similar pace across scripts, then wait one idle interval.
-    const delay = start ? 700 : phase === 'pause' ? 1500 : 1150 / phrase.length;
+    const delay = start ? 700 : phase === 'pause' ? pauseDelayMs : 1150 / phrase.length;
     const timer = setTimeout(() => {
       if (phase === 'pause') {
         setMessage({ ...message, phase: 'idle' });
@@ -237,7 +237,7 @@ export function Features({ t, lang, dark }) {
     {zoom && <dialog ref={el=>{if(el && !el.open) el.showModal();}} aria-label={t('TypeWink settings','TypeWink 设置')}
       onClick={()=>setZoom(null)} onClose={()=>setZoom(null)}>
       <button aria-label={t('Close','关闭')}><X size={20}/></button>
-      <img width="1560" height="1320" src={'/typewink/'+zoom+'-'+lang+(dark?'-dark':'-light')+'.png'} alt={features.find(f=>f.id===zoom).title}/>
+      <img width="1560" height="1320" src={'/typewink/'+zoom+'-'+lang+(dark?'-dark':'-light')+'.png?v=11'} alt={features.find(f=>f.id===zoom).title}/>
     </dialog>}
   </section>;
 }

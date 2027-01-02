@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Globe, Keyboard, PanelLeft, RotateCcw } from 'lucide-react';
-import { useInputPreview } from './useInputPreview.js';
+import { pauseDelayMs, useInputPreview } from './useInputPreview.js';
 
 const samples = [
   [['Dinner plans', '周末聚餐'], ['What to bring', '准备饮料和水果'], ['Saturday, 6:00 PM', '周六下午 6:00'], ['I’ll bring the drinks.', '饮料我来买。'], ['Could you bring some fruit?', '你带点水果吧。']],
@@ -21,7 +21,7 @@ function Editor({ initial, t, source, capsLock }) {
   const onEdit = () => {
     clearTimeout(timer.current);
     setHint(false);
-    if (!composing.current) timer.current = setTimeout(() => setHint(true), 1500);
+    if (!composing.current) timer.current = setTimeout(() => setHint(true), pauseDelayMs);
   };
   useEffect(() => {
     setHint(true);
@@ -129,7 +129,7 @@ export function Demo({ t }) {
           <p>{t(...sample[3])}</p>
           <Editor key={note+'-'+reset} initial={t(...sample[4])} t={t} source={source} capsLock={capsLock}/>
         </div>
-        <div className="try" id="demo-instructions"><Keyboard size={17}/>{t('Type on the last line, then pause for 1.5 seconds.', '在最后一行打几个字，停下 1.5 秒试试。')}</div>
+        <div className="try" id="demo-instructions"><Keyboard size={17}/>{t('Type on the last line, then pause for 1.2 seconds.', '在最后一行打几个字，停下 1.2 秒试试。')}</div>
       </div>
     </div>
   </section>;

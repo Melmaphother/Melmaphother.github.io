@@ -21,6 +21,9 @@ function Actions({ t, film }) {
   return <>
     <div className="actions">
       <a className="button primary" href={download}><ArrowDownToLine/>{t('Download for Mac', '下载 Mac 版')}</a>
+      {film && <a className="button agent-action" href="#agent-install">
+        <Terminal aria-hidden="true"/>{t('Agent-native install','Agent-native 安装')}
+      </a>}
       {film ? <a className="button secondary" href="#film" onClick={event=>{
         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) film.current.play();
       }}><Play size={17} fill="currentColor"/>{t('Watch the film','观看短片')}</a>
@@ -29,9 +32,6 @@ function Actions({ t, film }) {
     <p className="compat"><a href={release}>v0.1.0</a> <span>·</span> macOS 14+ <span>·</span> Apple Silicon <span>·</span>
       <a href={repo}>{t('Free & open source', '免费开源')} <ArrowUpRight size={13}/></a>
     </p>
-    {film && <a className="agent-link" href="#agent-install">
-      <Terminal size={15}/>{t('Agent-native installation','Agent-native 安装')}<ChevronDown size={14}/>
-    </a>}
   </>;
 }
 
@@ -113,8 +113,8 @@ function Questions({ t }) {
       t('No. Keep using your usual shortcut. TypeWink shows the input source selected in macOS. If you switch languages within an input method, macOS may still report the same source.',
         '不会。你仍然可以用熟悉的快捷键切换输入法。TypeWink 显示的是 macOS 当前选中的输入源。如果在输入法内部切换中英文，系统识别到的输入源可能没有变化。')],
     ['lightweight', t('Can I change when hints appear?', '如何调整提示时间？'),
-      t('In TypeWink’s Features menu, choose when hints appear. In Settings → Hint Timing, change the delay after typing stops. The default is 1.5 seconds. Turn on “Hide hints automatically” to show the “Hint duration” slider below the switch. Choose 1 to 30 seconds. The default is 5 seconds. Typing always hides hints immediately.',
-        '在 TypeWink 的「功能」菜单中选择提示时机。打开「设置」里的「输入提示」，可以调整暂停输入后的提示延迟，默认是 1.5 秒。开启「自动隐藏提示」后，可以在下方的「提示显示时长」中选择 1 到 30 秒，默认是 5 秒。只要继续打字，提示就会立即消失。')],
+      t('In TypeWink’s Features menu, choose when hints appear. In Settings → Hint Timing, change the delay after typing stops. The default is 1.2 seconds. Turn on “Hide hints automatically” to show the “Hint duration” slider below the switch. Choose 1 to 30 seconds. The default is 5 seconds. Typing always hides hints immediately.',
+        '在 TypeWink 的「功能」菜单中选择提示时机。打开「设置」里的「输入提示」，可以调整暂停输入后的提示延迟，默认是 1.2 秒。开启「自动隐藏提示」后，可以在下方的「提示显示时长」中选择 1 到 30 秒，默认是 5 秒。只要继续打字，提示就会立即消失。')],
     ['repeat', t('Can I turn off hints in specific apps?', '可以只在部分 App 里关闭提示吗？'),
       t('Yes. Add those apps to Excluded Apps. To keep hints but skip them when you switch apps without changing input sources, turn on “Reduce repeated hints” in Hint Timing.',
         '可以。把这些 App 加到「忽略的 App」列表即可。你也可以在「输入提示」中开启「减少重复提示」。这样，切换 App 时只有输入源变了才会提示。')],
@@ -122,8 +122,8 @@ function Questions({ t }) {
       t('In Appearance, choose a position and size. Turn on “Tint hints by input source” to keep a soft background color for the entire time the hint is visible. Choose each color in Input Sources. The hint uses Liquid Glass on macOS 26 and later, and a translucent background on macOS 14 and 15. Turn on Reduce Transparency in System Settings for a solid background.',
         '在「外观」中选好位置和大小，开启「胶囊颜色跟随输入源」，胶囊显示期间就会始终保留对应的底色。颜色可以在「输入源」中设置。提示框在 macOS 26 及更高版本中采用 Liquid Glass，在 macOS 14 和 15 中使用磨砂背景。打开系统的「减少透明度」后，提示框会改用不透明背景。')],
     ['permissions', t('Why does TypeWink need Accessibility access?', '为什么需要辅助功能权限？'),
-      t('TypeWink uses Accessibility to locate the text cursor in other apps. It skips secure fields it can identify. If an editor doesn’t provide a cursor position, the hint may not appear. You can revoke access in System Settings at any time.',
-        'TypeWink 需要通过辅助功能获取其他 App 中的文字光标位置。遇到能识别的密码框等安全输入区域时，TypeWink 会跳过提示。如果编辑器无法提供光标位置，提示可能不会出现。你可以随时在系统设置中撤销授权。')],
+      t('TypeWink uses Accessibility to locate the text cursor in other apps. It skips secure fields it can identify. In an empty field with no cursor coordinates, TypeWink can show the hint at the field’s edge without drawing a colored cursor. If the editor exposes neither a usable field nor a cursor, no hint appears. You can revoke access in System Settings at any time.',
+        'TypeWink 需要通过辅助功能获取其他 App 中的文字光标位置。遇到能识别的密码框等安全输入区域时，TypeWink 会跳过提示。如果空输入框只提供了边界，TypeWink 会在边缘显示胶囊，不绘制彩色光标。如果无法识别输入框和光标，就不会显示提示。你可以随时在系统设置中撤销授权。')],
     ['privacy', t('Does TypeWink record what I type?', 'TypeWink 会记录输入内容吗？'),
       t('No. TypeWink uses edit notifications and the time since your last interaction to detect pauses. It never saves what you type, reads your clipboard, or connects to the internet. Text you enter in the demo stays in this browser tab.',
         '不会。TypeWink 根据系统发来的编辑通知和上次操作的时间判断你是否暂停了输入。它不保存输入内容，不读取剪贴板，也不联网。你在网页上试打的文字只会保留在当前标签页中。')],
@@ -191,7 +191,7 @@ function App() {
           <h1>{t('Know before you ', '落笔之前，')}<em>{t('type.', '心中有数。')}</em></h1>
           <p className="lead">
             <strong>{t('See your input source at a glance.', '中文还是英文？看光标就知道。')}</strong>
-            <span>{t('Pause for 1.5 seconds to see a hint beside the cursor. Start typing and it disappears.', '暂停输入 1.5 秒后，光标旁会显示当前输入法。继续打字时，提示自动隐藏。')}</span>
+            <span>{t('Pause for 1.2 seconds to see a hint beside the cursor. Start typing and it disappears.', '暂停输入 1.2 秒后，光标旁会显示当前输入法。继续打字时，提示自动隐藏。')}</span>
           </p>
           <Actions t={t} film={film}/>
         </div>

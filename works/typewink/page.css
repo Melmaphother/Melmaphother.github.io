@@ -110,8 +110,9 @@ h2 { font-size: clamp(39px,4.25vw,55px); }
 }
 .button svg { width: 18px; }
 .button.small { width: 108px; height: 38px; font-size: 14px; margin-left: 14px; padding: 0; }
-.primary { background: var(--button); color: var(--inv); box-shadow: 0 9px 18px -8px #10162975, inset 0 1px 1px #ffffff50, inset 0 -1px 3px #ffffff24; }
-.primary:after { content: ""; position: absolute; inset: 2px; border-radius: inherit; border: 1px solid #ffffff2a; }
+.agent-action { --button: color-mix(in srgb, var(--tint) 93%, black); }
+.primary,.agent-action { background: var(--button); color: var(--inv); box-shadow: 0 9px 18px -8px #10162975, inset 0 1px 1px #ffffff50, inset 0 -1px 3px #ffffff24; }
+.primary:after,.agent-action:after { content: ""; position: absolute; inset: 2px; border-radius: inherit; border: 1px solid #ffffff2a; }
 .secondary {
   background: var(--glass);
   backdrop-filter: blur(14px);
@@ -235,9 +236,8 @@ dialog img { display:block; width:100%; height:auto; }
 dialog { border: none; padding: 0; background: transparent; max-width: min(980px,94vw,102vh); overflow: visible; }
 dialog::backdrop { background: #13151ad8; backdrop-filter: blur(12px); }
 dialog button { position: absolute; top: -4px; right: -4px; transform: translateY(-90%); color: white; width: 44px; height: 44px; }
-.agent-link,.agent-tools a,.agent-tools button { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
-.agent-link { color: var(--tint); font-size: 13px; margin-top: 14px; }
-.agent-link:hover,.agent-tools a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.agent-tools a,.agent-tools button { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.agent-tools a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .agent-install { display: grid; grid-template-columns: 1fr 1.72fr; align-items: start; padding-block: clamp(64px,8vw,112px); border-bottom: 1px solid var(--line); }
 .agent-install > div:first-child { padding-right: clamp(22px,4vw,72px); }
 .agent-install h2 { font-size: clamp(32px,3.55vw,46px); }
@@ -284,6 +284,8 @@ footer .brand { margin-right: auto; }
   .paper-tools { padding-inline: 16px; }
 }
 @media (max-width:800px) {
+  .intro .actions { gap: 10px; }
+  .intro .button { font-size: 14px; padding-inline: 14px; gap: 7px; }
   :root { --top: 62px; }
   .utilities .mobile-nav { display: grid; margin-right: -6px; }
   .button.small { margin: 0 3px; }
@@ -301,6 +303,9 @@ footer .brand { margin-right: auto; }
   footer { flex-wrap: wrap; gap: 18px; }
 }
 @media (max-width:600px) {
+  .intro .actions { display: grid; grid-template-columns: auto auto; justify-content: stretch; max-width: 370px; margin-inline: auto; }
+  .intro .primary { grid-column: 1 / -1; }
+  .intro .button { padding-inline: 8px; }
   .brand { font-size: 19px; gap: 1px; }
   .brand img { width: 39px; height: 39px; }
   .utilities { gap: 0; }
@@ -337,6 +342,7 @@ footer .brand { margin-right: auto; }
   footer .brand { width: 100%; }
 }
 @media (max-width:375px) {
+  .intro .button { font-size: 12px; gap: 5px; padding-inline: 5px; }
   .compat span:last-of-type { display: none; }
   .compat a:last-child { flex-basis: 100%; justify-content: center; }
   .button.small { display: none; }

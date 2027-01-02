@@ -5,7 +5,7 @@ export function Film({ ref, t }) {
   const player = useRef(null);
   const [status, setStatus] = useState('idle');
   const title = t('TypeWink in action', 'TypeWink 使用演示');
-  const source = t('/typewink/film.mp4', '/typewink/film.zh.mp4');
+  const source = t('/typewink/film.mp4?v=11', '/typewink/film.zh.mp4?v=11');
   const poster = t('/typewink/film.webp', '/typewink/film.zh.webp');
   const [activePoster, setActivePoster] = useState(poster);
   const replay = status === 'ended';
@@ -37,8 +37,8 @@ export function Film({ ref, t }) {
         event.currentTarget.currentTime = 0;
         setStatus('ended');
       }}>
-      <track kind="captions" src="/typewink/film.en.vtt" srcLang="en" label="English"/>
-      <track kind="captions" src="/typewink/film.zh.vtt" srcLang="zh-Hans" label="简体中文"/>
+      <track kind="captions" src="/typewink/film.en.vtt?v=11" srcLang="en" label="English"/>
+      <track kind="captions" src="/typewink/film.zh.vtt?v=11" srcLang="zh-Hans" label="简体中文"/>
     </video>
     {status !== 'active' && <button className="film-play" onClick={play}
       aria-label={failed ? t('Retry video','重新加载短片') : replay ? t('Replay film','重播短片') : t('Play film with music, 36 seconds','播放带配乐的短片，36 秒')}>
