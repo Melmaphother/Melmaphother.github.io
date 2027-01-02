@@ -1,6 +1,17 @@
-import { FileText, ImageMinus, QrCode } from 'lucide-react';
+import { FileText, ImageMinus, QrCode, TextCursor } from 'lucide-react';
 
 export const tools = [
+  {
+    slug: 'typewink',
+    name: 'TypeWink',
+    shortDescription: ['Input Source Indicator', '在光标旁显示当前输入法'],
+    description: [
+      'See your input source beside the cursor when you switch apps or pause typing.',
+      '切换 App 或暂停输入时，在光标旁显示当前输入法。',
+    ],
+    category: ['Input Source Indicator', '输入法提示'],
+    Icon: TextCursor,
+  },
   {
     slug: 'nanobanana-peel',
     name: 'Nanobanana Peel',

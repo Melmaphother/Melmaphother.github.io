@@ -137,7 +137,7 @@
 .article-body p:has(> img:only-child) + p:has(> em:only-child) { color: var(--muted); font-size: .88em; text-align: center; }
 .article-body .katex-display > .katex { width: max-content; min-width: 100%; }
 
-.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .tool-card { display: grid; height: 100%; border-radius: 31px; }
 .tool-card-glass {
   --card-base: #fff;

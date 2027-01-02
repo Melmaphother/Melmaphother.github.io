@@ -1,3 +1,7 @@
+[data-tool='typewink'] {
+  --tool-accent: #be6471; --tool-accent-hover: #a24c5c; --tool-selected: #f8eaec;
+  --tool-dark-accent: #e49aa4; --tool-dark-accent-hover: #efb8c0;
+}
 [data-tool='nanobanana-peel'] {
   --tool-accent: #b77913; --tool-accent-hover: #94600c; --tool-selected: #fbefd7;
   --tool-dark-accent: #e8b85d; --tool-dark-accent-hover: #f3cd87;
