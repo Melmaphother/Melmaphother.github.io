@@ -1,5 +1,12 @@
 [
   {
+    "month": "2027-01",
+    "en": "I open-sourced TypeWink, a macOS app that shows your input source when you pause typing.",
+    "zh": "开源了 TypeWink，一款在你停顿时提示当前输入法的 macOS 工具。",
+    "highlight": "TypeWink",
+    "url": "/works/typewink/"
+  },
+  {
     "month": "2026-12",
     "en": "ScholarQuest is accepted to ICLR 2027.",
     "zh": "ScholarQuest 被 ICLR 2027 录用。",
