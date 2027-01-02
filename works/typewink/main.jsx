@@ -9,7 +9,7 @@ import { Features } from './Features.jsx';
 import { Highlights } from './Highlights.jsx';
 
 const repo = 'https://github.com/Melmaphother/TypeWink';
-const release = repo + '/releases/tag/v0.1.0';
+const release = repo + '/releases/tag/v0.1.1';
 const download = import.meta.env.DEV && import.meta.env.VITE_TYPEWINK_DMG
   || repo + '/releases/latest/download/TypeWink.dmg';
 
@@ -29,7 +29,7 @@ function Actions({ t, film }) {
       }}><Play size={17} fill="currentColor"/>{t('Watch the film','观看短片')}</a>
         : <a className="button secondary" href={repo}><Github/>{t('View on GitHub','查看源码')}</a>}
     </div>
-    <p className="compat"><a href={release}>v0.1.0</a> <span>·</span> macOS 14+ <span>·</span> Apple Silicon <span>·</span>
+    <p className="compat"><a href={release}>v0.1.1</a> <span>·</span> macOS 14+ <span>·</span> Apple Silicon <span>·</span>
       <a href={repo}>{t('Free & open source', '免费开源')} <ArrowUpRight size={13}/></a>
     </p>
   </>;
@@ -69,8 +69,8 @@ function AgentInstall({ t }) {
   const [status, setStatus] = useState('idle');
   const text = useRef(null);
   const prompt = t(
-    'Read the skill below and use it to install and configure TypeWink 0.1.0 on this Mac. Keep my existing settings, let me handle macOS permissions, and verify that pause hints work.\n\nhttps://raw.githubusercontent.com/Melmaphother/TypeWink/v0.1.0/.agent/skill.md',
-    '请阅读下方 Skill，按说明在这台 Mac 上安装和配置 TypeWink 0.1.0。保留已有设置，系统授权由我操作，完成后验证停顿提醒是否正常。\n\nhttps://raw.githubusercontent.com/Melmaphother/TypeWink/v0.1.0/.agent/skill.md'
+    'Read the skill below and use it to install and configure TypeWink 0.1.1 on this Mac. Keep my existing settings, let me handle macOS permissions, and verify that pause hints work.\n\nhttps://raw.githubusercontent.com/Melmaphother/TypeWink/v0.1.1/.agent/skill.md',
+    '请阅读下方 Skill，按说明在这台 Mac 上安装和配置 TypeWink 0.1.1。保留已有设置，系统授权由我操作，完成后验证停顿提醒是否正常。\n\nhttps://raw.githubusercontent.com/Melmaphother/TypeWink/v0.1.1/.agent/skill.md'
   );
   useEffect(() => {
     if (status === 'idle') return;
@@ -96,7 +96,7 @@ function AgentInstall({ t }) {
     </div>
     <div className="agent-prompt">
       <div className="agent-tools">
-        <a href={repo+'/blob/v0.1.0/.agent/skill.md'}><Terminal size={16}/>{t('View skill','查看 Skill')}<ArrowUpRight size={14}/></a>
+        <a href={repo+'/blob/v0.1.1/.agent/skill.md'}><Terminal size={16}/>{t('View skill','查看 Skill')}<ArrowUpRight size={14}/></a>
         <button type="button" onClick={copyPrompt} aria-live="polite">
           {status === 'copied' ? <Check size={15}/> : <Copy size={15}/>}
           {status === 'copied' ? t('Copied','已复制') : status === 'manual' ? t('Copy manually','请手动复制') : t('Copy prompt','复制提示词')}
@@ -125,13 +125,16 @@ function Questions({ t }) {
       t('TypeWink uses Accessibility to locate the text cursor in other apps. It skips secure fields it can identify. In an empty field with no cursor coordinates, TypeWink can show the hint at the field’s edge without drawing a colored cursor. If the editor exposes neither a usable field nor a cursor, no hint appears. You can revoke access in System Settings at any time.',
         'TypeWink 需要通过辅助功能获取其他 App 中的文字光标位置。遇到能识别的密码框等安全输入区域时，TypeWink 会跳过提示。如果空输入框只提供了边界，TypeWink 会在边缘显示胶囊，不绘制彩色光标。如果无法识别输入框和光标，就不会显示提示。你可以随时在系统设置中撤销授权。')],
     ['privacy', t('Does TypeWink record what I type?', 'TypeWink 会记录输入内容吗？'),
-      t('No. TypeWink uses edit notifications and the time since your last interaction to detect pauses. It never saves what you type, reads your clipboard, or connects to the internet. Text you enter in the demo stays in this browser tab.',
-        '不会。TypeWink 根据系统发来的编辑通知和上次操作的时间判断你是否暂停了输入。它不保存输入内容，不读取剪贴板，也不联网。你在网页上试打的文字只会保留在当前标签页中。')],
+      t('No. TypeWink uses edit notifications and the time since your last interaction to detect pauses. Hints work offline. TypeWink never saves your typing or reads your clipboard. Update checks contact GitHub without sending your text. Text you enter in the demo stays in this browser tab.',
+        '不会。TypeWink 根据系统发来的编辑通知和上次操作的时间判断你是否暂停了输入。输入提示可离线使用，不保存输入内容，也不读取剪贴板。检查更新会连接 GitHub，不会发送你输入的文字。你在网页上试打的文字只会保留在当前标签页中。')],
+    ['updates', t('How do I update TypeWink?', '如何更新 TypeWink？'),
+      t('TypeWink checks GitHub daily by default and asks before installing a new version. Go to About → Software Update to disable automatic checks. You can always choose Check for Updates from the menu bar.',
+        'TypeWink 默认每天向 GitHub 检查一次更新，发现新版本后由你确认安装。你可以在「关于 → 软件更新」中关闭自动检查，也可以随时从菜单栏点按「检查更新…」。')],
     ['preferences', t('What does TypeWink save?', 'TypeWink 会保存哪些数据？'),
-      t('Your Mac stores your settings, including hint timing, labels, cursor colors, and the list of excluded apps.',
-        '提示时间、提示文字、光标颜色和忽略的 App 列表等设置都保存在这台 Mac 上。')],
+      t('Your Mac stores your settings, including hint timing, labels, cursor colors, excluded apps, and your update preferences.',
+        '提示时间、提示文字、光标颜色、忽略的 App 列表和更新偏好等设置都保存在这台 Mac 上。')],
     ['install',t('How do I install TypeWink?', '如何安装 TypeWink？'),<>
-      {t('Download ', '从 ')}<a href={release}>{t('TypeWink 0.1.0 from GitHub Releases','GitHub Releases 下载 TypeWink 0.1.0')}</a>
+      {t('Download ', '从 ')}<a href={release}>{t('TypeWink 0.1.1 from GitHub Releases','GitHub Releases 下载 TypeWink 0.1.1')}</a>
       {t('. Open the DMG and drag TypeWink to Applications. The app is signed locally and has not been notarized by Apple. ',
         '，打开 DMG，把 TypeWink 拖进「应用程序」。这个版本使用本地签名，尚未经过 Apple 公证。')}
       {t('If macOS can’t verify the developer, check the download source. Only if you trust the app, try opening it once, then choose Open Anyway in System Settings → Privacy & Security. Stop if macOS reports malware or damage. ',
